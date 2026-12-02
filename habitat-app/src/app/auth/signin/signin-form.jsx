@@ -2,14 +2,22 @@
 
 import { useState } from 'react';
 import { signIn, useSession } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import ResendVerification from '@/components/auth/ResendVerification';
+
+// Must match EMAIL_NOT_VERIFIED in src/lib/emailVerification.js.
+const EMAIL_NOT_VERIFIED = 'EMAIL_NOT_VERIFIED';
 
 export default function SignInForm() {
-  const [email, setEmail] = useState('');
+  // /auth/verify-email sends people here with ?verified=1&email=... after success.
+  const searchParams = useSearchParams();
+  const justVerified = searchParams.get('verified') === '1';
+  const [email, setEmail] = useState(() => (justVerified && searchParams.get('email')) || '');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [notVerified, setNotVerified] = useState(false);
   const router = useRouter();
   const { status } = useSession();
 
@@ -23,6 +31,7 @@ export default function SignInForm() {
     e.preventDefault();
     setLoading(true);
     setError('');
+    setNotVerified(false);
 
     try {
       const result = await signIn('credentials', {
@@ -32,7 +41,14 @@ export default function SignInForm() {
       });
 
       if (result.error) {
-        setError(result.error);
+        if (result.error === EMAIL_NOT_VERIFIED) {
+          setNotVerified(true);
+          setError(
+            'Please verify your email address first. Click the link in the email we sent you when you signed up.'
+          );
+        } else {
+          setError(result.error);
+        }
         setLoading(false);
         return;
       }
@@ -48,9 +64,21 @@ export default function SignInForm() {
 
   return (
     <>
+      {justVerified && !error && (
+        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-3 rounded" role="status">
+          Your email address is verified. You can now log in.
+        </div>
+      )}
+
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
           <span className="block sm:inline">{error}</span>
+        </div>
+      )}
+
+      {notVerified && (
+        <div className="mt-4">
+          <ResendVerification key={email} email={email} />
         </div>
       )}
       

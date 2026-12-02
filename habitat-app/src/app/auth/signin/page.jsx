@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import SignInForm from './signin-form';
 
 export const metadata = {
@@ -15,7 +16,10 @@ export default function SignInPage() {
           </h2>
         </div>
         
-        <SignInForm />
+        {/* SignInForm reads the URL (?verified=1), which needs a Suspense boundary. */}
+        <Suspense fallback={null}>
+          <SignInForm />
+        </Suspense>
       </div>
     </div>
   );
