@@ -80,6 +80,13 @@ export const authOptions = {
     },
     async signIn({ account, profile }) {
       if (account?.provider === 'google' && profile?.email) {
+        // Only accept addresses Google has confirmed the person owns. Always
+        // true for Gmail; can be false for a Google account made with another
+        // address that was never confirmed.
+        if (profile.email_verified !== true) {
+          return false;
+        }
+
         await connectDB();
         
         try {

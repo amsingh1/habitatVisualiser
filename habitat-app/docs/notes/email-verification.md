@@ -24,7 +24,10 @@ Code: `src/lib/emailVerification.js` (tokens, email text), `src/lib/mailer.js` (
   `emailVerificationRequired` field and keep logging in as before. To also require verification for them,
   set `emailVerificationRequired: true` on those users in MongoDB; they can then use "Send verification
   email again" on the login page. Not done by default so nobody is locked out by surprise.
-- **Google sign-in is unchanged.** Google has already verified the address (`emailVerified` is set on creation).
+- **Google sign-in needs no email from us**: Google has already verified the address (`emailVerified` is set
+  on creation). The `signIn` callback refuses a Google login unless Google's profile says
+  `email_verified: true` (always true for Gmail; can be false for a Google account made with another address
+  that was never confirmed). Refused users see next-auth's "Access Denied" page.
 - Only a SHA-256 hash of the token is stored. Links are valid 24 hours and work once.
 - At most one verification email per account per minute.
 - Resend answers the same way whether or not the email is registered, so it cannot be used to find accounts.
