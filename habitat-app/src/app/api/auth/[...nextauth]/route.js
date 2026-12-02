@@ -4,6 +4,7 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import { compare } from 'bcryptjs';
 import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
+import { EMAIL_NOT_VERIFIED, needsVerification } from '@/lib/emailVerification';
 
 export const authOptions = {
   providers: [
@@ -43,6 +44,12 @@ export const authOptions = {
         // Incorrect password
         if (!isPasswordMatch) {
           throw new Error('Password doesn\'t match');
+        }
+
+        // Email/password accounts must confirm their email first. Checked
+        // after the password so it does not tell strangers the account exists.
+        if (needsVerification(user)) {
+          throw new Error(EMAIL_NOT_VERIFIED);
         }
 
         return {

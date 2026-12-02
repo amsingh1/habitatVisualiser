@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import ResendVerification from '@/components/auth/ResendVerification';
 
 export default function SignUpForm() {
   const [name, setName] = useState('');
@@ -12,6 +13,10 @@ export default function SignUpForm() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // Set after a successful signup: the account exists but needs the email link.
+  const [pendingEmail, setPendingEmail] = useState('');
+  // Signup refused because this email already waits for verification.
+  const [awaitingVerification, setAwaitingVerification] = useState(false);
   const router = useRouter();
   const { status } = useSession();
 
@@ -25,6 +30,7 @@ export default function SignUpForm() {
     e.preventDefault();
     setLoading(true);
     setError('');
+    setAwaitingVerification(false);
 
     // Check if passwords match
     if (password !== confirmPassword) {
@@ -49,28 +55,49 @@ export default function SignUpForm() {
       const data = await response.json();
 
       if (!response.ok) {
+        if (data.code === 'EMAIL_NOT_VERIFIED') {
+          setAwaitingVerification(true);
+        }
         throw new Error(data.message || 'Something went wrong');
       }
 
-      // Sign the user in after successful registration
-      const result = await signIn('credentials', {
-        redirect: false,
-        email,
-        password,
-      });
-
-      if (result.error) {
-        throw new Error(result.error);
-      }
-
-      // Redirect to dashboard or homepage
-      router.push('/');
-      router.refresh();
+      // The account cannot be used until the email link is clicked, so the
+      // user is not signed in here; show the "check your email" message.
+      setPendingEmail(email);
+      setPassword('');
+      setConfirmPassword('');
+      setLoading(false);
     } catch (error) {
       setError(error.message);
       setLoading(false);
     }
   };
+
+  if (pendingEmail) {
+    return (
+      <div className="space-y-6">
+        <div className="bg-emerald-50 border border-emerald-300 text-emerald-900 px-4 py-4 rounded" role="status">
+          <p className="font-medium">Check your email</p>
+          <p className="mt-2 text-sm">
+            We sent a verification link to <strong className="break-all">{pendingEmail}</strong>.
+            Click the link in the email to activate your account, then log in.
+            The link is valid for 24 hours.
+          </p>
+          <p className="mt-2 text-sm">
+            No email? Check your spam folder, or send it again.
+          </p>
+        </div>
+
+        <ResendVerification email={pendingEmail} />
+
+        <div className="text-center">
+          <Link href="/auth/signin" className="font-medium text-emerald-700 hover:text-emerald-600">
+            Go to login
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -79,6 +106,8 @@ export default function SignUpForm() {
           <span className="block sm:inline">{error}</span>
         </div>
       )}
+
+      {awaitingVerification && <ResendVerification key={email} email={email} />}
       
       <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
         <div className="rounded-md shadow-sm -space-y-px">

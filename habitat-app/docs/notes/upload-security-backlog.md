@@ -13,8 +13,9 @@ abuse surface:
   upload to Cloudinary repeatedly without ever saving a record.
 - Each signature is locked to one new file name (`public_id`), so one signature creates one image. Capping
   signatures per user therefore caps uploads per user.
-- **Signup is open**: `src/app/api/auth/register/route.js` takes any name, email and password with no email
-  verification. "Logged in" is weak protection; one person can create many accounts.
+- **Signup is open**: `src/app/api/auth/register/route.js` takes any name, email and password. Since
+  2026-12-02 the email must be verified before login (see `email-verification.md`), but one person with many
+  mailboxes can still create many accounts.
 - Cloudinary signatures cannot carry a size limit. The only per-file cap is the plan's (10 MB / 25 MP on the
   Free plan). The Free plan has 25 credits per month; filling storage could break uploads for everyone.
 
@@ -36,8 +37,9 @@ abuse surface:
 - The email/password login (`CredentialsProvider` in `src/app/api/auth/[...nextauth]/route.js`) can be
   guessed at. Limit failed attempts per email and per IP.
 
-### 4. Decide on signup verification
-Open question for the owner: is open signup intended?
+### 4. Decide on signup verification — done 2026-12-02 (email verification)
+Done: email/password accounts must click an emailed link before they can log in. Details and owner to-dos
+in `email-verification.md`. Original question, kept for history:
 - Email verification before an account may upload, or
 - Google-only sign-in for uploading (Google already verifies the email), or
 - Keep open signup and rely on the limits above.

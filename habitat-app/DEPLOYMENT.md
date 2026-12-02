@@ -15,6 +15,10 @@ The app image `amsingh2/habitat-app:latest` is pulled from Docker Hub; nothing i
    (with the `/api/auth/callback/google` redirect URI), so no Google changes are needed for this domain.
    The site must be served over HTTPS; `NEXTAUTH_URL` stays `https://vegif.eu`.
 3. Put a TLS reverse proxy in front (see below).
+4. Email/password signup sends a verification email, so `.env.local` needs the `SMTP_HOST`, `SMTP_PORT`,
+   `SMTP_USER`, `SMTP_PASSWORD` and `EMAIL_FROM` variables (see `.env.local.example`). Without them signup
+   with email/password fails with "We could not send the verification email"; Google sign-in still works.
+   Restart the app container after changing `.env.local`. Details: `docs/notes/email-verification.md`.
 
 ## Deploy
 Run from this folder:
@@ -95,6 +99,9 @@ Then `nginx -t && systemctl reload nginx`. Caddy has no body limit by default, s
 - Port 3001 in use: free it or change the port mapping in `docker-compose.yml`.
 - `mongodb` not healthy: `docker compose logs mongodb` (look for restore errors on first start).
 - Google sign-in fails: check `NEXTAUTH_URL` and the registered redirect URI.
+- Signup says "We could not send the verification email": `docker compose logs nextjs-app` shows the SMTP
+  error (wrong host/port/password, or `EMAIL_FROM` not allowed by the email service). The link in the email
+  uses `NEXTAUTH_URL`.
 - Uploading a photo fails: the form names the photo and the reason. Check the browser dev tools Network tab:
   `/api/upload/sign` 401 = not logged in, 500 = `CLOUDINARY_*` variables missing; the request to
   `api.cloudinary.com` shows Cloudinary's own error (e.g. file over the plan's 10 MB / 25 MP limit).
