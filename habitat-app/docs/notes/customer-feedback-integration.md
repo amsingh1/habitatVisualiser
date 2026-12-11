@@ -27,14 +27,22 @@ as `main`, none new.
 
 - `main` (Next.js 16.4.3) no longer builds: `next build` stops with
   `SecurityFatalError`. The Next.js upgrade must go in with or before anything else.
-- `pnpm audit` still reports mongodb, mongoose, cross-spawn, glob, minimatch
-  advisories (also on `main`); CI blocks on high/critical. Separate task
-  (mongodb fix needs driver 7.8+, a major bump).
+- `pnpm audit` reported mongodb, mongoose, cross-spawn, glob, minimatch
+  advisories (also on `main`); CI blocked on high/critical. Fixed on branch
+  `security/audit-mongoose9`: mongoose 9.13.4 (uses mongodb driver 7.9, the
+  critical SRV fix needs 7.8+, which Mongoose 8 cannot use), direct `mongodb`
+  ~7.9.1 (only the backfill script uses it), override cross-spawn >=7.1.2.
+  `findByIdAndUpdate` option `new: true` replaced by `returnDocument: 'after'`
+  (deprecated in Mongoose 9). Production Mongo is `mongo:8.0` (docker-compose),
+  same major as the local test DB.
+- Remaining after that fix: 4 moderate advisories (glob, minimatch via
+  archiver and eslint-config-next). CI does not block on moderate.
+- Mongoose warns "Duplicate schema index on {code:1}" for `eu_veg_units`
+  (field `index: true` plus `schema.index()`). Already there with Mongoose 8; harmless, not changed.
 
 ## Still to do
 
-- Merge to `main` via PRs, owner decision. Each feature branch is still on
-  Next.js 16.4.3 until rebased on the upgrade.
+- Merged to `main` as PR #44 (one PR for all customer-feedback branches).
 - Vegetation code backfill (`scripts/backfill-veg-codes.mjs`): report-only run on the
   local DB: 19 records, 17 to update, 0 not found. Not applied. On the live
   database: back up first, then report, then `--apply`.
