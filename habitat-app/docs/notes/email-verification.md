@@ -65,6 +65,19 @@ Code: `src/lib/emailVerification.js` (tokens, email text), `src/lib/mailer.js` (
 - Pages checked in a browser against the production build with mocked API answers.
 - **Not tested against a real MongoDB** (no MongoDB available in that sandbox): run the to-do test above.
 
+## Tested locally (2026-12-11, on Next 16.5.1 / Mongoose 9, local MongoDB, SMTP_HOST empty)
+
+- Browser (Playwright, Firefox): signup shows "Check your email" and the link is printed to the server log;
+  login before verifying is refused with "send again"; resend respects the 1-minute cooldown, then sends a new
+  link; the old link, a made-up link and an expired link are refused; the new link verifies and redirects to
+  login; login then works; an account created before this change (no `emailVerificationRequired`) logs in.
+- Signup API: re-register after expiry replaces the pending account; while pending it answers "waiting for
+  verification"; a verified address answers "User already exists".
+- Google `signIn` callback called directly against the local database (no real Google login): unverified
+  Google address refused and no user created; new Google user created verified; pending password account
+  taken over (password removed, old password then refused at login); verified and older accounts unchanged.
+- Not tested: a real Google OAuth round trip, and real SMTP delivery (needs the production settings).
+
 ## Still open
 
 - Rate limits per IP on signup/login/resend (`upload-security-backlog.md` items 2 and 3).
