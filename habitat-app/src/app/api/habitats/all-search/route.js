@@ -5,6 +5,8 @@ import Habitat from '@/models/Habitat';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import escapeRegex from '@/lib/escapeRegex';
+import { vegTypeCondition } from '@/lib/vegTypeSearch';
+import wordStartRegex from '@/lib/wordStartRegex';
 
 export async function GET(req) {
   try {
@@ -59,9 +61,8 @@ export async function GET(req) {
     if (hasAdvancedSearch) {
       // Add conditions for each non-empty field
       if (advancedHabitatName && advancedHabitatName.trim()) {
-        andConditions.push({
-          habitatName: { $regex: '^' + escapeRegex(advancedHabitatName.trim()), $options: 'i' }
-        });
+        // Vegetation type matches the alliance, order or class
+        andConditions.push(vegTypeCondition(advancedHabitatName.trim()));
       }
 
       if (advancedCountry && advancedCountry.trim()) {
@@ -72,7 +73,8 @@ export async function GET(req) {
 
       if (advancedState && advancedState.trim()) {
         andConditions.push({
-          state: { $regex: '^' + escapeRegex(advancedState.trim()), $options: 'i' }
+          // State/Region: match the start of any word (region or site name)
+          state: wordStartRegex(advancedState.trim())
         });
       }
 
@@ -91,9 +93,17 @@ export async function GET(req) {
     } else if (searchText.trim()) {
       // Simple search mode - If search text is provided, add text search condition
       // Create search condition for the selected field - using exact match (case insensitive)
-      andConditions.push({
-        [searchField]: { $regex: `^${escapeRegex(searchText)}`, $options: 'i' }
-      });
+      if (searchField === 'habitatName') {
+        // Vegetation type matches the alliance, order or class
+        andConditions.push(vegTypeCondition(searchText));
+      } else if (searchField === 'state') {
+        // State/Region: match the start of any word (region or site name)
+        andConditions.push({ state: wordStartRegex(searchText) });
+      } else {
+        andConditions.push({
+          [searchField]: { $regex: `^${escapeRegex(searchText)}`, $options: 'i' }
+        });
+      }
     }
     
     // Combine all AND conditions

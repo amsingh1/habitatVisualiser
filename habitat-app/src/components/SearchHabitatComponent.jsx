@@ -3,6 +3,16 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 
+// Second line of a vegetation type suggestion, e.g. "Order" or
+// "Alliance · Code: RA01A". The level tells the user that picking an order or
+// class finds every record that belongs to it.
+function vegSuggestionDetail(suggestion) {
+  const parts = [];
+  if (suggestion.level) parts.push(suggestion.level);
+  if (suggestion.code) parts.push(`Code: ${suggestion.code}`);
+  return parts.join(' · ');
+}
+
 export default function SearchHabitatComponent({ context = 'habitats' }) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -26,7 +36,7 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
     { id: 'habitatName', label: 'Vegetation type', enabledIn: ['habitats', 'personal'] },
     { id: 'state', label: 'State/Region', enabledIn: ['habitats', 'personal'] },
     { id: 'country', label: 'Country', enabledIn: ['habitats', 'personal'] },
-    { id: 'userName', label: 'User Name', enabledIn: ['habitats'] },
+    { id: 'userName', label: 'User name', enabledIn: ['habitats'] },
   ];
   
   // Determine which fields to show based on context
@@ -34,7 +44,7 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
   
   // Month and sort options
   const months = [
-    { value: 'all', label: 'All Months' },
+    { value: 'all', label: 'All months' },
     { value: '1', label: 'January' },
     { value: '2', label: 'February' },
     { value: '3', label: 'March' },
@@ -51,7 +61,7 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
   
   const currentYearValue = new Date().getFullYear();
   const years = [
-    { value: 'all', label: 'All Years' },
+    { value: 'all', label: 'All years' },
     ...Array.from({ length: currentYearValue - 2024 }, (_, i) => ({
       value: String(currentYearValue - i),
       label: String(currentYearValue - i)
@@ -59,10 +69,10 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
   ];
   
   const sortOptions = [
-    { value: 'upload_desc', label: 'Newest Upload' },
-    { value: 'upload_asc', label: 'Oldest Upload' },
-    { value: 'observation_desc', label: 'Observation Date (Recent)' },
-    { value: 'observation_asc', label: 'Observation Date (Oldest)' },
+    { value: 'upload_desc', label: 'Newest upload' },
+    { value: 'upload_asc', label: 'Oldest upload' },
+    { value: 'observation_desc', label: 'Observation date (recent)' },
+    { value: 'observation_asc', label: 'Observation date (oldest)' },
     { value: 'vegetation_asc', label: 'Vegetation A-Z' },
     { value: 'vegetation_desc', label: 'Vegetation Z-A' },
   ];
@@ -575,7 +585,9 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
                     type="text"
                     value={searchText}
                     onChange={handleSearchChange}
-                    placeholder={`Search by ${availableFields.find(f => f.id === selectedField)?.label || 'field'}...`}
+                    placeholder={selectedField === 'habitatName'
+                      ? 'Search by alliance, order or class...'
+                      : `Search by ${availableFields.find(f => f.id === selectedField)?.label || 'field'}...`}
                     className="flex-1 h-10 px-4 py-2 text-gray-700 focus:outline-none"
                   />
                   
@@ -622,8 +634,8 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
                                     ? `${suggestion.habitatName.substring(0, 40)}...` 
                                     : suggestion.habitatName}
                                 </span>
-                                {suggestion.code && (
-                                  <span className="text-sm text-gray-500">Code: {suggestion.code}</span>
+                                {vegSuggestionDetail(suggestion) && (
+                                  <span className="text-sm text-gray-500">{vegSuggestionDetail(suggestion)}</span>
                                 )}
                               </div>
                             )}
@@ -645,7 +657,7 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
                 onClick={toggleAdvancedMode}
                 className="text-sm text-emerald-700 hover:text-emerald-900 font-medium"
               >
-                Advanced Search
+                Advanced search
               </button>
             </div>
           </>
@@ -653,13 +665,13 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
           /* Advanced Search Mode */
           <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-3">
             <div className="flex justify-between items-center mb-2">
-              <h3 className="text-sm font-semibold text-gray-700">Advanced Search</h3>
+              <h3 className="text-sm font-semibold text-gray-700">Advanced search</h3>
               <button
                 type="button"
                 onClick={toggleAdvancedMode}
                 className="text-sm text-gray-600 hover:text-gray-800"
               >
-                × Simple Search
+                × Simple search
               </button>
             </div>
             
@@ -671,7 +683,7 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
                   value={advancedCriteria.habitatName}
                   onChange={(e) => handleAdvancedInputChange('habitatName', e.target.value)}
                   onFocus={() => setActiveSuggestionField('habitatName')}
-                  placeholder="Vegetation type..."
+                  placeholder="Vegetation type (alliance, order or class)..."
                   className="flex-1 h-10 px-4 py-2 border border-gray-200 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 />
                 {advancedCriteria.habitatName && (
@@ -699,8 +711,8 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
                         ) : (
                           <div className="flex flex-col">
                             <span className="font-medium">{suggestion.habitatName}</span>
-                            {suggestion.code && (
-                              <span className="text-sm text-gray-500">Code: {suggestion.code}</span>
+                            {vegSuggestionDetail(suggestion) && (
+                              <span className="text-sm text-gray-500">{vegSuggestionDetail(suggestion)}</span>
                             )}
                           </div>
                         )}
@@ -798,7 +810,7 @@ export default function SearchHabitatComponent({ context = 'habitats' }) {
                     value={advancedCriteria.userName}
                     onChange={(e) => handleAdvancedInputChange('userName', e.target.value)}
                     onFocus={() => setActiveSuggestionField('userName')}
-                    placeholder="User Name..."
+                    placeholder="User name..."
                     className="flex-1 h-10 px-4 py-2 border border-gray-200 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                   />
                   {advancedCriteria.userName && (

@@ -8,6 +8,9 @@ Open issues, decisions and history are written down in `habitat-app/docs/notes/`
 
 - `habitat-app/docs/notes/image-upload-size.md` — photos upload directly from the browser to Cloudinary (signed, 10 photos, 10 MB / 25 MP each) and display through Cloudinary URL transformations; decisions, security checklist and owner to-dos are there. Do not add image compression: original-quality images are required.
 - `habitat-app/docs/notes/upload-security-backlog.md` — postponed security work for upload and signup (rate limits on signing, registration and login; email/Google verification; Cloudinary cleanup and account settings). Read before touching `/api/upload/sign` or `/api/auth/register`.
+- `habitat-app/docs/notes/vegetation-type-search.md` — the vegetation type search matches alliance, order and class; what older records store, and the test checklist still to run before merging.
+- `habitat-app/docs/notes/export-format.md` — export ZIP/CSV naming and columns, and the vegetation code backfill the owner still has to run.
+- `habitat-app/docs/notes/customer-feedback-integration.md` — integration test of the customer feedback branches (Dec 2026): merge order, conflicts, results and what is still to do.
 
 ## Working rules
 

@@ -42,7 +42,7 @@ function LayerControl() {
 
     // Add layer switcher with Street Map already selected
     L.control.layers(
-      { 'Street Map': streetLayer, 'Aerial Map': aerialLayer },
+      { 'Street map': streetLayer, 'Aerial map': aerialLayer },
       {},
       { position: 'topright', collapsed: true }
     ).addTo(map);
