@@ -443,7 +443,7 @@ export async function PUT(req) {
     const updatedHabitat = await Habitat.findByIdAndUpdate(
       habitatId,
       updateOps,
-      { new: true } // Return the updated document
+      { returnDocument: 'after' } // Return the updated document
     );
     
     console.log("Habitat updated successfully:", updatedHabitat);

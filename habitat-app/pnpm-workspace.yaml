@@ -10,3 +10,4 @@ overrides:
   postcss-selector-parser@<7: '>=6.1.5 <7'
   source-map-js: '>=1.2.2'
   baseline-browser-mapping: '>=2.11.0'
+  'cross-spawn@>=7 <8': '>=7.1.2 <8'
