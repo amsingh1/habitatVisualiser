@@ -6,6 +6,7 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import escapeRegex from '@/lib/escapeRegex';
 import { vegTypeCondition } from '@/lib/vegTypeSearch';
+import wordStartRegex from '@/lib/wordStartRegex';
 
 export async function GET(req) {
   try {
@@ -72,7 +73,8 @@ export async function GET(req) {
 
       if (advancedState && advancedState.trim()) {
         andConditions.push({
-          state: { $regex: '^' + escapeRegex(advancedState.trim()), $options: 'i' }
+          // State/Region: match the start of any word (region or site name)
+          state: wordStartRegex(advancedState.trim())
         });
       }
 
@@ -94,6 +96,9 @@ export async function GET(req) {
       if (searchField === 'habitatName') {
         // Vegetation type matches the alliance, order or class
         andConditions.push(vegTypeCondition(searchText));
+      } else if (searchField === 'state') {
+        // State/Region: match the start of any word (region or site name)
+        andConditions.push({ state: wordStartRegex(searchText) });
       } else {
         andConditions.push({
           [searchField]: { $regex: `^${escapeRegex(searchText)}`, $options: 'i' }

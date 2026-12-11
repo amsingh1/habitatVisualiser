@@ -6,6 +6,7 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import escapeRegex from '@/lib/escapeRegex';
 import { vegTypeSuggestionCondition, buildVegTypeSuggestions } from '@/lib/vegTypeSearch';
+import wordStartRegex from '@/lib/wordStartRegex';
 
 // API endpoint to get autocomplete suggestions
 export async function GET(req) {
@@ -72,7 +73,10 @@ export async function GET(req) {
     // Regular search for other fields
     if (searchText.trim()) {
       const fieldCondition = {
-        [searchField]: { $regex: '^' + escapeRegex(searchText), $options: 'i' }
+        // State/Region: match the start of any word (region or site name)
+        [searchField]: searchField === 'state'
+          ? wordStartRegex(searchText)
+          : { $regex: '^' + escapeRegex(searchText), $options: 'i' }
       };
 
       if (Object.keys(searchQuery).length > 0) {
