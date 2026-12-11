@@ -48,7 +48,7 @@ export async function POST(req) {
         ],
       },
       { $set: fields },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!updated) {

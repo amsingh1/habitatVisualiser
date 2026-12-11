@@ -30,7 +30,7 @@ export async function POST(req) {
         $set: { emailVerified: new Date() },
         $unset: { verificationTokenHash: '', verificationTokenExpires: '' },
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
 
     if (!user) {
