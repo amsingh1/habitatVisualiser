@@ -12,6 +12,10 @@ const nextConfig = {
     reactStrictMode: false,
     // Required for mongoose to work correctly in App Router server components
     serverExternalPackages: ['mongoose'],
+    // Next.js upgrade notices for agents: only for security advisories
+    experimental: {
+      agentUpgrade: 'security',
+    },
     images: {
       remotePatterns: [
         {
