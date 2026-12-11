@@ -1017,7 +1017,7 @@ export default function HabitatUpload() {
       // pull them back to the list.
       if (control.cancelled) return;
       setIsSaved(true);
-      setSuccess(isEditing ? 'Vegetation Record updated successfully!' : 'Vegetation Record uploaded successfully!');
+      setSuccess(isEditing ? 'Vegetation record updated successfully!' : 'Vegetation record uploaded successfully!');
       setTimeout(() => {
         if (!control.cancelled) router.push('/habitats');
       }, 1000);
@@ -1041,11 +1041,11 @@ export default function HabitatUpload() {
         ? `Remove ${plural(rejectedCount, 'rejected photo')} to continue`
         : failedCount > 0
           ? `Retry ${plural(failedCount, 'failed photo')} and save`
-          : isEditing ? 'Update Vegetation Record' : 'Upload Vegetation Record';
+          : isEditing ? 'Update vegetation record' : 'Upload vegetation record';
 
   return (
     <div className="bg-white shadow rounded-lg p-6 mb-6">
-      <h2 className="text-2xl font-bold mb-4">{isEditing ? 'Edit Vegetation Record' : 'Upload New Vegetation Record'}</h2>
+      <h2 className="text-2xl font-bold mb-4">{isEditing ? 'Edit vegetation record' : 'Upload new vegetation record'}</h2>
       
       {error && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -1072,7 +1072,7 @@ export default function HabitatUpload() {
             {/* Show existing images if editing */}
             {isEditing && existingImages && existingImages.length > 0 && (
               <>
-                <h3 className="text-sm font-medium text-gray-700 mb-2">Current Images:</h3>
+                <h3 className="text-sm font-medium text-gray-700 mb-2">Current images:</h3>
                 <div className="grid grid-cols-3 gap-4 mb-4">
                   {existingImages.map((imageUrl, index) => (
                     <div key={`existing-${index}`} className="relative h-64 inline-block">
@@ -1104,7 +1104,7 @@ export default function HabitatUpload() {
             {/* Show new file previews */}
             {previews && previews.length > 0 && (
               <>
-                {isEditing && <h3 className="text-sm font-medium text-gray-700 mb-2">New Images to Add:</h3>}
+                {isEditing && <h3 className="text-sm font-medium text-gray-700 mb-2">New images to add:</h3>}
                 <div className="grid grid-cols-3 gap-4">
                   {previews.map((preview, index) => {
                     const photoError = uploadErrors[index];
@@ -1235,7 +1235,7 @@ export default function HabitatUpload() {
         {/* Vegetation Class (mandatory) */}
         <div className="mb-4">
           <label htmlFor="vegClass" className="block text-sm font-medium text-gray-700 mb-1">
-            Vegetation Class <span className="text-red-500">*</span>
+            Vegetation class <span className="text-red-500">*</span>
           </label>
           <VegUnitCombobox
             id="vegClass"
@@ -1254,7 +1254,7 @@ export default function HabitatUpload() {
         {/* Vegetation Order (optional) */}
         <div className="mb-4">
           <label htmlFor="vegOrder" className="block text-sm font-medium text-gray-700 mb-1">
-            Vegetation Order
+            Vegetation order
           </label>
           <VegUnitCombobox
             id="vegOrder"
@@ -1273,7 +1273,7 @@ export default function HabitatUpload() {
         {/* Vegetation Alliance (optional) */}
         <div className="mb-4">
           <label htmlFor="vegAlliance" className="block text-sm font-medium text-gray-700 mb-1">
-            Vegetation Alliance
+            Vegetation alliance
           </label>
           <VegUnitCombobox
             id="vegAlliance"

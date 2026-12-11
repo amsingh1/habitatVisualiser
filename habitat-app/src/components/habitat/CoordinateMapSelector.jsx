@@ -152,7 +152,7 @@ export default function CoordinateMapSelector({ currentCoordinate, onSelectCoord
 
     // Layer switcher with better separation and collapsed by default for cleaner UI
     L.control.layers(
-      { 'Street Map': streetLayer, 'Aerial Map': aerialLayer },
+      { 'Street map': streetLayer, 'Aerial map': aerialLayer },
       {},
       { position: 'topright', collapsed: true }
     ).addTo(map);
