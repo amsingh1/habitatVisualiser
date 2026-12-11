@@ -28,6 +28,11 @@ Code: `src/lib/emailVerification.js` (tokens, email text), `src/lib/mailer.js` (
   on creation). The `signIn` callback refuses a Google login unless Google's profile says
   `email_verified: true` (always true for Gmail; can be false for a Google account made with another address
   that was never confirmed). Refused users see next-auth's "Access Denied" page.
+- **Google takes over a pending password signup.** If an email/password account for the same address is
+  still waiting for verification, a Google sign-in (with a Google-verified address) marks it verified, sets
+  `provider: 'google'` and removes the password and pending link, so whoever chose that password cannot use
+  it. Verified and older accounts are left unchanged. (Taken from the earlier local version "A", which is
+  kept on the local branch `email-verification-a`.)
 - Only a SHA-256 hash of the token is stored. Links are valid 24 hours and work once.
 - At most one verification email per account per minute.
 - Resend answers the same way whether or not the email is registered, so it cannot be used to find accounts.

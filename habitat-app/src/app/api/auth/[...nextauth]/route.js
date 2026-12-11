@@ -102,8 +102,25 @@ export const authOptions = {
               provider: 'google',
               emailVerified: new Date(),
             });
+          } else if (needsVerification(userExists)) {
+            // Someone signed up with a password for this address but never
+            // clicked the link; Google has just proved who owns it. Hand the
+            // account to the owner: mark it verified and drop the unproven
+            // password and pending link, so whoever chose that password
+            // cannot log in with it later.
+            await User.updateOne(
+              { _id: userExists._id, emailVerified: null },
+              {
+                $set: { emailVerified: new Date(), provider: 'google' },
+                $unset: {
+                  password: '',
+                  verificationTokenHash: '',
+                  verificationTokenExpires: '',
+                },
+              }
+            );
           }
-          
+
           return true;
         } catch (error) {
           console.log('Error checking if user exists: ', error);
