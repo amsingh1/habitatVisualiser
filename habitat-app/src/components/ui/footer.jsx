@@ -14,7 +14,7 @@ export default function Footer() {
             </span>
             <span className="font-bold text-sm">Vegif</span>
             <span className="text-emerald-200/70 text-sm hidden sm:inline">
-              &middot; Documenting Europe&rsquo;s habitats
+              &middot; Documenting Europe&rsquo;s vegetation
             </span>
           </div>
 
