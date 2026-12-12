@@ -5,6 +5,8 @@ SMTP settings on the server and the vegif.eu DNS records (see "Production checkl
 
 Email service in use: **Brevo** (SMTP). Any SMTP service works; only the settings change.
 
+**Going live:** follow the checklist in `email-verification-go-live.md`.
+
 ## How it works
 
 1. `/api/auth/register` creates the user with `emailVerificationRequired: true` and a verification token, and

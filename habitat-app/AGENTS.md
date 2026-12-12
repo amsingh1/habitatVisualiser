@@ -36,6 +36,9 @@ that area, and update it when you change the feature or leave something unfinish
   Brevo and DNS (SPF/DKIM/DMARC) setup, how to test locally with and without real email, production
   checklist, troubleshooting. Read before touching signup, login, `src/lib/mailer.js` or
   `src/lib/emailVerification.js`.
+- `docs/notes/email-verification-go-live.md`: step-by-step go-live checklist for email verification (who
+  does what, Brevo, DNS records SPF/DKIM/DMARC with a message for the DNS person, server settings, live
+  test, troubleshooting). Read before deploying email verification or changing its production setup.
 - `docs/notes/upload-security-backlog.md`: postponed security work for upload and signup (rate limits on
   signing, registration and login; Cloudinary cleanup and account settings). Read before touching
   `/api/upload/sign` or `/api/auth/register`.
