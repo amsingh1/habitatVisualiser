@@ -196,6 +196,16 @@ open the email → ⋮ → **Show original**: SPF, DKIM and DMARC must all say *
   resend; normal addresses including `first.last+tag@sub.domain` accepted; email greeting contains no typed
   text; Google takeover uses Google's name; SMTP login errors contain no password; no secrets or personal data
   in the committed files.
+- **2026-12-12 (whole app, before the pull request):** locked install (`--frozen-lockfile`), lint (same 12
+  findings as main, none in changed files), build. Development mode, email off: logged-out pages and APIs
+  (private ones answer 401 or redirect to login); new user signup, login refused before verifying, verify,
+  login; logged in: home, Explore (search, autocomplete, year filter, sort, advanced search, map), upload page
+  and upload signing (no secret returned), create, list, edit a record, CSV download, Community leaderboards,
+  sign out from the menu. Production mode (`next start`, email off): pages, signup fails cleanly with no
+  account left and no link in the log, field messages, login of an account created before this change.
+  Not tested: a real photo upload to Cloudinary, the ZIP download (fetches photos from Cloudinary), deleting
+  records. Seen, not changed (same on main): the Explore suggestion list stays open after Enter until you
+  click elsewhere.
 - **Not tested yet:** a real Google OAuth round trip; sending from `no-reply@vegif.eu` (waits for DNS);
   production.
 
