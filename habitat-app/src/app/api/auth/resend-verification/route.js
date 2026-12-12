@@ -8,6 +8,7 @@ import {
   needsVerification,
   sendVerificationEmail,
 } from '@/lib/emailVerification';
+import { emailAddressProblem } from '@/lib/emailAddress';
 
 // Same answer whether or not the address has an account waiting for
 // verification, so this cannot be used to find out who is registered.
@@ -30,7 +31,7 @@ export async function POST(req) {
 
     if (!isPlainEmailAddress(email)) {
       return NextResponse.json(
-        { message: 'Please enter a single, valid email address.' },
+        { message: emailAddressProblem(email), field: 'email' },
         { status: 400 }
       );
     }

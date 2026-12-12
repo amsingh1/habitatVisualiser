@@ -5,6 +5,24 @@ import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import ResendVerification from '@/components/auth/ResendVerification';
+import FieldError, { fieldBorder } from '@/components/auth/FieldError';
+import { emailAddressProblem } from '@/lib/emailAddress';
+
+const FIELD_ORDER = ['name', 'email', 'password', 'confirmPassword'];
+
+// Checks every field and says what is wrong with each one ('' = fine).
+function validate({ name, email, password, confirmPassword }) {
+  return {
+    name: name.trim() ? '' : 'Please enter your name.',
+    email: emailAddressProblem(email),
+    password: password ? '' : 'Please choose a password.',
+    confirmPassword: !confirmPassword
+      ? 'Please enter the password again.'
+      : confirmPassword !== password
+        ? 'The passwords do not match.'
+        : '',
+  };
+}
 
 export default function SignUpForm() {
   const [name, setName] = useState('');
@@ -12,6 +30,8 @@ export default function SignUpForm() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  // Message per field, shown under that field.
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   // Set after a successful signup: the account exists but needs the email link.
   const [pendingEmail, setPendingEmail] = useState('');
@@ -26,19 +46,26 @@ export default function SignUpForm() {
     return null;
   }
 
+  // Typing in a field removes its message.
+  const update = (field, setter) => (e) => {
+    setter(e.target.value);
+    if (fieldErrors[field]) setFieldErrors((prev) => ({ ...prev, [field]: '' }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
     setAwaitingVerification(false);
 
-    // Check if passwords match
-    if (password !== confirmPassword) {
-      setError("Passwords don't match");
-      setLoading(false);
+    const errors = validate({ name, email, password, confirmPassword });
+    setFieldErrors(errors);
+    const firstInvalid = FIELD_ORDER.find((field) => errors[field]);
+    if (firstInvalid) {
+      document.getElementById(`signup-${firstInvalid}`)?.focus();
       return;
     }
 
+    setLoading(true);
     try {
       const response = await fetch('/api/auth/register', {
         method: 'POST',
@@ -57,6 +84,13 @@ export default function SignUpForm() {
       if (!response.ok) {
         if (data.code === 'EMAIL_NOT_VERIFIED') {
           setAwaitingVerification(true);
+        }
+        // A problem with the address itself is shown under the email field.
+        if (data.field === 'email') {
+          setFieldErrors((prev) => ({ ...prev, email: data.message }));
+          document.getElementById('signup-email')?.focus();
+          setLoading(false);
+          return;
         }
         throw new Error(data.message || 'Something went wrong');
       }
@@ -99,6 +133,9 @@ export default function SignUpForm() {
     );
   }
 
+  const inputBase =
+    'appearance-none relative block w-full px-3 py-2 border rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:z-10 sm:text-sm';
+
   return (
     <>
       {error && (
@@ -108,72 +145,85 @@ export default function SignUpForm() {
       )}
 
       {awaitingVerification && <ResendVerification key={email} email={email} />}
-      
-      <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-        <div className="rounded-md shadow-sm -space-y-px">
+
+      {/* noValidate: our own messages below each field replace the browser's popups. */}
+      <form className="mt-8 space-y-6" onSubmit={handleSubmit} noValidate>
+        <div className="space-y-3">
           <div>
-            <label htmlFor="name" className="sr-only">
+            <label htmlFor="signup-name" className="sr-only">
               Full name
             </label>
             <input
-              id="name"
+              id="signup-name"
               name="name"
               type="text"
               autoComplete="name"
               required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-emerald-600 focus:border-emerald-600 focus:z-10 sm:text-sm"
+              aria-invalid={Boolean(fieldErrors.name)}
+              aria-describedby={fieldErrors.name ? 'signup-name-error' : undefined}
+              className={`${inputBase} ${fieldBorder(fieldErrors.name)}`}
               placeholder="Full name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={update('name', setName)}
             />
+            <FieldError id="signup-name-error" message={fieldErrors.name} />
           </div>
           <div>
-            <label htmlFor="email-address" className="sr-only">
+            <label htmlFor="signup-email" className="sr-only">
               Email address
             </label>
             <input
-              id="email-address"
+              id="signup-email"
               name="email"
               type="email"
               autoComplete="email"
               required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-emerald-600 focus:border-emerald-600 focus:z-10 sm:text-sm"
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? 'signup-email-error' : undefined}
+              className={`${inputBase} ${fieldBorder(fieldErrors.email)}`}
               placeholder="Email address"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={update('email', setEmail)}
             />
+            <FieldError id="signup-email-error" message={fieldErrors.email} />
           </div>
           <div>
-            <label htmlFor="password" className="sr-only">
+            <label htmlFor="signup-password" className="sr-only">
               Password
             </label>
             <input
-              id="password"
+              id="signup-password"
               name="password"
               type="password"
               autoComplete="new-password"
               required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-emerald-600 focus:border-emerald-600 focus:z-10 sm:text-sm"
+              aria-invalid={Boolean(fieldErrors.password)}
+              aria-describedby={fieldErrors.password ? 'signup-password-error' : undefined}
+              className={`${inputBase} ${fieldBorder(fieldErrors.password)}`}
               placeholder="Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={update('password', setPassword)}
             />
+            <FieldError id="signup-password-error" message={fieldErrors.password} />
           </div>
           <div>
-            <label htmlFor="confirm-password" className="sr-only">
+            <label htmlFor="signup-confirmPassword" className="sr-only">
               Confirm password
             </label>
             <input
-              id="confirm-password"
+              id="signup-confirmPassword"
               name="confirm-password"
               type="password"
               autoComplete="new-password"
               required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-emerald-600 focus:border-emerald-600 focus:z-10 sm:text-sm"
+              aria-invalid={Boolean(fieldErrors.confirmPassword)}
+              aria-describedby={fieldErrors.confirmPassword ? 'signup-confirmPassword-error' : undefined}
+              className={`${inputBase} ${fieldBorder(fieldErrors.confirmPassword)}`}
               placeholder="Confirm password"
               value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              onChange={update('confirmPassword', setConfirmPassword)}
             />
+            <FieldError id="signup-confirmPassword-error" message={fieldErrors.confirmPassword} />
           </div>
         </div>
 

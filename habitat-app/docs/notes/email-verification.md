@@ -42,6 +42,22 @@ nodemailer), `src/components/auth/ResendVerification.jsx`, `src/app/auth/verify-
 - `nodemailer` 10 is used. `next-auth` 4 lists `nodemailer ^7` as an optional peer (only for its own Email
   provider, which this app does not use), so pnpm shows an "unmet peer" warning; it is harmless.
 
+## Form messages
+
+Signup, login and "Send verification email again" check the fields themselves (`noValidate`, no browser
+popups) and show a red message under the field that is wrong (`src/components/auth/FieldError.jsx`); typing
+in the field removes it, and the first wrong field gets the focus.
+
+- **Email rule:** one shared file, `src/lib/emailAddress.js`, used by the forms and by the API routes, so both
+  always agree. `emailAddressProblem()` says what is wrong in plain words (missing @, two @, nothing before or
+  after the @, no dot in the domain, dot in the wrong place, spaces, several addresses, characters not
+  allowed, too long). The API returns the same message with `field: 'email'`.
+- **Signup:** name, email (strict rule), password, repeat password (must match).
+- **Login:** only "email filled in and contains @" and "password filled in". The strict rule is **not** used
+  at login, because older accounts were created before it existed and must still be able to log in.
+- **Resend:** strict rule. When the address comes from the login form (no field shown), the message appears
+  below the button.
+
 ## Security
 
 - **Tokens:** 32 random bytes; only a SHA-256 hash is stored, so a database leak does not expose working
@@ -172,6 +188,10 @@ open the email → ⋮ → **Show original**: SPF, DKIM and DMARC must all say *
 - **2026-12-12 (signup form, browser):** the browser's own check stops most malformed addresses with a small
   popup ("Please enter an email address"); `a@b`, `a@example` and `a..b@example.test` pass the browser and
   are refused by the app with a visible message.
+- **2026-12-12 (form messages, browser):** each wrong-address case shows its own message under the field
+  and sends nothing to the server; empty fields and different passwords show messages; valid signup, an
+  existing address ("User already exists"), wrong password, an older account's login and the unverified-login
+  "send again" path still work.
 - **2026-12-12 (security review):** lists, display names, spaces and over-long addresses refused at signup and
   resend; normal addresses including `first.last+tag@sub.domain` accepted; email greeting contains no typed
   text; Google takeover uses Google's name; SMTP login errors contain no password; no secrets or personal data

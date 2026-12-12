@@ -5,9 +5,24 @@ import { signIn, useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import ResendVerification from '@/components/auth/ResendVerification';
+import FieldError, { fieldBorder } from '@/components/auth/FieldError';
 
 // Must match EMAIL_NOT_VERIFIED in src/lib/emailVerification.js.
 const EMAIL_NOT_VERIFIED = 'EMAIL_NOT_VERIFIED';
+
+// Login only checks that something sensible was typed. It does not apply the
+// strict signup rule (emailAddress.js): older accounts were created before
+// that rule existed and must still be able to log in.
+function validate({ email, password }) {
+  return {
+    email: !email.trim()
+      ? 'Please enter your email address.'
+      : !email.includes('@')
+        ? 'The email address needs an @, like name@example.com.'
+        : '',
+    password: password ? '' : 'Please enter your password.',
+  };
+}
 
 export default function SignInForm() {
   // /auth/verify-email sends people here with ?verified=1&email=... after success.
@@ -18,6 +33,8 @@ export default function SignInForm() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [notVerified, setNotVerified] = useState(false);
+  // Message per field, shown under that field.
+  const [fieldErrors, setFieldErrors] = useState({});
   const router = useRouter();
   const { status } = useSession();
 
@@ -29,9 +46,18 @@ export default function SignInForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
     setNotVerified(false);
+
+    const errors = validate({ email, password });
+    setFieldErrors(errors);
+    const firstInvalid = ['email', 'password'].find((field) => errors[field]);
+    if (firstInvalid) {
+      document.getElementById(firstInvalid === 'email' ? 'email-address' : 'password')?.focus();
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const result = await signIn('credentials', {
@@ -82,8 +108,9 @@ export default function SignInForm() {
         </div>
       )}
       
-      <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-        <div className="rounded-md shadow-sm -space-y-px">
+      {/* noValidate: our own messages below each field replace the browser's popups. */}
+      <form className="mt-8 space-y-6" onSubmit={handleSubmit} noValidate>
+        <div className="space-y-3">
           <div>
             <label htmlFor="email-address" className="sr-only">
               Email address
@@ -94,11 +121,17 @@ export default function SignInForm() {
               type="email"
               autoComplete="email"
               required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-emerald-600 focus:border-emerald-600 focus:z-10 sm:text-sm"
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? 'signin-email-error' : undefined}
+              className={`appearance-none relative block w-full px-3 py-2 border rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:z-10 sm:text-sm ${fieldBorder(fieldErrors.email)}`}
               placeholder="Email address"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: '' }));
+              }}
             />
+            <FieldError id="signin-email-error" message={fieldErrors.email} />
           </div>
           <div>
             <label htmlFor="password" className="sr-only">
@@ -110,11 +143,17 @@ export default function SignInForm() {
               type="password"
               autoComplete="current-password"
               required
-              className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-emerald-600 focus:border-emerald-600 focus:z-10 sm:text-sm"
+              aria-invalid={Boolean(fieldErrors.password)}
+              aria-describedby={fieldErrors.password ? 'signin-password-error' : undefined}
+              className={`appearance-none relative block w-full px-3 py-2 border rounded-md placeholder-gray-500 text-gray-900 focus:outline-none focus:z-10 sm:text-sm ${fieldBorder(fieldErrors.password)}`}
               placeholder="Password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: '' }));
+              }}
             />
+            <FieldError id="signin-password-error" message={fieldErrors.password} />
           </div>
         </div>
 

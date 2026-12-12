@@ -28,18 +28,8 @@ export function createVerificationToken() {
   };
 }
 
-// One plain address (name@domain.tld), at most 254 characters. Refuses lists
-// ("a@x.org, b@y.org"), display names ("Name <a@x.org>") and spaces: the mail
-// library would otherwise send one signup's email to several people, which
-// would let anyone use the signup form to send email from our domain.
-// Dots only between characters (no "a..b", ".a", "a.", "a@b..org"): such
-// addresses cannot receive mail, and bounces harm the sender reputation.
-const PART = String.raw`[^\s@,;:<>()[\]\\".]+`;
-const PLAIN_EMAIL = new RegExp(`^${PART}(?:\\.${PART})*@${PART}(?:\\.${PART})+$`);
-
-export function isPlainEmailAddress(email) {
-  return typeof email === 'string' && email.length <= 254 && PLAIN_EMAIL.test(email);
-}
+// The address rule lives in emailAddress.js, shared with the forms.
+export { isPlainEmailAddress } from '@/lib/emailAddress';
 
 // True for an account that must verify its email before it may log in.
 // Accounts created before verification existed have no

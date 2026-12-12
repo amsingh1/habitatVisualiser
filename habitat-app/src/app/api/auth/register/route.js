@@ -8,6 +8,7 @@ import {
   needsVerification,
   sendVerificationEmail,
 } from '@/lib/emailVerification';
+import { emailAddressProblem } from '@/lib/emailAddress';
 
 export async function POST(req) {
   try {
@@ -34,7 +35,7 @@ export async function POST(req) {
 
     if (!isPlainEmailAddress(email)) {
       return NextResponse.json(
-        { message: 'Please enter a single, valid email address.' },
+        { message: emailAddressProblem(email), field: 'email' },
         { status: 400 }
       );
     }
