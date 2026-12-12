@@ -18,7 +18,9 @@ The app image `amsingh2/habitat-app:latest` is pulled from Docker Hub; nothing i
 4. Email/password signup sends a verification email, so `.env.local` needs the `SMTP_HOST`, `SMTP_PORT`,
    `SMTP_USER`, `SMTP_PASSWORD` and `EMAIL_FROM` variables (see `.env.local.example`). Without them signup
    with email/password fails with "We could not send the verification email"; Google sign-in still works.
-   Restart the app container after changing `.env.local`. Details: `docs/notes/email-verification.md`.
+   After changing `.env.local`, recreate the app container so it reads the new values:
+   `docker compose up -d --force-recreate nextjs-app` (a plain `docker compose restart` keeps the old
+   values). Details: `docs/notes/email-verification.md`.
 
 ## Deploy
 Run from this folder:

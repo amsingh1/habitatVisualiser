@@ -4,10 +4,10 @@ Next.js app in `habitat-app/` (MongoDB, NextAuth, Cloudinary for images). Deploy
 
 ## Notes for agents
 
-Open issues, decisions and history are written down in `habitat-app/docs/notes/`. Read the relevant note before working on a related area, and add or update a note when you leave something unfinished.
+Open issues, decisions and history are written down in `habitat-app/docs/notes/`. Read the relevant note before working on a related area, and add or update a note when you leave something unfinished. When you add a note, list it here and in `habitat-app/AGENTS.md` with one line saying what it covers and when to read it.
 
 - `habitat-app/docs/notes/image-upload-size.md` — photos upload directly from the browser to Cloudinary (signed, 10 photos, 10 MB / 25 MP each) and display through Cloudinary URL transformations; decisions, security checklist and owner to-dos are there. Do not add image compression: original-quality images are required.
-- `habitat-app/docs/notes/email-verification.md` — email/password signup must verify the email (link sent over SMTP) before login; existing accounts and Google sign-in are unaffected. Read before touching signup, login or `src/lib/mailer.js`.
+- `habitat-app/docs/notes/email-verification.md` — email/password signup must verify the email (link sent over SMTP, Brevo) before login; existing accounts and Google sign-in are unaffected. Security decisions, settings, Brevo and DNS (SPF/DKIM/DMARC) setup, local testing with and without real email, production checklist, troubleshooting. Read before touching signup, login, `src/lib/mailer.js` or `src/lib/emailVerification.js`.
 - `habitat-app/docs/notes/upload-security-backlog.md` — postponed security work for upload and signup (rate limits on signing, registration and login; email/Google verification; Cloudinary cleanup and account settings). Read before touching `/api/upload/sign` or `/api/auth/register`.
 - `habitat-app/docs/notes/vegetation-type-search.md` — the vegetation type search matches alliance, order and class; what older records store, and the test checklist still to run before merging.
 - `habitat-app/docs/notes/export-format.md` — export ZIP/CSV naming and columns, and the vegetation code backfill the owner still has to run.

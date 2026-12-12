@@ -1,7 +1,9 @@
 # Email verification for email/password signup
 
-Status: **implemented 2026-12-02**, not yet deployed. Needs SMTP settings on the server before it can be
-used (see "Owner to-dos").
+Status: **implemented, tested locally with real email (2026-12-12), not yet deployed.** Production needs the
+SMTP settings on the server and the vegif.eu DNS records (see "Production checklist").
+
+Email service in use: **Brevo** (SMTP). Any SMTP service works; only the settings change.
 
 ## How it works
 
@@ -15,71 +17,170 @@ used (see "Owner to-dos").
    form then explains this and offers "Send verification email again".
 4. `/api/auth/resend-verification` sends a fresh link (the old one stops working).
 
-Code: `src/lib/emailVerification.js` (tokens, email text), `src/lib/mailer.js` (SMTP via nodemailer),
-`src/components/auth/ResendVerification.jsx`, `src/app/auth/verify-email/`.
+Code: `src/lib/emailVerification.js` (tokens, address check, email text), `src/lib/mailer.js` (SMTP via
+nodemailer), `src/components/auth/ResendVerification.jsx`, `src/app/auth/verify-email/`, the three routes in
+`src/app/api/auth/`, and the fields in `src/models/User.js`.
 
 ## Decisions
 
 - **Existing accounts are not affected.** Accounts created before this change have no
-  `emailVerificationRequired` field and keep logging in as before. To also require verification for them,
-  set `emailVerificationRequired: true` on those users in MongoDB; they can then use "Send verification
-  email again" on the login page. Not done by default so nobody is locked out by surprise.
+  `emailVerificationRequired` field and keep logging in as before. No database migration is needed. To also
+  require verification for them, set `emailVerificationRequired: true` on those users in MongoDB; they can then
+  use "Send verification email again" on the login page. Not done by default so nobody is locked out.
 - **Google sign-in needs no email from us**: Google has already verified the address (`emailVerified` is set
   on creation). The `signIn` callback refuses a Google login unless Google's profile says
   `email_verified: true` (always true for Gmail; can be false for a Google account made with another address
   that was never confirmed). Refused users see next-auth's "Access Denied" page.
 - **Google takes over a pending password signup.** If an email/password account for the same address is
-  still waiting for verification, a Google sign-in (with a Google-verified address) marks it verified, sets
-  `provider: 'google'` and removes the password and pending link, so whoever chose that password cannot use
-  it. Verified and older accounts are left unchanged. (Taken from the earlier local version "A", which is
-  kept on the local branch `email-verification-a`.)
-- Only a SHA-256 hash of the token is stored. Links are valid 24 hours and work once.
-- At most one verification email per account per minute.
-- Resend answers the same way whether or not the email is registered, so it cannot be used to find accounts.
-  (Signup itself still says "User already exists", as before.)
-- A pending, unverified signup whose link has expired is deleted when someone registers that email again,
-  so an address cannot be blocked for good by signing up with it and never verifying.
+  still waiting for verification, a Google sign-in (Google-verified address) marks it verified, sets
+  `provider: 'google'`, uses Google's name, and removes the password and pending link, so whoever chose that
+  password cannot use it. Verified and older accounts are left unchanged.
+- A pending signup whose link has expired is deleted when someone registers that email again, so an address
+  cannot be blocked for good by signing up with it and never verifying.
 - If sending the email fails, the new account is removed again and the user sees "We could not send the
   verification email", so they can retry.
-- The link is built from `NEXTAUTH_URL`, never from the request's Host header.
-- SMTP must use TLS (port 465) or STARTTLS (other ports); unencrypted SMTP is refused.
-- Development: without `SMTP_HOST`, the email (with the link) is printed to the server console instead.
-  In production a missing `SMTP_HOST` is an error.
 - `nodemailer` 10 is used. `next-auth` 4 lists `nodemailer ^7` as an optional peer (only for its own Email
   provider, which this app does not use), so pnpm shows an "unmet peer" warning; it is harmless.
 
-## Owner to-dos
+## Security
 
-- Choose an SMTP service and put its settings in the server's `.env.local` (`SMTP_HOST`, `SMTP_PORT`,
-  `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`), then restart the app container.
-- For good delivery (not landing in spam) verify the `vegif.eu` domain at the email service (SPF/DKIM DNS
-  records) and send from an address on that domain, e.g. `no-reply@vegif.eu`.
-- After deploying, test once: sign up with a real address, click the link, log in.
+- **Tokens:** 32 random bytes; only a SHA-256 hash is stored, so a database leak does not expose working
+  links. Valid 24 hours, single use (one atomic update verifies and removes it).
+- **Mail scanners:** the link opens a page that POSTs the token; a scanner that only opens (GETs) the link
+  does not use it up.
+- **Link target:** built from `NEXTAUTH_URL` only, never from the request's Host header.
+- **One plain address only:** signup and resend refuse lists (`a@x.org, b@y.org`), display names
+  (`"Name" <a@x.org>`), spaces and addresses over 254 characters. Without this, nodemailer sends one signup's
+  email to every address in the list, which would let anyone use the signup form to send email from our
+  domain (checked: it does).
+- **No user-typed text in the email:** the greeting is a fixed "Hello,". Anyone can sign up with someone
+  else's address, so the typed name would reach a stranger in an email from our domain.
+- **Account discovery:** resend gives the same answer whether or not an account exists. Signup and login
+  still say "User already exists" / "No user found", as before this change.
+- **Logs:** with `SMTP_HOST` empty and outside production, the email including its link is printed to the
+  server log (local testing only). In production nothing is printed; a missing `SMTP_HOST` is an error. A
+  failed SMTP login logs nodemailer's error, which does not contain the password (checked).
+- **Transport:** SMTP must use TLS (port 465) or STARTTLS (other ports); unencrypted SMTP is refused.
+- **Secrets:** SMTP settings live only in `.env.local` (git-ignored, locally and on the server). Never commit
+  them or paste them into chats, tickets or notes.
+- **Known gap:** no rate limit per IP yet (see "Still open").
 
-## Tested (2026-12-02)
+## Settings
 
-- Route handlers run in Node against an in-memory stand-in for the User collection, sending real email over
-  SMTP+STARTTLS to a local test mail server: signup, unverified login refused, wrong password unchanged,
-  resend + cooldown, old link invalid after resend, link single-use, expired link, re-register after expiry,
-  legacy accounts unaffected, mail failure rolls back the account, production without SMTP fails cleanly.
-- Pages checked in a browser against the production build with mocked API answers.
-- **Not tested against a real MongoDB** (no MongoDB available in that sandbox): run the to-do test above.
+In `habitat-app/.env.local` (locally) and the server's `.env.local` (docker-compose reads it):
 
-## Tested locally (2026-12-11, on Next 16.5.1 / Mongoose 9, local MongoDB, SMTP_HOST empty)
+| Variable | Value | Note |
+|---|---|---|
+| `SMTP_HOST` | `smtp-relay.brevo.com` | Empty = emails are only printed to the log (development only) |
+| `SMTP_PORT` | `587` | 587 = STARTTLS, 465 = TLS |
+| `SMTP_USER` | Brevo "Login" (SMTP tab) | Not an inbox and not the sender address |
+| `SMTP_PASSWORD` | Brevo **SMTP key** (starts with `xsmtpsib-`) | Not an API key (`xkeysib-`), not the Brevo account password |
+| `EMAIL_FROM` | `"Vegif <no-reply@vegif.eu>"` | Must be a sender/domain verified in Brevo |
+| `NEXTAUTH_URL` | `http://localhost:3001` locally, the real `https://` address in production | The email link is built from it |
 
-- Browser (Playwright, Firefox): signup shows "Check your email" and the link is printed to the server log;
-  login before verifying is refused with "send again"; resend respects the 1-minute cooldown, then sends a new
-  link; the old link, a made-up link and an expired link are refused; the new link verifies and redirects to
-  login; login then works; an account created before this change (no `emailVerificationRequired`) logs in.
-- Signup API: re-register after expiry replaces the pending account; while pending it answers "waiting for
-  verification"; a verified address answers "User already exists".
-- Google `signIn` callback called directly against the local database (no real Google login): unverified
-  Google address refused and no user created; new Google user created verified; pending password account
-  taken over (password removed, old password then refused at login); verified and older accounts unchanged.
-- Not tested: a real Google OAuth round trip, and real SMTP delivery (needs the production settings).
+Only SMTP is used; Brevo's API settings and API keys are not needed.
+
+## Procedures
+
+### Set up Brevo
+
+1. Brevo → **SMTP & API** → tab **SMTP settings**: copy server, port and Login.
+2. **Generate a new SMTP key**; copy it immediately (shown once). Use separate keys for local testing (with an
+   expiry) and production (no expiry, or a long one with a reminder: an expired key silently stops signups).
+3. **Senders, Domains & Dedicated IPs → Senders**: add and confirm the sender address. A freemail sender
+   (gmail.com etc.) works for testing but Brevo marks it "not recommended" and mail may land in spam.
+4. **Domains → Add a domain** `vegif.eu`: Brevo lists the DNS records to add (see "DNS").
+5. **Security → Authorized IPs**: Brevo can refuse SMTP from unlisted IPs (`525 5.7.1 Unauthorized IP
+   address`). Authorize an IP before sending from it; see the local and production steps below.
+
+### DNS for vegif.eu (SPF, DKIM, DMARC)
+
+Done by whoever manages the vegif.eu DNS, with the exact records Brevo shows under Domains:
+
+- **SPF** (TXT starting `v=spf1`): a domain may have only **one**; if one exists, extend it instead of adding
+  a second.
+- **DKIM**: Brevo's signing key records; copy values exactly (long values break if cut).
+- **DMARC** (TXT on `_dmarc`): keep an existing one rather than adding a second.
+- Do not change existing MX or other email records.
+
+Then click Authenticate/Verify in Brevo (DNS can take minutes to hours). Until this is done, send from a
+confirmed personal sender only for testing.
+
+### Test locally without sending email
+
+Leave `SMTP_HOST` empty, or override the SMTP settings on the command line so `.env.local` stays unchanged
+(Next.js never replaces a variable that is already set, even when it is empty):
+
+```
+SMTP_HOST= SMTP_USER= SMTP_PASSWORD= NEXT_TELEMETRY_DISABLED=1 pnpm exec next dev -p 3001
+```
+
+The verification email, with its link, is printed to the server log. Use addresses under `@example.test`
+for test accounts. Do not run automated tests against a server that has real SMTP settings: emails to
+made-up addresses bounce and harm the sender reputation.
+
+### Test locally with real email
+
+1. Fill in the SMTP settings in `.env.local`; keep `NEXTAUTH_URL=http://localhost:3001`.
+2. Authorize your current public IP in Brevo (Security → Authorized IPs).
+3. Optional check without sending: nodemailer `verify()` with the same settings as `src/lib/mailer.js`.
+4. Start the app (`pnpm run dev` or `next dev -p 3001`), sign up with a real address you can read.
+5. Open the email **on the same computer**: the link points to `localhost`, so it does not work on a phone.
+6. Click the link, then log in.
+7. Afterwards remove your home IP from Brevo's Authorized IPs (home IPs change).
+
+Once vegif.eu is authenticated: set `EMAIL_FROM="Vegif <no-reply@vegif.eu>"`, send one test, and in Gmail
+open the email → ⋮ → **Show original**: SPF, DKIM and DMARC must all say **PASS**.
+
+### Production checklist
+
+1. vegif.eu authenticated in Brevo (DNS done) and `no-reply@vegif.eu` usable as sender.
+2. A production SMTP key (separate from the local one).
+3. Server `.env.local`: the five SMTP variables, `EMAIL_FROM="Vegif <no-reply@vegif.eu>"`, and
+   `NEXTAUTH_URL` = the real `https://` site address.
+4. Brevo → Security → Authorized IPs: add the **server's** public IP, then turn on blocking of unauthorized IPs.
+5. Recreate the app container so it reads the new values: `docker compose up -d --force-recreate nextjs-app`
+   (a plain `docker compose restart` keeps the old values).
+6. Sign up once with a real address, check the email arrives in the inbox, click the link (works on any
+   device now), log in. Check "Show original" for SPF/DKIM/DMARC PASS.
+
+### Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| Signup says "We could not send the verification email" | Server log (`docker compose logs nextjs-app`) shows the SMTP error |
+| `525 5.7.1 Unauthorized IP address` | Authorize the sending IP in Brevo → Security → Authorized IPs |
+| `EAUTH` / `535` | Wrong `SMTP_USER` or `SMTP_PASSWORD` (must be the SMTP key, not an API key) |
+| Email in spam | Domain not authenticated yet, or freemail sender; finish the DNS step |
+| Link opens nothing on a phone | Local test: the link points to `localhost`; open it on the computer running the app |
+| "Invalid or has expired" | Link older than 24 h, already used, or replaced by a resend; request a new one |
+| Login says "Please verify your email address first" | Account not verified yet; use "Send verification email again" |
+
+## Tested
+
+- **2026-12-02 (sandbox):** route handlers against an in-memory User stand-in with a local test mail server;
+  pages with mocked API answers.
+- **2026-12-11 (local, Next 16.5.1 / Mongoose 9, local MongoDB, no SMTP):** in a browser (Playwright,
+  Firefox): signup, login refused before verifying, resend with cooldown, old/made-up/expired links refused,
+  verify, login after, accounts created before this change still log in. Signup API: re-register after expiry,
+  while pending, and for a verified address. Google `signIn` callback called directly (no real Google login):
+  unverified Google address refused, new Google user created, pending account taken over (old password then
+  refused), verified and older accounts unchanged.
+- **2026-12-12 (local, real email through Brevo, freemail sender):** SMTP login accepted, signup email
+  delivered to the inbox (not spam), login refused before verifying, link verified the account, login after.
+- **2026-12-12 (security review):** lists, display names, spaces and over-long addresses refused at signup and
+  resend; normal addresses including `first.last+tag@sub.domain` accepted; email greeting contains no typed
+  text; Google takeover uses Google's name; SMTP login errors contain no password; no secrets or personal data
+  in the committed files.
+- **Not tested yet:** a real Google OAuth round trip; sending from `no-reply@vegif.eu` (waits for DNS);
+  production.
 
 ## Still open
 
-- Rate limits per IP on signup/login/resend (`upload-security-backlog.md` items 2 and 3).
+- **Rate limits per IP on signup, login and resend** (`upload-security-backlog.md` items 2 and 3). The
+  per-account cooldown does not stop someone signing up many different addresses, which sends one email each
+  from our Brevo account (quota, sender reputation). Recommended before or soon after going live.
 - Email addresses are matched exactly as typed (case-sensitive), as before this change.
+- After verifying, the login page URL contains the email address (`?verified=1&email=...`), so it appears in
+  browser history.
 - No "forgot password" flow yet.
