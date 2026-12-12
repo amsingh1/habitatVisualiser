@@ -50,7 +50,8 @@ nodemailer), `src/components/auth/ResendVerification.jsx`, `src/app/auth/verify-
   does not use it up.
 - **Link target:** built from `NEXTAUTH_URL` only, never from the request's Host header.
 - **One plain address only:** signup and resend refuse lists (`a@x.org, b@y.org`), display names
-  (`"Name" <a@x.org>`), spaces and addresses over 254 characters. Without this, nodemailer sends one signup's
+  (`"Name" <a@x.org>`), spaces, misplaced dots (`a..b@x.org`, `.a@x.org`, `a@x..org`), addresses without a
+  dot in the domain, and addresses over 254 characters (apostrophes, `+` and subdomains are fine). Without this, nodemailer sends one signup's
   email to every address in the list, which would let anyone use the signup form to send email from our
   domain (checked: it does).
 - **No user-typed text in the email:** the greeting is a fixed "Hello,". Anyone can sign up with someone
@@ -168,6 +169,9 @@ open the email → ⋮ → **Show original**: SPF, DKIM and DMARC must all say *
   refused), verified and older accounts unchanged.
 - **2026-12-12 (local, real email through Brevo, freemail sender):** SMTP login accepted, signup email
   delivered to the inbox (not spam), login refused before verifying, link verified the account, login after.
+- **2026-12-12 (signup form, browser):** the browser's own check stops most malformed addresses with a small
+  popup ("Please enter an email address"); `a@b`, `a@example` and `a..b@example.test` pass the browser and
+  are refused by the app with a visible message.
 - **2026-12-12 (security review):** lists, display names, spaces and over-long addresses refused at signup and
   resend; normal addresses including `first.last+tag@sub.domain` accepted; email greeting contains no typed
   text; Google takeover uses Google's name; SMTP login errors contain no password; no secrets or personal data

@@ -32,7 +32,10 @@ export function createVerificationToken() {
 // ("a@x.org, b@y.org"), display names ("Name <a@x.org>") and spaces: the mail
 // library would otherwise send one signup's email to several people, which
 // would let anyone use the signup form to send email from our domain.
-const PLAIN_EMAIL = /^[^\s@,;:<>()[\]\\"']+@[^\s@,;:<>()[\]\\"']+\.[^\s@,;:<>()[\]\\"']+$/;
+// Dots only between characters (no "a..b", ".a", "a.", "a@b..org"): such
+// addresses cannot receive mail, and bounces harm the sender reputation.
+const PART = String.raw`[^\s@,;:<>()[\]\\".]+`;
+const PLAIN_EMAIL = new RegExp(`^${PART}(?:\\.${PART})*@${PART}(?:\\.${PART})+$`);
 
 export function isPlainEmailAddress(email) {
   return typeof email === 'string' && email.length <= 254 && PLAIN_EMAIL.test(email);
