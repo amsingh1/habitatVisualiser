@@ -4,6 +4,7 @@ import User from '@/models/User';
 import {
   RESEND_COOLDOWN_MS,
   createVerificationToken,
+  isPlainEmailAddress,
   needsVerification,
   sendVerificationEmail,
 } from '@/lib/emailVerification';
@@ -23,6 +24,13 @@ export async function POST(req) {
     if (!email || typeof email !== 'string') {
       return NextResponse.json(
         { message: 'Email is required' },
+        { status: 400 }
+      );
+    }
+
+    if (!isPlainEmailAddress(email)) {
+      return NextResponse.json(
+        { message: 'Please enter a single, valid email address.' },
         { status: 400 }
       );
     }
@@ -61,7 +69,7 @@ export async function POST(req) {
       );
     }
 
-    await sendVerificationEmail({ name: updated.name, email: updated.email, token });
+    await sendVerificationEmail({ email: updated.email, token });
 
     return NextResponse.json(GENERIC_RESPONSE);
   } catch (error) {

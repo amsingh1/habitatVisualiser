@@ -4,6 +4,7 @@ import User from '@/models/User';
 import { hash } from 'bcryptjs';
 import {
   createVerificationToken,
+  isPlainEmailAddress,
   needsVerification,
   sendVerificationEmail,
 } from '@/lib/emailVerification';
@@ -27,6 +28,13 @@ export async function POST(req) {
     ) {
       return NextResponse.json(
         { message: 'Invalid input' },
+        { status: 400 }
+      );
+    }
+
+    if (!isPlainEmailAddress(email)) {
+      return NextResponse.json(
+        { message: 'Please enter a single, valid email address.' },
         { status: 400 }
       );
     }
@@ -78,7 +86,7 @@ export async function POST(req) {
     });
 
     try {
-      await sendVerificationEmail({ name: user.name, email: user.email, token });
+      await sendVerificationEmail({ email: user.email, token });
     } catch (mailError) {
       // Without the email the account could never be activated; remove it so
       // the person can simply try again.

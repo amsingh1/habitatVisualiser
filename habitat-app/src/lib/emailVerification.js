@@ -28,6 +28,16 @@ export function createVerificationToken() {
   };
 }
 
+// One plain address (name@domain.tld), at most 254 characters. Refuses lists
+// ("a@x.org, b@y.org"), display names ("Name <a@x.org>") and spaces: the mail
+// library would otherwise send one signup's email to several people, which
+// would let anyone use the signup form to send email from our domain.
+const PLAIN_EMAIL = /^[^\s@,;:<>()[\]\\"']+@[^\s@,;:<>()[\]\\"']+\.[^\s@,;:<>()[\]\\"']+$/;
+
+export function isPlainEmailAddress(email) {
+  return typeof email === 'string' && email.length <= 254 && PLAIN_EMAIL.test(email);
+}
+
 // True for an account that must verify its email before it may log in.
 // Accounts created before verification existed have no
 // emailVerificationRequired flag and are not affected.
@@ -35,16 +45,10 @@ export function needsVerification(user) {
   return Boolean(user?.emailVerificationRequired && !user.emailVerified);
 }
 
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-export async function sendVerificationEmail({ name, email, token }) {
+// The email does not include the name typed at signup: anyone can sign up with
+// someone else's address, so that text would reach a stranger in an email from
+// our domain (spam or phishing text). The greeting is therefore fixed.
+export async function sendVerificationEmail({ email, token }) {
   // The link is built from NEXTAUTH_URL only, never from the request's Host
   // header, which a client could set to send the token to another site.
   const baseUrl = process.env.NEXTAUTH_URL;
@@ -55,7 +59,7 @@ export async function sendVerificationEmail({ name, email, token }) {
   const hours = VERIFICATION_TOKEN_TTL_MS / (60 * 60 * 1000);
 
   const text = [
-    `Hello ${name},`,
+    'Hello,',
     '',
     'Please confirm your email address to activate your Vegif account:',
     link,
@@ -65,7 +69,7 @@ export async function sendVerificationEmail({ name, email, token }) {
   ].join('\n');
 
   const html = `
-    <p>Hello ${escapeHtml(name)},</p>
+    <p>Hello,</p>
     <p>Please confirm your email address to activate your Vegif account:</p>
     <p><a href="${link}" style="display:inline-block;padding:10px 18px;background:#047857;color:#ffffff;text-decoration:none;border-radius:6px;">Verify email address</a></p>
     <p>Or open this link: <br><a href="${link}">${link}</a></p>

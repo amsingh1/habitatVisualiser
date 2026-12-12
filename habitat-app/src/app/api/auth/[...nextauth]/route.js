@@ -111,7 +111,12 @@ export const authOptions = {
             await User.updateOne(
               { _id: userExists._id, emailVerified: null },
               {
-                $set: { emailVerified: new Date(), provider: 'google' },
+                // The name was chosen by whoever signed up; use Google's.
+                $set: {
+                  emailVerified: new Date(),
+                  provider: 'google',
+                  ...(profile.name ? { name: profile.name } : {}),
+                },
                 $unset: {
                   password: '',
                   verificationTokenHash: '',
