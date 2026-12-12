@@ -22,6 +22,26 @@ const UserSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    // Set on accounts created through email/password signup after email
+    // verification was introduced. Login is refused while this is true and
+    // emailVerified is empty. Older accounts do not have it and are not
+    // affected (see docs/notes/email-verification.md).
+    emailVerificationRequired: {
+      type: Boolean,
+    },
+    // SHA-256 hash of the token in the verification link; the token itself is
+    // never stored.
+    verificationTokenHash: {
+      type: String,
+      index: true,
+      sparse: true,
+    },
+    verificationTokenExpires: {
+      type: Date,
+    },
+    verificationEmailSentAt: {
+      type: Date,
+    },
     provider: {
       type: String,
       default: 'credentials',

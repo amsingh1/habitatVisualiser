@@ -4,6 +4,7 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import { compare } from 'bcryptjs';
 import connectDB from '@/lib/mongodb';
 import User from '@/models/User';
+import { EMAIL_NOT_VERIFIED, needsVerification } from '@/lib/emailVerification';
 
 export const authOptions = {
   providers: [
@@ -45,6 +46,12 @@ export const authOptions = {
           throw new Error('Password doesn\'t match');
         }
 
+        // Email/password accounts must confirm their email first. Checked
+        // after the password so it does not tell strangers the account exists.
+        if (needsVerification(user)) {
+          throw new Error(EMAIL_NOT_VERIFIED);
+        }
+
         return {
           id: user._id.toString(),
           name: user.name,
@@ -73,6 +80,13 @@ export const authOptions = {
     },
     async signIn({ account, profile }) {
       if (account?.provider === 'google' && profile?.email) {
+        // Only accept addresses Google has confirmed the person owns. Always
+        // true for Gmail; can be false for a Google account made with another
+        // address that was never confirmed.
+        if (profile.email_verified !== true) {
+          return false;
+        }
+
         await connectDB();
         
         try {
@@ -88,8 +102,30 @@ export const authOptions = {
               provider: 'google',
               emailVerified: new Date(),
             });
+          } else if (needsVerification(userExists)) {
+            // Someone signed up with a password for this address but never
+            // clicked the link; Google has just proved who owns it. Hand the
+            // account to the owner: mark it verified and drop the unproven
+            // password and pending link, so whoever chose that password
+            // cannot log in with it later.
+            await User.updateOne(
+              { _id: userExists._id, emailVerified: null },
+              {
+                // The name was chosen by whoever signed up; use Google's.
+                $set: {
+                  emailVerified: new Date(),
+                  provider: 'google',
+                  ...(profile.name ? { name: profile.name } : {}),
+                },
+                $unset: {
+                  password: '',
+                  verificationTokenHash: '',
+                  verificationTokenExpires: '',
+                },
+              }
+            );
           }
-          
+
           return true;
         } catch (error) {
           console.log('Error checking if user exists: ', error);
