@@ -12,6 +12,15 @@ order **or** its class (`src/lib/vegTypeSearch.js`). Suggestions show the
 level ("Alliance", "Order", "Class") and the code when there is one.
 Choosing an order or class lists every record that belongs to it.
 
+Since 23 Dec 2026 (customer request) names match on **any part**, not only the
+start: "Pinion" finds "Erico-Pinion mugo". Suggestions list names that start
+with the text first, and are built from distinct units, so many records of one
+type cannot hide the others. Unit codes still match from the start only ("RA"
+= class RA). State/Region, Country and User name are unchanged. Tested on a
+production build with a temporary MongoDB (made-up records): suggestions,
+simple and advanced search, Explore and My observations. Map not opened (it
+uses the same search API).
+
 What is stored depends on when a record was created. This comes from the code
 history and has not been checked against the database:
 
@@ -36,8 +45,8 @@ run a temporary in-memory MongoDB, then check:
    it labelled "Order"; choosing it lists records of every alliance in it.
 2. Same for a **class** name ("Class").
 3. Type an **alliance** name: labelled "Alliance" with its code if any.
-   Picking it lists that alliance's records. Typing only the start of a name
-   can now also list records whose order or class starts the same way.
+   Picking it lists that alliance's records. Typing only part of a name
+   can also list records whose order or class contains it.
 4. A record created 8-25 Mar 2026 is found by its alliance name.
 5. A record created before 8 Mar 2026 is still found by its own name.
 6. Advanced search, Vegetation type field: same as 1-3.
