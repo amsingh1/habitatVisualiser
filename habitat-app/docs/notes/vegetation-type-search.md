@@ -18,8 +18,9 @@ with the text first, and are built from distinct units, so many records of one
 type cannot hide the others. Unit codes still match from the start only ("RA"
 = class RA). State/Region, Country and User name are unchanged. Tested on a
 production build with a temporary MongoDB (made-up records): suggestions,
-simple and advanced search, Explore and My observations. Map not opened (it
-uses the same search API).
+simple and advanced search, Explore and My observations, map markers against
+the list, and 576 combinations with month, year, location, country, user and
+sort. Not tested on the live data.
 
 What is stored depends on when a record was created. This comes from the code
 history and has not been checked against the database:
