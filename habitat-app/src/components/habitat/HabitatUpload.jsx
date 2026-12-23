@@ -1557,6 +1557,14 @@ export default function HabitatUpload() {
           ></textarea>
         </div>
         
+        {/* License agreement: whenever photos are being uploaded, so also when
+            new photos are added to an existing record */}
+        {(!isEditing || selectedFiles?.length > 0) && (
+          <p className="mb-4 text-sm text-gray-700">
+            By uploading vegetation images with associated information to VEGIF, I agree that they will be published under the CC BY 4.0 license, which allows anyone to copy, share, and adapt the images for any purpose, provided they cite my name as the image creator. I also agree that selected images will be published in the FloraVeg.EU database, citing my name as the image creator.
+          </p>
+        )}
+
         {/* Repeat status next to the buttons, where the user is when submitting */}
         {isUploading && uploadStatus && (
           <p className="text-sm text-gray-700 mb-2 text-right" aria-live="polite">{uploadStatus}</p>
