@@ -16,6 +16,7 @@ Open issues, decisions and history are written down in `habitat-app/docs/notes/`
 
 - After every change, big or small, check that existing behavior still works and is not impacted. Look at everything that uses the code you touched (callers, other components, API consumers, edit mode as well as create mode) and say what you checked and what you could not test.
 - Keep changes limited to what was asked. Do not alter unrelated behavior.
+- Name branches after the work: `feature/<feature-name>` for features, `fix/<name>` for bug fixes. Do not use `claude/...` or random generated names; if a session starts on one, use a descriptive branch instead.
 
 ## Dependencies & security
 - Use **pnpm**, not npm. `habitat-app/pnpm-lock.yaml` is what CI and the
