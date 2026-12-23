@@ -27,7 +27,8 @@ export default function AuthNavBar() {
   const navLinks = session && [
     { href: "/habitats", label: "Explore" },
     { href: "/my-images", label: "My observations" },
-    { href: "/community", label: "Community" }
+    { href: "/community", label: "Community" },
+    { href: "/about", label: "About" }
   ];
 
   // Get the style for a nav link based on whether it's active
@@ -55,23 +56,23 @@ export default function AuthNavBar() {
   return (
     <header className="bg-emerald-800">
       <nav className="w-full px-4 sm:px-6 lg:px-8" aria-label="Top">
-      <div className="w-full py-3 flex items-center justify-between border-b border-white/15 lg:border-none">
+      <div className="w-full py-3 flex items-center justify-between gap-4 border-b border-white/15 xl:border-none">
   {/* Logo - positioned completely left */}
   <Link href="/" className="flex items-center gap-2 text-white text-xl font-bold">
-    <span className="flex items-center justify-center h-8 w-8 rounded-lg bg-white/15">
+    <span className="flex shrink-0 items-center justify-center h-8 w-8 rounded-lg bg-white/15">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 3C10 3 3 9 3 18c0 1.5 1 2 2 2 9 0 15-7 15-17Z" />
         <path d="M8 18c3-3 6-6 11-11" />
       </svg>
     </span>
-    Vegif
+    VEGIF – Vegetation Image Facility
   </Link>
 
   {/* Right side container for all other elements */}
   <div className="flex items-center">
     {/* Mobile Menu Button */}
     <button
-      className="md:hidden text-white ml-auto"
+      className="xl:hidden text-white ml-auto"
       onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
     >
       <svg className="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -80,11 +81,12 @@ export default function AuthNavBar() {
     </button>
     
     {/* Desktop Navigation */}
-    <div className="hidden md:flex items-center space-x-4">
+    <div className="hidden xl:flex items-center space-x-4 whitespace-nowrap">
       {loading && <span className="text-emerald-100">Loading...</span>}
 
       {!loading && !session && (
         <>
+          <Link href="/about" className={getLinkStyle('/about')}>About</Link>
           <Link href="/auth/signin" className={getLinkStyle('/auth/signin')}>Login</Link>
           <Link href="/auth/signup" className={pathname === '/auth/signup' ? activeLinkClasses : actionButtonClasses}>Sign up</Link>
         </>
@@ -159,11 +161,12 @@ export default function AuthNavBar() {
         
         {/* Mobile Menu Dropdown - for both logged in and logged out states */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-2 space-y-2 border-b border-white/15">
+          <div className="xl:hidden py-2 space-y-2 border-b border-white/15">
             {loading && <span className="text-emerald-100 px-4">Loading...</span>}
 
             {!loading && !session && (
               <div className="flex flex-col space-y-2 px-2">
+                <Link href="/about" className={getLinkStyle('/about')}>About</Link>
                 <Link href="/auth/signin" className={getLinkStyle('/auth/signin')}>Login</Link>
                 <Link href="/auth/signup" className={pathname === '/auth/signup' ? activeLinkClasses : actionButtonClasses}>Sign up</Link>
               </div>
