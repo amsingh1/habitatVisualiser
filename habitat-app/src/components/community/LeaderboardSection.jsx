@@ -14,12 +14,14 @@ export default function LeaderboardSection({
   showVegTypeCount = true,
 }) {
   const titleRow = (
-    <div className="flex items-center gap-2 mb-4">
+    <div className="relative flex w-fit max-w-full items-center gap-2 mb-4">
       <h3 className="text-xl font-semibold">{title}</h3>
       {description && (
-        <div className="relative group flex items-center">
+        <div className="group flex items-center">
           <span className="text-gray-400 cursor-help text-sm select-none">ⓘ</span>
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-64 bg-gray-800 text-white text-xs rounded-md px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 z-10 shadow-lg">
+          {/* Positioned against the title row, not the icon: centred on the icon it
+              reached past the screen edge and widened the page on phones */}
+          <div className="absolute right-0 bottom-full mb-2 w-64 max-w-full bg-gray-800 text-white text-xs rounded-md px-3 py-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-150 z-10 shadow-lg">
             {description}
           </div>
         </div>
