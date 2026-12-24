@@ -61,13 +61,26 @@ export async function GET(req) {
         searchQuery = orCondition;
       }
 
-      const habitats = await Habitat.find(searchQuery)
-        .select('habitatName code vegAlliance vegOrder vegClass')
-        .limit(limit * 3)
-        .lean()
-        .exec();
+      // One row per distinct unit, so many records of one type cannot crowd
+      // out the other matches.
+      const units = await Habitat.aggregate([
+        { $match: searchQuery },
+        {
+          $group: {
+            _id: {
+              habitatName: '$habitatName',
+              code: '$code',
+              vegAlliance: '$vegAlliance',
+              vegOrder: '$vegOrder',
+              vegClass: '$vegClass',
+            },
+          },
+        },
+        { $replaceRoot: { newRoot: '$_id' } },
+        { $sort: { habitatName: 1, code: -1 } },
+      ]);
 
-      return NextResponse.json({ suggestions: buildVegTypeSuggestions(habitats, searchText, limit) });
+      return NextResponse.json({ suggestions: buildVegTypeSuggestions(units, searchText, limit) });
     }
 
     // Regular search for other fields

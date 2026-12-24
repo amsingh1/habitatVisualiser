@@ -5,6 +5,8 @@ import escapeRegex from '@/lib/escapeRegex';
  *
  * Matches `habitatName`, `vegAlliance`, `vegOrder` and `vegClass`, so a user
  * finds every record of an order or class, not only of one alliance.
+ * Names match on any part ("Pinion" finds "Erico-Pinion mugo"); unit codes
+ * match from the start, because "RA" means everything under class RA.
  *
  * Why all four fields (from the code history, not checked against the data):
  * - before 8 Mar 2026 records had only `habitatName` (no alliance/order/class
@@ -14,13 +16,9 @@ import escapeRegex from '@/lib/escapeRegex';
  * - since 25 Mar 2026 `habitatName` is the alliance (or order/class if none).
  */
 
-function prefixRegex(text) {
-  return { $regex: '^' + escapeRegex(text), $options: 'i' };
-}
-
-// MongoDB condition: habitatName, alliance, order or class starts with `text`.
+// MongoDB condition: habitatName, alliance, order or class contains `text`.
 export function vegTypeCondition(text) {
-  const regex = prefixRegex(text);
+  const regex = { $regex: escapeRegex(text), $options: 'i' };
   return {
     $or: [
       { habitatName: regex },
@@ -34,7 +32,7 @@ export function vegTypeCondition(text) {
 // Same, plus the unit code (e.g. "RA01A"); used for suggestions.
 export function vegTypeSuggestionCondition(text) {
   const condition = vegTypeCondition(text);
-  condition.$or.push({ code: prefixRegex(text) });
+  condition.$or.push({ code: { $regex: '^' + escapeRegex(text), $options: 'i' } });
   return condition;
 }
 
@@ -53,28 +51,33 @@ function ownLevel(h) {
 /**
  * Turn matching records into unique suggestions:
  * [{ habitatName, code, level }], where habitatName is the name to search for.
+ * Names or codes that start with the text come first, then names that contain it.
  */
 export function buildVegTypeSuggestions(records, text, limit) {
+  const needle = text.toLowerCase();
   const starts = (value) =>
-    typeof value === 'string' && value.toLowerCase().startsWith(text.toLowerCase());
+    typeof value === 'string' && value.toLowerCase().startsWith(needle);
+  const contains = (value) =>
+    typeof value === 'string' && value.toLowerCase().includes(needle);
 
   const seen = new Set();
-  const suggestions = [];
+  const startMatches = [];
+  const otherMatches = [];
   const add = (name, code, level) => {
     if (!name) return;
     const key = name.toLowerCase();
     if (seen.has(key)) return;
     seen.add(key);
-    suggestions.push({ habitatName: name, code: code || '', level });
+    const list = starts(name) || starts(code) ? startMatches : otherMatches;
+    list.push({ habitatName: name, code: code || '', level });
   };
 
   for (const h of records) {
-    if (suggestions.length >= limit) break;
-    if (starts(h.habitatName) || starts(h.code)) add(h.habitatName, h.code, ownLevel(h));
-    if (starts(h.vegAlliance)) add(h.vegAlliance, '', 'Alliance');
-    if (starts(h.vegOrder)) add(h.vegOrder, '', 'Order');
-    if (starts(h.vegClass)) add(h.vegClass, '', 'Class');
+    if (contains(h.habitatName) || starts(h.code)) add(h.habitatName, h.code, ownLevel(h));
+    if (contains(h.vegAlliance)) add(h.vegAlliance, '', 'Alliance');
+    if (contains(h.vegOrder)) add(h.vegOrder, '', 'Order');
+    if (contains(h.vegClass)) add(h.vegClass, '', 'Class');
   }
 
-  return suggestions.slice(0, limit);
+  return [...startMatches, ...otherMatches].slice(0, limit);
 }
