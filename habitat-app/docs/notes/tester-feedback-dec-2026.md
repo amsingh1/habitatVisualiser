@@ -1,8 +1,10 @@
 # Tester feedback (December 2026)
 
-One branch per point, each from `main` f323f53; they merge together without
-conflicts. All five were tested together on a production build with a temporary
-MongoDB, a simulated Cloudinary and the real lists.
+All points are collected on `feature/refinement-customer-feedback` (from `main`
+f323f53). Test and review that branch, then merge it to `main`; merging to
+`main` publishes a new image. The branch names below are the separate parts it
+was merged from. All five were tested together on a production build with a
+temporary MongoDB, a simulated Cloudinary and the real lists.
 
 | Point | Branch | State |
 |---|---|---|
