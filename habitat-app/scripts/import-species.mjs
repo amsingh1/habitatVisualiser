@@ -1,7 +1,7 @@
 // Load the species list behind "Dominant species 1" and "Dominant species 2".
 //
-// The list itself is private and not in the repository. It is a tab-separated
-// file with the header line: name <tab> rank
+// The list is reference-lists/species.tsv in the repository (not in the Docker
+// image: copy it into the container). It is a tab-separated file with the header line: name <tab> rank
 //   Fagus sylvatica <tab> species
 //
 // Run from habitat-app/. Back up the database first.

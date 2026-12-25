@@ -1,8 +1,8 @@
 // Replace the vegetation type list (eu_veg_units: classes, orders, alliances)
 // behind the drop-down menus of the upload form.
 //
-// The list itself is private and not in the repository. It is a tab-separated
-// file with the header line: code <tab> EVC_code <tab> name
+// The list is reference-lists/vegetation-types.tsv in the repository (not in the
+// Docker image: copy it into the container). It is a tab-separated file with the header line: code <tab> EVC_code <tab> name
 //   AA01A <tab> PAP-01A <tab> Papaverion dahliani
 //
 // Run from habitat-app/. Back up the database first.

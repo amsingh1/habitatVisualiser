@@ -15,6 +15,6 @@ mongodb_dump*/
 
 README.md
 
-# reference lists (vegetation types, species): private, never in git or the image
-*.xlsx
-*.tsv
+# reference lists (see ../reference-lists) are loaded into the database, not built in
+**/*.xlsx
+**/*.tsv

@@ -18,9 +18,9 @@ temporary MongoDB, a simulated Cloudinary and the real lists.
 
 Decisions:
 
-- **The lists are private.** The owner does not want them in the repository
-  (which is public) and they must not go into the Docker image. `.xlsx` and
-  `.tsv` files are ignored by git and Docker. The owner keeps the files.
+- The lists are in `reference-lists/` at the top of the repository (owner's
+  decision, 25 Dec 2026: the data is not secret). They must stay out of the
+  build and the Docker image; the server loads them into the database.
 - Species 1 and 2 accept only names on the list, species 3 is for other names
   (customer's wording). Names already on old records stay allowed. While no
   list is loaded, species 1 and 2 accept any text, so the app can be updated
