@@ -1232,44 +1232,11 @@ export default function HabitatUpload() {
           </div>
         )}
         
-        {/* Vegetation Class (mandatory) */}
-        <div className="mb-4">
-          <label htmlFor="vegClass" className="block text-sm font-medium text-gray-700 mb-1">
-            Vegetation class <span className="text-red-500">*</span>
-          </label>
-          <VegUnitCombobox
-            id="vegClass"
-            type="class"
-            value={vegClass}
-            confirmedValue={lastValidClass}
-            onTextChange={setVegClass}
-            onSelect={(unit) => selectClassSuggestion(unit.name_without_authority, unit.code)}
-            onEmpty={handleClassEmpty}
-            onInvalid={() => setVegClass(lastValidClass)}
-            placeholder="Click to select a vegetation class..."
-            required
-          />
-        </div>
-
-        {/* Vegetation Order (optional) */}
-        <div className="mb-4">
-          <label htmlFor="vegOrder" className="block text-sm font-medium text-gray-700 mb-1">
-            Vegetation order
-          </label>
-          <VegUnitCombobox
-            id="vegOrder"
-            type="order"
-            value={vegOrder}
-            confirmedValue={lastValidOrder}
-            classCode={vegClassCode}
-            onTextChange={setVegOrder}
-            onSelect={(unit) => selectOrderSuggestion(unit.name_without_authority, unit.code)}
-            onEmpty={handleOrderEmpty}
-            onInvalid={() => setVegOrder(lastValidOrder)}
-            placeholder={vegClassCode ? 'Click to select a vegetation order...' : 'Type or select — class will be auto-filled'}
-          />
-        </div>
-
+        {/* Alliance first: choosing it fills in the order and class below. */}
+        <p className="mb-2 text-sm text-gray-600">
+          Start with the alliance if you know it: the order and class are then filled in automatically.
+          At least one of the three fields is required.
+        </p>
         {/* Vegetation Alliance (optional) */}
         <div className="mb-4">
           <label htmlFor="vegAlliance" className="block text-sm font-medium text-gray-700 mb-1">
@@ -1293,6 +1260,44 @@ export default function HabitatUpload() {
                   ? 'Click to select a vegetation alliance (filtered by class)...'
                   : 'Type or select — order and class will be auto-filled'
             }
+          />
+        </div>
+
+        {/* Vegetation Order (optional) */}
+        <div className="mb-4">
+          <label htmlFor="vegOrder" className="block text-sm font-medium text-gray-700 mb-1">
+            Vegetation order
+          </label>
+          <VegUnitCombobox
+            id="vegOrder"
+            type="order"
+            value={vegOrder}
+            confirmedValue={lastValidOrder}
+            classCode={vegClassCode}
+            onTextChange={setVegOrder}
+            onSelect={(unit) => selectOrderSuggestion(unit.name_without_authority, unit.code)}
+            onEmpty={handleOrderEmpty}
+            onInvalid={() => setVegOrder(lastValidOrder)}
+            placeholder={vegClassCode ? 'Click to select a vegetation order...' : 'Type or select — class will be auto-filled'}
+          />
+        </div>
+
+        {/* Vegetation Class (mandatory; filled in automatically from the alliance or order) */}
+        <div className="mb-4">
+          <label htmlFor="vegClass" className="block text-sm font-medium text-gray-700 mb-1">
+            Vegetation class <span className="text-red-500">*</span>
+          </label>
+          <VegUnitCombobox
+            id="vegClass"
+            type="class"
+            value={vegClass}
+            confirmedValue={lastValidClass}
+            onTextChange={setVegClass}
+            onSelect={(unit) => selectClassSuggestion(unit.name_without_authority, unit.code)}
+            onEmpty={handleClassEmpty}
+            onInvalid={() => setVegClass(lastValidClass)}
+            placeholder="Click to select a vegetation class..."
+            required
           />
         </div>
 
