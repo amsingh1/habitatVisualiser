@@ -10,6 +10,7 @@ import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
 import exifr from 'exifr'; // Import exifr for EXIF data extraction
 import VegUnitCombobox from './VegUnitCombobox';
+import SpeciesCombobox, { findSpeciesName, notOnListMessage } from './SpeciesCombobox';
 import { MAX_COORDINATE_UNCERTAINTY_M, parseCoordinateUncertainty } from '@/lib/coordinateUncertainty';
 import {
   MAX_IMAGES_PER_RECORD,
@@ -194,6 +195,8 @@ export default function HabitatUpload() {
   const [dominantSpecies1, setDominantSpecies1] = useState('');
   const [dominantSpecies2, setDominantSpecies2] = useState('');
   const [dominantSpecies3, setDominantSpecies3] = useState('');
+  // Species 1 and 2 as saved on the record being edited
+  const [savedSpecies, setSavedSpecies] = useState(['', '']);
   const [latitude, setLatitude] = useState('');
   const [longitude, setLongitude] = useState('');
   const [coordinateUncertainty, setCoordinateUncertainty] = useState('');
@@ -344,6 +347,7 @@ export default function HabitatUpload() {
         setDominantSpecies1(habitat.dominantSpecies1 || '');
         setDominantSpecies2(habitat.dominantSpecies2 || '');
         setDominantSpecies3(habitat.dominantSpecies3 || '');
+        setSavedSpecies([habitat.dominantSpecies1 || '', habitat.dominantSpecies2 || '']);
 
         // Resolve class/order codes so dropdowns work correctly in edit mode
         const resolveCode = async (name, type) => {
@@ -884,6 +888,23 @@ export default function HabitatUpload() {
     uploadControlRef.current = control;
 
     try {
+      // Species 1 and 2 must be on the species list (checked before any photo
+      // is sent). A name already saved on the record may stay as it is.
+      const checkedSpecies = [dominantSpecies1.trim(), dominantSpecies2.trim()];
+      for (let i = 0; i < checkedSpecies.length; i++) {
+        const text = checkedSpecies[i];
+        if (!text || text === savedSpecies[i].trim()) continue;
+        let name;
+        try {
+          name = await findSpeciesName(text);
+        } catch {
+          throw new Error('The species names could not be checked. Check your internet connection and that you are still signed in, then try again.');
+        }
+        if (!name) throw new Error(`Dominant species ${i + 1}: ${notOnListMessage(text)}`);
+        checkedSpecies[i] = name;
+      }
+      if (control.cancelled) return;
+
       // Upload new photos straight to Cloudinary, one at a time. Photos that
       // already uploaded (in an earlier attempt) are not sent again. A failed
       // photo does not stop the others; failures are reported at the end.
@@ -969,8 +990,8 @@ export default function HabitatUpload() {
         country,
         date: date || new Date().toISOString(),
         notes,
-        dominantSpecies1,
-        dominantSpecies2,
+        dominantSpecies1: checkedSpecies[0],
+        dominantSpecies2: checkedSpecies[1],
         dominantSpecies3,
         imageUrl: updatedImageUrls,
       };
@@ -1505,13 +1526,12 @@ export default function HabitatUpload() {
           <label htmlFor="dominantSpecies1" className="block text-sm font-medium text-gray-700 mb-1">
             Dominant species 1
           </label>
-          <input
-            type="text"
+          <SpeciesCombobox
             id="dominantSpecies1"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-600 focus:border-emerald-600"
             value={dominantSpecies1}
-            onChange={(e) => setDominantSpecies1(e.target.value)}
-            placeholder="Enter dominant species 1"
+            savedValue={savedSpecies[0]}
+            onChange={setDominantSpecies1}
+            placeholder="Type to search the species list..."
           />
         </div>
         
@@ -1519,13 +1539,12 @@ export default function HabitatUpload() {
           <label htmlFor="dominantSpecies2" className="block text-sm font-medium text-gray-700 mb-1">
             Dominant species 2
           </label>
-          <input
-            type="text"
+          <SpeciesCombobox
             id="dominantSpecies2"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-600 focus:border-emerald-600"
             value={dominantSpecies2}
-            onChange={(e) => setDominantSpecies2(e.target.value)}
-            placeholder="Enter dominant species 2"
+            savedValue={savedSpecies[1]}
+            onChange={setDominantSpecies2}
+            placeholder="Type to search the species list..."
           />
         </div>
         
@@ -1539,7 +1558,7 @@ export default function HabitatUpload() {
             className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-600 focus:border-emerald-600"
             value={dominantSpecies3}
             onChange={(e) => setDominantSpecies3(e.target.value)}
-            placeholder="Enter dominant species 3"
+            placeholder="Enter a species that is not on the list"
           />
         </div>
         
