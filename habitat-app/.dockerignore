@@ -14,3 +14,7 @@ mongo-dump/
 mongodb_dump*/
 
 README.md
+
+# reference lists (vegetation types, species): private, never in git or the image
+*.xlsx
+*.tsv
