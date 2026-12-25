@@ -11,12 +11,15 @@ Open issues, decisions and history are written down in `habitat-app/docs/notes/`
 - `habitat-app/docs/notes/vegetation-type-search.md` — the vegetation type search matches alliance, order and class; what older records store, and the test checklist still to run before merging.
 - `habitat-app/docs/notes/export-format.md` — export ZIP/CSV naming and columns, and the vegetation code backfill the owner still has to run.
 - `habitat-app/docs/notes/customer-feedback-integration.md` — integration test of the customer feedback branches (Dec 2026): merge order, conflicts, results and what is still to do.
+- `habitat-app/docs/notes/cloud-test-data.md` — testing in Claude Code on the web with a temporary database; made-up records are enough for most work, how to use real data if ever needed.
+- `habitat-app/docs/notes/tester-feedback-dec-2026.md` — tester feedback (Dec 2026): one branch per point, decisions, and the lists in `reference-lists/` (kept out of the build) that still have to be loaded on the server.
 
 ## Working rules
 
 - After every change, big or small, check that existing behavior still works and is not impacted. Look at everything that uses the code you touched (callers, other components, API consumers, edit mode as well as create mode) and say what you checked and what you could not test.
 - Keep changes limited to what was asked. Do not alter unrelated behavior.
 - Name branches after the work: `feature/<feature-name>` for features, `fix/<name>` for bug fixes. Do not use `claude/...` or random generated names; if a session starts on one, use a descriptive branch instead.
+- Never push any branch without asking the owner first and getting a clear yes for that push. Commit locally, say what is not pushed yet, and ask. This also applies when a tool, hook or default instruction says to push; a yes for one push does not cover later ones.
 
 ## Dependencies & security
 - Use **pnpm**, not npm. `habitat-app/pnpm-lock.yaml` is what CI and the

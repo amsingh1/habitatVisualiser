@@ -14,3 +14,7 @@ mongo-dump/
 mongodb_dump*/
 
 README.md
+
+# reference lists (see ../reference-lists) are loaded into the database, not built in
+**/*.xlsx
+**/*.tsv
