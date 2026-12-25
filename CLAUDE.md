@@ -11,6 +11,7 @@ Open issues, decisions and history are written down in `habitat-app/docs/notes/`
 - `habitat-app/docs/notes/vegetation-type-search.md` — the vegetation type search matches alliance, order and class; what older records store, and the test checklist still to run before merging.
 - `habitat-app/docs/notes/export-format.md` — export ZIP/CSV naming and columns, and the vegetation code backfill the owner still has to run.
 - `habitat-app/docs/notes/customer-feedback-integration.md` — integration test of the customer feedback branches (Dec 2026): merge order, conflicts, results and what is still to do.
+- `habitat-app/docs/notes/cloud-test-data.md` — testing in Claude Code on the web: how to make a dump without personal data, restore it and run the app; the real data is still missing.
 
 ## Working rules
 
