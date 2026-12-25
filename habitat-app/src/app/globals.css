@@ -3,15 +3,12 @@
 @tailwind utilities;
 
 :root {
+  /* The app has a light design only. Without this, a dark system theme gives
+     light text on the white boxes; "only" also stops browsers from darkening
+     the page themselves. */
+  color-scheme: only light;
   --background: oklch(97% 0.012 90);
   --foreground: oklch(24% 0.02 150);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: oklch(18% 0.02 150);
-    --foreground: oklch(92% 0.015 100);
-  }
 }
 
 @layer base {
