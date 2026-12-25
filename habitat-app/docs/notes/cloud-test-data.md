@@ -1,9 +1,8 @@
 # Testing in Claude Code on the web with real data
 
-Status (2026-12-25): the restore path works in the cloud; **the real data is
-still missing**. No dump was ever committed (all branches checked), and none
-was found in the cloud sessions searched. The known data is in the local Mongo
-container on the owner's PC (`127.0.0.1:27019`, see `CLAUDE.md`).
+Decision (2026-12-25): made-up records are enough for building and testing, so
+no dump is needed. The steps below are only for a problem that cannot be
+reproduced with made-up records. The restore path was tested with made-up data.
 
 ## 1. On the PC: make a dump without personal data
 
