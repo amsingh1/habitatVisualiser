@@ -13,6 +13,7 @@ Open issues, decisions and history are written down in `habitat-app/docs/notes/`
 - `habitat-app/docs/notes/customer-feedback-integration.md` — integration test of the customer feedback branches (Dec 2026): merge order, conflicts, results and what is still to do.
 - `habitat-app/docs/notes/cloud-test-data.md` — testing in Claude Code on the web with a temporary database; made-up records are enough for most work, how to use real data if ever needed.
 - `habitat-app/docs/notes/tester-feedback-dec-2026.md` — tester feedback (Dec 2026): one branch per point, decisions, and the lists in `reference-lists/` (kept out of the build) that still have to be loaded on the server.
+- `habitat-app/docs/notes/regression-testing.md` — what to check before a release, the last full run, and the automated regression setup still to be built. Read before merging or releasing.
 
 ## Working rules
 

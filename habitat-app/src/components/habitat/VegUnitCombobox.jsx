@@ -17,6 +17,8 @@ const SCROLL_THRESHOLD_PX = 60;
  *  - onEmpty()           — the box was left empty
  *  - onInvalid()         — non-empty text that matches no unit was left in the box
  * `confirmedValue` is the last valid name, so blur skips the server check when nothing changed.
+ * `outsideLabel` (optional): when the list is limited by classCode/orderCode, typed text also
+ * lists the matches outside that class/order, in a separate section under this heading.
  */
 export default function VegUnitCombobox({
   id,
@@ -27,6 +29,7 @@ export default function VegUnitCombobox({
   orderCode = '',
   placeholder,
   required = false,
+  outsideLabel = '',
   onTextChange,
   onSelect,
   onEmpty,
@@ -38,10 +41,14 @@ export default function VegUnitCombobox({
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(false);
+  // Matches outside the chosen class/order (only with `outsideLabel`)
+  const [outside, setOutside] = useState({ units: [], hasMore: false });
   const requestId = useRef(0);
   const listRef = useRef(null);
 
   const search = dirty ? value.trim() : '';
+  const filterCode = orderCode || classCode;
+  const searchOutside = Boolean(outsideLabel && filterCode && search);
 
   const load = useCallback(async (skip) => {
     // A new first page invalidates anything still in flight
@@ -53,21 +60,37 @@ export default function VegUnitCombobox({
 
     setLoading(true);
     try {
-      const response = await fetch(`/api/eu-veg-units/search?${params}`);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
+      const fetchUnits = async (query) => {
+        const response = await fetch(`/api/eu-veg-units/search?${query}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      };
+      const everywhere = new URLSearchParams({ type, paged: 'true', limit: String(PAGE_SIZE), query: search });
+      const [data, all] = await Promise.all([
+        fetchUnits(params),
+        skip === 0 && searchOutside ? fetchUnits(everywhere) : null,
+      ]);
       if (myRequest !== requestId.current) return;
+      if (skip === 0) {
+        setOutside({
+          units: all ? all.units.filter((unit) => !unit.code.startsWith(filterCode)) : [],
+          hasMore: Boolean(all?.hasMore),
+        });
+      }
       setItems(prev => (skip === 0 ? data.units : [...prev, ...data.units]));
       setHasMore(Boolean(data.hasMore));
     } catch (err) {
       console.error('Error loading EU Veg Units:', err);
       if (myRequest !== requestId.current) return;
-      if (skip === 0) setItems([]);
+      if (skip === 0) {
+        setItems([]);
+        setOutside({ units: [], hasMore: false });
+      }
       setHasMore(false);
     } finally {
       if (myRequest === requestId.current) setLoading(false);
     }
-  }, [type, search, classCode, orderCode]);
+  }, [type, search, classCode, orderCode, filterCode, searchOutside]);
 
   // (Re)load the first page whenever the dropdown opens or its filters change
   useEffect(() => {
@@ -118,6 +141,18 @@ export default function VegUnitCombobox({
     onSelect(unit);
   };
 
+  const renderUnit = (unit) => (
+    <li
+      key={unit._id}
+      className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+      onClick={() => pick(unit)}
+    >
+      <div className="font-medium">{unit.name_without_authority}</div>
+      <div className="text-xs text-gray-500">Code: {unit.code}</div>
+    </li>
+  );
+  const showOutside = searchOutside && !loading && (outside.units.length > 0 || outside.hasMore);
+
   return (
     <div className="relative">
       <input
@@ -146,19 +181,21 @@ export default function VegUnitCombobox({
           onMouseDown={(e) => e.preventDefault()}
           className="absolute z-10 bg-white w-full mt-1 border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto"
         >
-          {items.map((unit) => (
-            <li
-              key={unit._id}
-              className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
-              onClick={() => pick(unit)}
-            >
-              <div className="font-medium">{unit.name_without_authority}</div>
-              <div className="text-xs text-gray-500">Code: {unit.code}</div>
-            </li>
-          ))}
+          {items.map(renderUnit)}
           {loading && <li className="px-4 py-2 text-sm text-gray-500">Loading...</li>}
-          {!loading && items.length === 0 && (
+          {!loading && items.length === 0 && !showOutside && (
             <li className="px-4 py-2 text-sm text-gray-500">No matches</li>
+          )}
+          {showOutside && (
+            <>
+              <li className="px-4 py-2 text-sm text-amber-800 bg-amber-50 border-y border-amber-200">
+                {outsideLabel}
+              </li>
+              {outside.units.map(renderUnit)}
+              {outside.hasMore && (
+                <li className="px-4 py-2 text-sm text-gray-500">More matches: keep typing to narrow the list</li>
+              )}
+            </>
           )}
         </ul>
       )}

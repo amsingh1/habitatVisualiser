@@ -10,6 +10,7 @@ import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
 import exifr from 'exifr'; // Import exifr for EXIF data extraction
 import VegUnitCombobox from './VegUnitCombobox';
+import ConfirmationModal from '@/components/ui/ConfirmationModal';
 import SpeciesCombobox, { findSpeciesName, notOnListMessage } from './SpeciesCombobox';
 import { MAX_COORDINATE_UNCERTAINTY_M, parseCoordinateUncertainty } from '@/lib/coordinateUncertainty';
 import {
@@ -188,6 +189,8 @@ export default function HabitatUpload() {
   const [vegOrder, setVegOrder] = useState('');
   const [vegOrderCode, setVegOrderCode] = useState(''); // code of the selected order, used to filter alliances
   const [vegAlliance, setVegAlliance] = useState('');
+  // Alliance that would replace the chosen order/class, waiting for the user's answer
+  const [pendingAlliance, setPendingAlliance] = useState(null); // { alliance, orderUnit, classUnit }
   const [state, setState] = useState('');
   const [country, setCountry] = useState('');
   const [date, setDate] = useState('');
@@ -311,7 +314,10 @@ export default function HabitatUpload() {
   const [showMap, setShowMap] = useState(false);
   const fileInputRef = useRef(null);
 
-  // Fetch existing habitat data if editing
+  // Fetch existing habitat data if editing. Only once per record: the session
+  // object is replaced whenever the login is checked again, and loading the
+  // record a second time would overwrite what the user has typed.
+  const loadedHabitatRef = useRef(null);
   useEffect(() => {
     const fetchHabitatData = async () => {
       if (!habitatId) return;
@@ -394,11 +400,13 @@ export default function HabitatUpload() {
         }
       } catch (error) {
         console.error('Error fetching habitat data:', error);
+        loadedHabitatRef.current = null; // not loaded: allow another try
         setError('Failed to load vegetation type data. Please try again.');
       }
     };
     
-    if (habitatId && session) {
+    if (habitatId && session && loadedHabitatRef.current !== habitatId) {
+      loadedHabitatRef.current = habitatId;
       fetchHabitatData();
     }
   }, [habitatId, session, router]);
@@ -723,16 +731,9 @@ export default function HabitatUpload() {
     }
   };
 
-  // Selecting an alliance: auto-fill order and class from the alliance code.
-  const selectAllianceSuggestion = async (nameWithoutAuthority, code) => {
-    setVegAlliance(nameWithoutAuthority);
-    setLastValidAlliance(nameWithoutAuthority);
-
-    // Alliance code structure: AB12C -> order = AB12, class = AB
-    const [orderUnit, classUnit] = await Promise.all([
-      lookupUnitByCode(code.slice(0, 4)),
-      lookupUnitByCode(code.slice(0, 2)),
-    ]);
+  const applyAlliance = ({ alliance, orderUnit, classUnit }) => {
+    setVegAlliance(alliance.name_without_authority);
+    setLastValidAlliance(alliance.name_without_authority);
     if (orderUnit) {
       setVegOrder(orderUnit.name_without_authority);
       setLastValidOrder(orderUnit.name_without_authority);
@@ -744,6 +745,34 @@ export default function HabitatUpload() {
       setVegClassCode(classUnit.code);
     }
   };
+
+  // Selecting an alliance: auto-fill order and class from the alliance code.
+  // If that would replace an order or class already chosen, ask first.
+  const selectAllianceSuggestion = async (alliance) => {
+    // Alliance code structure: AB12C -> order = AB12, class = AB
+    const orderCode = alliance.code.slice(0, 4);
+    const classCode = alliance.code.slice(0, 2);
+    const replaces = Boolean(
+      (lastValidOrder && vegOrderCode !== orderCode) || (lastValidClass && vegClassCode !== classCode)
+    );
+    // Until the user agrees, the field keeps the alliance chosen before
+    setVegAlliance(replaces ? lastValidAlliance : alliance.name_without_authority);
+    if (!replaces) setLastValidAlliance(alliance.name_without_authority);
+
+    const [orderUnit, classUnit] = await Promise.all([
+      lookupUnitByCode(orderCode),
+      lookupUnitByCode(classCode),
+    ]);
+    if (!replaces) {
+      applyAlliance({ alliance, orderUnit, classUnit });
+    } else if (orderUnit && classUnit) {
+      setPendingAlliance({ alliance, orderUnit, classUnit });
+    } else {
+      setError('The order and class of this alliance could not be loaded, so nothing was changed. Check your internet connection and choose the alliance again.');
+    }
+  };
+
+  const cancelPendingAlliance = useCallback(() => setPendingAlliance(null), []);
 
   // Erasing a field is allowed unless something below it is still selected; then the old value returns.
   const handleClassEmpty = () => {
@@ -846,6 +875,12 @@ export default function HabitatUpload() {
       return;
     }
     
+    // Text typed but not chosen (e.g. saved with Enter), or a change not yet confirmed
+    if (vegAlliance.trim() !== lastValidAlliance.trim() || pendingAlliance) {
+      setError('Please finish choosing the vegetation alliance: pick it from the list, or clear the field.');
+      return;
+    }
+
     if (!vegClass || !state || !country) {
       setError('Vegetation class, state, and country are required');
       return;
@@ -1271,7 +1306,8 @@ export default function HabitatUpload() {
             classCode={vegClassCode}
             orderCode={vegOrderCode}
             onTextChange={setVegAlliance}
-            onSelect={(unit) => selectAllianceSuggestion(unit.name_without_authority, unit.code)}
+            onSelect={selectAllianceSuggestion}
+            outsideLabel={`In other ${vegOrderCode ? 'orders' : 'classes'}: choosing one will also change your order and class`}
             onEmpty={handleAllianceEmpty}
             onInvalid={() => setVegAlliance(lastValidAlliance)}
             placeholder={
@@ -1623,6 +1659,27 @@ export default function HabitatUpload() {
           </button>
         </div>
       </form>
+
+      {/* Outside the form: its buttons must not submit the record */}
+      <ConfirmationModal
+        isOpen={pendingAlliance !== null}
+        onClose={cancelPendingAlliance}
+        onConfirm={() => {
+          applyAlliance(pendingAlliance);
+          setPendingAlliance(null);
+        }}
+        title="Change order and class?"
+        message={pendingAlliance && (
+          <>
+            The alliance <strong>{pendingAlliance.alliance.name_without_authority}</strong> belongs to another
+            {' '}group. Choosing it will also set:
+            <br />Order: <strong>{pendingAlliance.orderUnit.name_without_authority}</strong>
+            <br />Class: <strong>{pendingAlliance.classUnit.name_without_authority}</strong>
+          </>
+        )}
+        confirmText="Change"
+        cancelText="Cancel"
+      />
     </div>
   );
-}
+}

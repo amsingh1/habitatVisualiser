@@ -27,6 +27,16 @@ Decisions:
   before the list is loaded.
 - The class stays the one mandatory vegetation field. Choosing an alliance or
   order fills it in, so any one of the three is enough.
+- Alliance after an order or class is chosen (29 Dec 2026): the list shows the
+  matching alliances; typed text also shows alliances of other orders under a
+  heading, and choosing one asks before order and class change. The order field
+  still lists only orders of the chosen class.
+- Point 4 (29 Dec 2026): a login check that failed while a page was loading also
+  showed the user as signed out. `SessionRecovery` in `auth-provider.jsx` asks
+  the server again and restores the login without a reload. It uses the message
+  next-auth 4 sends between tabs (`nextauth.message`); check it when upgrading
+  next-auth. The edit form loads its record only once, so this cannot overwrite
+  typed text.
 
 To do:
 
