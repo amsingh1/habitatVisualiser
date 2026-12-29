@@ -10,6 +10,36 @@ Rules:
 - If code changed after a check, run the check again or say it is older.
 - Never delete an entry; correct a mistake with a dated line.
 
+## 2026-12-29, `feature/upload-draft`, commit "Keep unsaved upload forms as drafts in the browser"
+
+Browser: Firefox 159 (Playwright) only. Server: `next dev`, local database, new
+lists loaded. Cloudinary faked. Only the upload form and sign-out changed, so
+search, map, export, community and permissions were not run again.
+
+| Check | Result |
+|---|---|
+| Reload: all tested fields and 2 photos restored; hand-corrected date, GPS and place kept | pass |
+| Text typed less than 1 s before leaving is kept; warnings on reload and links | pass |
+| Untouched or emptied form leaves no draft; Discard; 31 days old draft dropped | pass |
+| Removed photo stays removed; stored files keep name and size | pass |
+| Ten photos of 8 MB stored, restored in 2 s | pass |
+| One of two photos fails, reload, restore: only the failed one is sent again | pass |
+| Draft gone after saving a new and an edited record | pass |
+| Edit draft separate from the new form; "upload new" after "edit" is empty | pass |
+| Other user on the same browser is not offered the draft | pass |
+| Sign-out: refuse, offline (nothing deleted), accept (deleted) | pass |
+| Login check fails while loading: typed text stored later | pass |
+| Alliance, order-and-class fill, wrong name typed offline; slow answers (3 runs) | pass |
+| No space for photos; no storage at all: form still works and says so (simulated) | pass |
+| Alliance change question; dialog at phone width | pass |
+| `pnpm run build` | pass |
+
+Found and fixed during this run: a class typed offline could clear the alliance
+typed with it, when both were checked at the same time.
+
+Not tested: Chrome, Safari, real phones, a really full disk, a browser crash,
+private windows, an order typed offline.
+
 ## 2026-12-29, `feature/refinement-customer-feedback`, code of commit "Restore login after a failed check"
 
 Browser: Firefox 159 (Playwright) only. Chrome, Safari and real phones: not

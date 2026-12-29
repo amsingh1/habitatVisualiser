@@ -14,6 +14,7 @@ Open issues, decisions and history are written down in `habitat-app/docs/notes/`
 - `habitat-app/docs/notes/cloud-test-data.md` — testing in Claude Code on the web with a temporary database; made-up records are enough for most work, how to use real data if ever needed.
 - `habitat-app/docs/notes/tester-feedback-dec-2026.md` — tester feedback (Dec 2026): one branch per point, decisions, and the lists in `reference-lists/` (kept out of the build) that still have to be loaded on the server.
 - `habitat-app/docs/notes/regression-testing.md` — what to check before a release, and the automated regression setup still to be built. Read before merging or releasing.
+- `habitat-app/docs/notes/upload-drafts.md` — unsaved upload forms (text and photos) kept in the browser: rules, limits, names typed offline. Read before touching `HabitatUpload.jsx`, `src/lib/uploadDraft.js` or sign-out.
 - `habitat-app/docs/notes/test-history.md` — record of every test run: what was tested, in which browser, on which commit, what was not. Read before saying something was tested; add an entry after each run.
 
 ## Working rules
