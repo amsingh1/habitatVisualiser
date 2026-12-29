@@ -10,6 +10,8 @@ import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
 import exifr from 'exifr'; // Import exifr for EXIF data extraction
 import VegUnitCombobox from './VegUnitCombobox';
+import ConfirmationModal from '@/components/ui/ConfirmationModal';
+import SpeciesCombobox, { findSpeciesName, notOnListMessage } from './SpeciesCombobox';
 import { MAX_COORDINATE_UNCERTAINTY_M, parseCoordinateUncertainty } from '@/lib/coordinateUncertainty';
 import {
   MAX_IMAGES_PER_RECORD,
@@ -187,6 +189,8 @@ export default function HabitatUpload() {
   const [vegOrder, setVegOrder] = useState('');
   const [vegOrderCode, setVegOrderCode] = useState(''); // code of the selected order, used to filter alliances
   const [vegAlliance, setVegAlliance] = useState('');
+  // Alliance that would replace the chosen order/class, waiting for the user's answer
+  const [pendingAlliance, setPendingAlliance] = useState(null); // { alliance, orderUnit, classUnit }
   const [state, setState] = useState('');
   const [country, setCountry] = useState('');
   const [date, setDate] = useState('');
@@ -194,6 +198,8 @@ export default function HabitatUpload() {
   const [dominantSpecies1, setDominantSpecies1] = useState('');
   const [dominantSpecies2, setDominantSpecies2] = useState('');
   const [dominantSpecies3, setDominantSpecies3] = useState('');
+  // Species 1 and 2 as saved on the record being edited
+  const [savedSpecies, setSavedSpecies] = useState(['', '']);
   const [latitude, setLatitude] = useState('');
   const [longitude, setLongitude] = useState('');
   const [coordinateUncertainty, setCoordinateUncertainty] = useState('');
@@ -308,7 +314,10 @@ export default function HabitatUpload() {
   const [showMap, setShowMap] = useState(false);
   const fileInputRef = useRef(null);
 
-  // Fetch existing habitat data if editing
+  // Fetch existing habitat data if editing. Only once per record: the session
+  // object is replaced whenever the login is checked again, and loading the
+  // record a second time would overwrite what the user has typed.
+  const loadedHabitatRef = useRef(null);
   useEffect(() => {
     const fetchHabitatData = async () => {
       if (!habitatId) return;
@@ -344,6 +353,7 @@ export default function HabitatUpload() {
         setDominantSpecies1(habitat.dominantSpecies1 || '');
         setDominantSpecies2(habitat.dominantSpecies2 || '');
         setDominantSpecies3(habitat.dominantSpecies3 || '');
+        setSavedSpecies([habitat.dominantSpecies1 || '', habitat.dominantSpecies2 || '']);
 
         // Resolve class/order codes so dropdowns work correctly in edit mode
         const resolveCode = async (name, type) => {
@@ -390,11 +400,13 @@ export default function HabitatUpload() {
         }
       } catch (error) {
         console.error('Error fetching habitat data:', error);
+        loadedHabitatRef.current = null; // not loaded: allow another try
         setError('Failed to load vegetation type data. Please try again.');
       }
     };
     
-    if (habitatId && session) {
+    if (habitatId && session && loadedHabitatRef.current !== habitatId) {
+      loadedHabitatRef.current = habitatId;
       fetchHabitatData();
     }
   }, [habitatId, session, router]);
@@ -719,16 +731,9 @@ export default function HabitatUpload() {
     }
   };
 
-  // Selecting an alliance: auto-fill order and class from the alliance code.
-  const selectAllianceSuggestion = async (nameWithoutAuthority, code) => {
-    setVegAlliance(nameWithoutAuthority);
-    setLastValidAlliance(nameWithoutAuthority);
-
-    // Alliance code structure: AB12C -> order = AB12, class = AB
-    const [orderUnit, classUnit] = await Promise.all([
-      lookupUnitByCode(code.slice(0, 4)),
-      lookupUnitByCode(code.slice(0, 2)),
-    ]);
+  const applyAlliance = ({ alliance, orderUnit, classUnit }) => {
+    setVegAlliance(alliance.name_without_authority);
+    setLastValidAlliance(alliance.name_without_authority);
     if (orderUnit) {
       setVegOrder(orderUnit.name_without_authority);
       setLastValidOrder(orderUnit.name_without_authority);
@@ -740,6 +745,34 @@ export default function HabitatUpload() {
       setVegClassCode(classUnit.code);
     }
   };
+
+  // Selecting an alliance: auto-fill order and class from the alliance code.
+  // If that would replace an order or class already chosen, ask first.
+  const selectAllianceSuggestion = async (alliance) => {
+    // Alliance code structure: AB12C -> order = AB12, class = AB
+    const orderCode = alliance.code.slice(0, 4);
+    const classCode = alliance.code.slice(0, 2);
+    const replaces = Boolean(
+      (lastValidOrder && vegOrderCode !== orderCode) || (lastValidClass && vegClassCode !== classCode)
+    );
+    // Until the user agrees, the field keeps the alliance chosen before
+    setVegAlliance(replaces ? lastValidAlliance : alliance.name_without_authority);
+    if (!replaces) setLastValidAlliance(alliance.name_without_authority);
+
+    const [orderUnit, classUnit] = await Promise.all([
+      lookupUnitByCode(orderCode),
+      lookupUnitByCode(classCode),
+    ]);
+    if (!replaces) {
+      applyAlliance({ alliance, orderUnit, classUnit });
+    } else if (orderUnit && classUnit) {
+      setPendingAlliance({ alliance, orderUnit, classUnit });
+    } else {
+      setError('The order and class of this alliance could not be loaded, so nothing was changed. Check your internet connection and choose the alliance again.');
+    }
+  };
+
+  const cancelPendingAlliance = useCallback(() => setPendingAlliance(null), []);
 
   // Erasing a field is allowed unless something below it is still selected; then the old value returns.
   const handleClassEmpty = () => {
@@ -842,6 +875,12 @@ export default function HabitatUpload() {
       return;
     }
     
+    // Text typed but not chosen (e.g. saved with Enter), or a change not yet confirmed
+    if (vegAlliance.trim() !== lastValidAlliance.trim() || pendingAlliance) {
+      setError('Please finish choosing the vegetation alliance: pick it from the list, or clear the field.');
+      return;
+    }
+
     if (!vegClass || !state || !country) {
       setError('Vegetation class, state, and country are required');
       return;
@@ -884,6 +923,23 @@ export default function HabitatUpload() {
     uploadControlRef.current = control;
 
     try {
+      // Species 1 and 2 must be on the species list (checked before any photo
+      // is sent). A name already saved on the record may stay as it is.
+      const checkedSpecies = [dominantSpecies1.trim(), dominantSpecies2.trim()];
+      for (let i = 0; i < checkedSpecies.length; i++) {
+        const text = checkedSpecies[i];
+        if (!text || text === savedSpecies[i].trim()) continue;
+        let name;
+        try {
+          name = await findSpeciesName(text);
+        } catch {
+          throw new Error('The species names could not be checked. Check your internet connection and that you are still signed in, then try again.');
+        }
+        if (!name) throw new Error(`Dominant species ${i + 1}: ${notOnListMessage(text)}`);
+        checkedSpecies[i] = name;
+      }
+      if (control.cancelled) return;
+
       // Upload new photos straight to Cloudinary, one at a time. Photos that
       // already uploaded (in an earlier attempt) are not sent again. A failed
       // photo does not stop the others; failures are reported at the end.
@@ -969,8 +1025,8 @@ export default function HabitatUpload() {
         country,
         date: date || new Date().toISOString(),
         notes,
-        dominantSpecies1,
-        dominantSpecies2,
+        dominantSpecies1: checkedSpecies[0],
+        dominantSpecies2: checkedSpecies[1],
         dominantSpecies3,
         imageUrl: updatedImageUrls,
       };
@@ -1232,22 +1288,35 @@ export default function HabitatUpload() {
           </div>
         )}
         
-        {/* Vegetation Class (mandatory) */}
+        {/* Alliance first: choosing it fills in the order and class below. */}
+        <p className="mb-2 text-sm text-gray-600">
+          Start with the alliance if you know it: the order and class are then filled in automatically.
+          At least one of the three fields is required.
+        </p>
+        {/* Vegetation Alliance (optional) */}
         <div className="mb-4">
-          <label htmlFor="vegClass" className="block text-sm font-medium text-gray-700 mb-1">
-            Vegetation class <span className="text-red-500">*</span>
+          <label htmlFor="vegAlliance" className="block text-sm font-medium text-gray-700 mb-1">
+            Vegetation alliance
           </label>
           <VegUnitCombobox
-            id="vegClass"
-            type="class"
-            value={vegClass}
-            confirmedValue={lastValidClass}
-            onTextChange={setVegClass}
-            onSelect={(unit) => selectClassSuggestion(unit.name_without_authority, unit.code)}
-            onEmpty={handleClassEmpty}
-            onInvalid={() => setVegClass(lastValidClass)}
-            placeholder="Click to select a vegetation class..."
-            required
+            id="vegAlliance"
+            type="alliance"
+            value={vegAlliance}
+            confirmedValue={lastValidAlliance}
+            classCode={vegClassCode}
+            orderCode={vegOrderCode}
+            onTextChange={setVegAlliance}
+            onSelect={selectAllianceSuggestion}
+            outsideLabel={`In other ${vegOrderCode ? 'orders' : 'classes'}: choosing one will also change your order and class`}
+            onEmpty={handleAllianceEmpty}
+            onInvalid={() => setVegAlliance(lastValidAlliance)}
+            placeholder={
+              vegOrderCode
+                ? 'Click to select a vegetation alliance (filtered by order)...'
+                : vegClassCode
+                  ? 'Click to select a vegetation alliance (filtered by class)...'
+                  : 'Type or select — order and class will be auto-filled'
+            }
           />
         </div>
 
@@ -1270,29 +1339,22 @@ export default function HabitatUpload() {
           />
         </div>
 
-        {/* Vegetation Alliance (optional) */}
+        {/* Vegetation Class (mandatory; filled in automatically from the alliance or order) */}
         <div className="mb-4">
-          <label htmlFor="vegAlliance" className="block text-sm font-medium text-gray-700 mb-1">
-            Vegetation alliance
+          <label htmlFor="vegClass" className="block text-sm font-medium text-gray-700 mb-1">
+            Vegetation class <span className="text-red-500">*</span>
           </label>
           <VegUnitCombobox
-            id="vegAlliance"
-            type="alliance"
-            value={vegAlliance}
-            confirmedValue={lastValidAlliance}
-            classCode={vegClassCode}
-            orderCode={vegOrderCode}
-            onTextChange={setVegAlliance}
-            onSelect={(unit) => selectAllianceSuggestion(unit.name_without_authority, unit.code)}
-            onEmpty={handleAllianceEmpty}
-            onInvalid={() => setVegAlliance(lastValidAlliance)}
-            placeholder={
-              vegOrderCode
-                ? 'Click to select a vegetation alliance (filtered by order)...'
-                : vegClassCode
-                  ? 'Click to select a vegetation alliance (filtered by class)...'
-                  : 'Type or select — order and class will be auto-filled'
-            }
+            id="vegClass"
+            type="class"
+            value={vegClass}
+            confirmedValue={lastValidClass}
+            onTextChange={setVegClass}
+            onSelect={(unit) => selectClassSuggestion(unit.name_without_authority, unit.code)}
+            onEmpty={handleClassEmpty}
+            onInvalid={() => setVegClass(lastValidClass)}
+            placeholder="Click to select a vegetation class..."
+            required
           />
         </div>
 
@@ -1505,13 +1567,12 @@ export default function HabitatUpload() {
           <label htmlFor="dominantSpecies1" className="block text-sm font-medium text-gray-700 mb-1">
             Dominant species 1
           </label>
-          <input
-            type="text"
+          <SpeciesCombobox
             id="dominantSpecies1"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-600 focus:border-emerald-600"
             value={dominantSpecies1}
-            onChange={(e) => setDominantSpecies1(e.target.value)}
-            placeholder="Enter dominant species 1"
+            savedValue={savedSpecies[0]}
+            onChange={setDominantSpecies1}
+            placeholder="Type to search the species list..."
           />
         </div>
         
@@ -1519,13 +1580,12 @@ export default function HabitatUpload() {
           <label htmlFor="dominantSpecies2" className="block text-sm font-medium text-gray-700 mb-1">
             Dominant species 2
           </label>
-          <input
-            type="text"
+          <SpeciesCombobox
             id="dominantSpecies2"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-600 focus:border-emerald-600"
             value={dominantSpecies2}
-            onChange={(e) => setDominantSpecies2(e.target.value)}
-            placeholder="Enter dominant species 2"
+            savedValue={savedSpecies[1]}
+            onChange={setDominantSpecies2}
+            placeholder="Type to search the species list..."
           />
         </div>
         
@@ -1539,7 +1599,7 @@ export default function HabitatUpload() {
             className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-emerald-600 focus:border-emerald-600"
             value={dominantSpecies3}
             onChange={(e) => setDominantSpecies3(e.target.value)}
-            placeholder="Enter dominant species 3"
+            placeholder="Enter a species that is not on the list"
           />
         </div>
         
@@ -1599,6 +1659,27 @@ export default function HabitatUpload() {
           </button>
         </div>
       </form>
+
+      {/* Outside the form: its buttons must not submit the record */}
+      <ConfirmationModal
+        isOpen={pendingAlliance !== null}
+        onClose={cancelPendingAlliance}
+        onConfirm={() => {
+          applyAlliance(pendingAlliance);
+          setPendingAlliance(null);
+        }}
+        title="Change order and class?"
+        message={pendingAlliance && (
+          <>
+            The alliance <strong>{pendingAlliance.alliance.name_without_authority}</strong> belongs to another
+            {' '}group. Choosing it will also set:
+            <br />Order: <strong>{pendingAlliance.orderUnit.name_without_authority}</strong>
+            <br />Class: <strong>{pendingAlliance.classUnit.name_without_authority}</strong>
+          </>
+        )}
+        confirmText="Change"
+        cancelText="Cancel"
+      />
     </div>
   );
-}
+}

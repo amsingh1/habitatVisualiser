@@ -1,0 +1,1842 @@
+code	EVC_code	name
+AA	PAP	Drabo corymbosae-Papaveretea dahliani
+AA01	PAP-01	Saxifrago oppositifoliae-Papaveretalia dahliani
+AA01A	PAP-01A	Papaverion dahliani
+AB	KOB	Carici rupestris-Kobresietea bellardii
+AB01	KOB-01	Thymo arcticae-Kobresietalia bellardii
+AB01A	KOB-01A	Kobresio-Dryadion
+AB01B	KOB-01B	Dryado octopetalae-Caricion arctisibiricae
+AB01C	KOB-01C	Dryadion integrifoliae
+AB02	KOB-02	Oxytropido-Elynetalia
+AB02A	KOB-02A	Oxytropido-Elynion myosuroidis
+AB02B	KOB-02B	Leontopodio nivalis-Elynion myosuroidis
+AB02C	KOB-02C	Festucion versicoloris
+AB02D	KOB-02D	Agrostion alpinae
+AB03	KOB-03	Kobresietalia capilliformis
+AB03A	KOB-03A	Kobresion capilliformis
+AB03B	KOB-03B	Salici kazbekensis-Empetrion nigrae
+AC	LOI	Loiseleurio procumbentis-Vaccinietea
+AC01	LOI-01	Rhododendro ferruginei-Vaccinietalia
+AC01A	LOI-01A	Loiseleurio procumbentis-Vaccinion
+AC01B	LOI-01B	Rhododendro ferruginei-Vaccinion
+AC01C	LOI-01C	Vaccinion myrtilli
+AC01D	LOI-01D	Rhododendrion myrtifolii
+AC01E	LOI-01E	Rhododendrion caucasici
+AC02	LOI-02	Vaccinio microphylli-Juniperetalia nanae
+AC02A	LOI-02A	Juniperion nanae
+AC02B	LOI-02B	Daphno oleoidis-Juniperion alpinae
+AC02C	LOI-02C	Aconito nasuti-Juniperion communis
+AC03	LOI-03	Deschampsio flexuosae-Vaccinietalia myrtilli
+AC03A	LOI-03A	Loiseleurio-Arctostaphylion
+AC03B	LOI-03B	Phyllodoco-Vaccinion myrtilli
+AD	SAX	Saxifrago tricuspidatae-Calamagrostietea purpurascentis
+AD01	SAX-01	Saxifrago tricuspidatae-Calamagrostietalia purpurascentis
+AD01A	SAX-01A	Saxifrago tricuspidatae-Calamagrostion purpurascentis
+AD01B	SAX-01B	Puccinellion nuttallianae
+AE	COC	Saxifrago cernuae-Cochlearietea groenlandicae
+AE01	COC-01	Phippsio-Cochleariopsietalia groenlandicae
+AE01A	COC-01A	Cochleariopsion groenlandicae
+AE01B	COC-01B	Cerastio arctici-Saxifragion cernuae
+BA	PIC	Vaccinio-Piceetea
+BA01	PIC-01	Piceetalia excelsae
+BA01A	PIC-01A	Piceion excelsae
+BA01B	PIC-01B	Pinion peucis
+BA02	PIC-02	Piceo obovatae-Pinetalia sibiricae
+BA02A	PIC-02A	Aconito rubicundi-Abietion sibiricae
+BA03	PIC-03	Pinetalia sylvestris
+BA03A	PIC-03A	Dicrano-Pinion sylvestris
+BA03B	PIC-03B	Cladonio stellaris-Pinion sylvestris
+BA04	PIC-04	Vaccinio myrtilli-Betuletalia pubescentis
+BA04A	PIC-04A	Betulion carpatico-pubescentis
+BA04B	PIC-04B	Empetro hermaphroditi-Betulion pumilae
+BA05	PIC-05	Ledo palustris-Laricetalia gmelinii
+BA05A	PIC-05A	Empetro-Piceion obovatae
+BA06	PIC-06	Athyrio filicis-feminae-Piceetalia
+BA06A	PIC-06A	Chrysanthemo rotundifolii-Piceion
+BA06B	PIC-06B	Abieti-Piceion
+BA06C	PIC-06C	Calamagrostio-Abietion
+BA06D	PIC-06D	Seslerio caeruleae-Pinion uncinatae
+BA07	PIC-07	Vaccinio uliginosi-Pinetalia sylvestris
+BA07A	PIC-07A	Vaccinio uliginosi-Pinion sylvestris
+BA07B	PIC-07B	Eriophoro-Piceion abietis
+BA08	PIC-08	Calamagrostio purpureae-Piceetalia obovatae
+BA08A	PIC-08A	Calamagrostio canescentis-Piceion abietis
+BB	ASA	Asaro europaei-Abietetea sibiricae
+BB01	ASA-01	Abietetalia sibiricae
+BB01A	ASA-01A	Aconito septentrionalis-Piceion obovatae
+BC	BRA	Brachypodio pinnati-Betuletea pendulae
+BC01	BRA-01	Chamaecytiso ruthenici-Pinetalia sylvestris
+BC01A	BRA-01A	Caragano fruticis-Pinion sylvestris
+BC01B	BRA-01B	Veronico teucrii-Pinion sylvestris
+BC01C	BRA-01C	Trollio europaei-Pinion sylvestris
+BC02	BRA-02	Fragario vescae-Populetalia tremulae
+BC02A	BRA-02A	Fragario vescae-Populion tremulae
+BD	PYR	Pyrolo-Pinetea sylvestris
+BD01	PYR-01	Astragalo monspessulani-Pinetalia sylvestris
+BD01A	PYR-01A	Ononido rotundifoliae-Pinion sylvestris
+BD02	PYR-02	Festuco-Pinetalia sylvestris
+BD02A	PYR-02A	Festuco-Pinion sylvestris
+BD03	PYR-03	Koelerio glaucae-Pinetalia sylvestris
+BD03A	PYR-03A	Koelerio glaucae-Pinion sylvestris
+CA	FAG	Carpino-Fagetea sylvaticae
+CA01	FAG-01	Luzulo-Fagetalia sylvaticae
+CA01A	FAG-01A	Luzulo-Fagion sylvaticae
+CA01B	FAG-01B	Ilici-Fagion sylvaticae
+CA01C	FAG-01C	Galio rotundifolii-Fagion
+CA02	FAG-02	Fagetalia sylvaticae
+CA02A	FAG-02A	Aremonio-Fagion
+CA02B	FAG-02B	Fagion sylvaticae
+CA02C	FAG-02C	Geranio striati-Fagion
+CA03	FAG-03	Carpinetalia betuli
+CA03A	FAG-03A	Carpinion betuli
+CA03B	FAG-03B	Pulmonario longifoliae-Quercion roboris
+CA03C	FAG-03C	Erythronio-Carpinion
+CA03D	FAG-03D	Castaneo sativae-Carpinion orientalis
+CA03E	FAG-03E	Paeonio dauricae-Quercion petraeae
+CA03F	FAG-03F	Querco roboris-Tilion cordatae
+CA03G	FAG-03G	Scillo sibericae-Quercion roboris
+CA03H	FAG-03H	Aconito lycoctoni-Tilion cordatae
+CA04	FAG-04	Lathyro-Carpinetalia caucasicae
+CA04A	FAG-04A	Crataego-Carpinion caucasicae
+CA04B	FAG-04B	Astrantio-Carpinion caucasicae
+CA05	FAG-05	Aceretalia pseudoplatani
+CA05A	FAG-05A	Tilio-Acerion
+CA05B	FAG-05B	Melico-Tilion platyphylli
+CA05C	FAG-05C	Dryopterido affinis-Fraxinion excelsioris
+CA05D	FAG-05D	Fraxino excelsioris-Acerion pseudoplatani
+CA05E	FAG-05E	Ostryo carpinifoliae-Tilion platyphylli
+CA05F	FAG-05F	Tilio pseudorubrae-Ostryion carpinifoliae
+CA06	FAG-06	Rhododendro pontici-Fagetalia orientalis
+CA06A	FAG-06A	Fagion orientalis
+CA06B	FAG-06B	Dentario quinquefoliae-Fagion
+CB	PUB	Quercetea pubescentis
+CB01	PUB-01	Quercetalia pubescenti-petraeae
+CB01A	PUB-01A	Quercion petraeae
+CB01B	PUB-01B	Quercion pubescenti-petraeae
+CB01C	PUB-01C	Aceri tatarici-Quercion
+CB01D	PUB-01D	Lathyro pisiformis-Quercion roboris
+CB01E	PUB-01E	Aceri granatensis-Quercion fagineae
+CB01F	PUB-01F	Fraxino orni-Ostryion
+CB01G	PUB-01G	Carpinion orientalis
+CB01H	PUB-01H	Syringo-Carpinion orientalis
+CB01I	PUB-01I	Elytrigio nodosae-Quercion pubescentis
+CB01J	PUB-01J	Campanulo sibiricae-Pinion brutiae
+CB01K	PUB-01K	Physospermo-Quercion petraeae
+CB01L	PUB-01L	Melittio albidae-Quercion frainetto
+CB01M	PUB-01M	Pino calabricae-Quercion congestae
+CB01N	PUB-01N	Quercion confertae
+CB01O	PUB-01O	Quercion petraeo-cerridis
+CB01P	PUB-01P	Geranio asphodeloidis-Quercion frainetto
+CB01Q	PUB-01Q	Paeonio broteroi-Abietion pinsapo
+CB01R	PUB-01R	Lathyro veneti-Taxion baccatae
+CB01S	PUB-01S	Abietion cephalonicae
+CB01T	PUB-01T	Quercion macrolepidis
+CB02	PUB-02	Querco-Cedretalia libani
+CB02A	PUB-02A	Querco-Cedrion libani
+CC	QUE	Quercetea robori-petraeae
+CC01	QUE-01	Quercetalia roboris
+CC01A	QUE-01A	Hymenophyllo-Quercion petraeae
+CC01B	QUE-01B	Quercion roboris
+CC01C	QUE-01C	Agrostio-Quercion petraeae
+CC01D	QUE-01D	Quercion pyrenaicae
+CC01E	QUE-01E	Castaneo-Quercion petraeae
+CC02	QUE-02	Lonicero periclymeni-Betuletalia pubescentis
+CC02A	QUE-02A	Betulion fontqueri-celtibericae
+CC02B	QUE-02B	Lonicero periclymeni-Betulion pubescentis
+CD	RHA	Crataego-Prunetea
+CD01	RHA-01	Prunetalia spinosae
+CD01A	RHA-01A	Berberidion vulgaris
+CD01B	RHA-01B	Amelanchiero-Buxion
+CD01C	RHA-01C	Lonicero arboreae-Berberidion hispanicae
+CD01D	RHA-01D	Urtico-Crataegion
+CD01E	RHA-01E	Astrantio-Corylion avellanae
+CD01F	RHA-01F	Pruno-Rubion radulae
+CD01G	RHA-01G	Frangulo alni-Pyrion cordatae
+CD01H	RHA-01H	Tamo communis-Viburnion lantanae
+CD01I	RHA-01I	Brachypodio pinnati-Juniperion communis
+CD01J	RHA-01J	Prunion fruticosae
+CD01K	RHA-01K	Lamio purpureae-Acerion tatarici
+CD02	RHA-02	Paliuretalia
+CD02A	RHA-02A	Cytision sessilifolii
+CD02B	RHA-02B	Ilici aquifolii-Crataegion laciniatae
+CD02C	RHA-02C	Fraxino orni-Cotinion
+CD02D	RHA-02D	Buxo-Syringion
+CD02E	RHA-02E	Paliuro-Petterion
+CD02F	RHA-02F	Rhamno saxatilis-Paliurion spinae-christi
+CD02G	RHA-02G	Eryngio campestris-Paliurion spinae-christi
+CD02H	RHA-02H	Berberido creticae-Prunion cocomiliae
+CD02I	RHA-02I	Asparago verticillati-Crataegion tauricae
+CD02J	RHA-02J	Elytrigio nodosae-Rhoion coriariae
+CD03	RHA-03	Pyro spinosae-Rubetalia ulmifolii
+CD03A	RHA-03A	Pruno spinosae-Rubion ulmifolii
+CD03B	RHA-03B	Arundo plinii-Rubion ulmifolii
+CD03C	RHA-03C	Rubio periclymeni-Rubion ulmifolii
+CD03D	RHA-03D	Scrophulario glabratae-Rubion ulmifolii
+CD04	RHA-04	Lauro nobilis-Sambucetalia nigrae
+CD04A	RHA-04A	Lauro nobilis-Sambucion nigrae
+CE	LON	Lonicero-Rubetea plicati
+CE01	LON-01	Rubetalia plicati
+CE01A	LON-01A	Lonicero-Rubion silvatici
+CE01B	LON-01B	Molinio-Frangulion
+CE02	LON-02	Frangulo-Prunetalia insititiae
+CE02A	LON-02A	Frangulo-Rubion
+CF	ROB	Robinietea
+CF01	ROB-01	Sambucetalia racemosae
+CF01A	ROB-01A	Sambuco-Salicion capreae
+CF02	ROB-02	Chelidonio-Robinietalia pseudoacaciae
+CF02A	ROB-02A	Aegopodio podagrariae-Sambucion nigrae
+CF02B	ROB-02B	Balloto nigrae-Robinion pseudoacaciae
+CF02C	ROB-02C	Chelidonio majoris-Robinion pseudoacaciae
+CF02D	ROB-02D	Euphorbio cyparissiae-Robinion pseudoacaciae
+CF02E	ROB-02E	Chelidonio-Acerion negundo
+CG	ARE	Salicetea arenariae
+CG01	ARE-01	Salicetalia arenariae
+CG01A	ARE-01A	Salicion arenariae
+CG01B	ARE-01B	Ligustro-Hippophaeion
+CG01C	ARE-01C	Holoschoeno australis-Salicion arenariae
+CG01D	ARE-01D	Pyracantho coccineae-Hippophaeion fluviatilis
+CI	NAR	Nardetea strictae
+CI01	NAR-01	Nardetalia strictae
+CI01A	NAR-01A	Equiseto-Galion borealis
+CI01B	NAR-01B	Violion caninae
+CI01C	NAR-01C	Nardo-Juncion squarrosi
+CI01D	NAR-01D	Nardo-Agrostion tenuis
+CI01F	NAR-01F	Nardo-Agrostion caninae
+CI01G	NAR-01G	Cirsio vallis-demoni-Nardion
+CI01H	NAR-01H	Achilleo-Arnicion
+CI01I	NAR-01I	Potentillo montenegrinae-Festucion paniculatae
+CJ	COR	Koelerio-Corynephoretea canescentis
+CJ01	COR-01	Corynephoretalia canescentis
+CJ01A	COR-01A	Corynephorion canescentis
+CJ01B	COR-01B	Koelerion glaucae
+CJ01C	COR-01C	Sedo-Cerastion arvensis
+CJ01D	COR-01D	Armerion elongatae
+CJ02	COR-02	Festucetalia vaginatae
+CJ02A	COR-02A	Festucion vaginatae
+CJ02B	COR-02B	Festucion beckeri
+CJ03	COR-03	Artemisio crithmifoliae-Koelerietalia albescentis
+CJ03A	COR-03A	Koelerion arenariae
+CJ03B	COR-03B	Euphorbio portlandicae-Helichrysion stoechadis
+CJ03C	COR-03C	Syntrichio ruraliformis-Lomelosion argenteae
+CK	SED	Sedo-Scleranthetea
+CK01	SED-01	Sedo-Poetalia glaucae
+CK01A	SED-01A	Veronico-Poion glaucae
+CK01B	SED-01B	Rumici acetosellae-Agrostion borealis
+CK02	SED-02	Sedo-Scleranthetalia
+CK02A	SED-02A	Sedo albi-Veronicion dillenii
+CK02B	SED-02B	Sedo-Scleranthion
+CK02C	SED-02C	Sedion anglici
+CK02D	SED-02D	Sedion pyrenaici
+CK02E	SED-02E	Hyperico perforati-Scleranthion perennis
+CK02F	SED-02F	Scabioso-Trifolion dalmatici
+CK02G	SED-02G	Poo bulbosae-Stipion graniticolae
+CK03	SED-03	Thero-Airetalia
+CK03A	SED-03A	Thero-Airion
+CK04	SED-04	Alysso-Sedetalia
+CK04A	SED-04A	Alysso alyssoidis-Sedion
+CK04B	SED-04B	Tortello tortuosae-Sedion albi
+CK04C	SED-04C	Sedion micrantho-sediformis
+CK04D	SED-04D	Armerion junceae
+CK04E	SED-04E	Valerianion tuberosae
+CK04F	SED-04F	Aethionemion saxatilis
+CK04G	SED-04G	Sileno conicae-Cerastion semidecandri
+CK04H	SED-04H	Bassio laniflorae-Bromion tectorum
+CL	GER	Trifolio-Geranietea sanguinei
+CL01	GER-01	Origanetalia vulgaris
+CL01A	GER-01A	Knaution dipsacifoliae
+CL01B	GER-01B	Trifolion medii
+CL01C	GER-01C	Violion kitaibelianae
+CL02	GER-02	Antherico ramosi-Geranietalia sanguinei
+CL02A	GER-02A	Geranion sanguinei
+CL02B	GER-02B	Galio littoralis-Geranion sanguinei
+CL02C	GER-02C	Dictamno albi-Ferulagion galbaniferae
+CL02D	GER-02D	Lathyro laxiflori-Trifolion velenovskyi
+CL03	GER-03	Asphodeletalia macrocarpae
+CL03A	GER-03A	Stachyo lusitanicae-Cheirolophion sempervirentis
+CL03B	GER-03B	Thalictro aquilegiifolii-Asphodelion macrocarpi
+CL03C	GER-03C	Cyano triumfetti-Asphodelion macrocarpae
+CL03D	GER-03D	Hyperico calabricae-Asphodelion macrocarpi
+CL04	GER-04	Ranunculo cortusifolii-Geranietalia canariensis
+CL04A	GER-04A	Ranunculo cortusifolii-Geranion canariensis
+CL04B	GER-04B	Pericallion malvifoliae
+CL05	GER-05	Melampyro-Holcetalia mollis
+CL05A	GER-05A	Melampyrion pratensis
+CL05B	GER-05B	Violo rivinianae-Stellarion holosteae
+CL05C	GER-05C	Poion nemoralis
+CL05D	GER-05D	Teucrion scorodoniae
+CL05E	GER-05E	Linarion triornithophorae
+CL05F	GER-05F	Origanion virentis
+CL05G	GER-05G	Luzulo sieberi-Brachypodion genuensis
+CL05H	GER-05H	Digitalidi ferrugineae-Pteridion aquilini
+CM	MOL	Molinio-Arrhenatheretea
+CM01	MOL-01	Arrhenatheretalia elatioris
+CM01A	MOL-01A	Arrhenatherion elatioris
+CM01B	MOL-01B	Phyteumato-Trisetion
+CM01C	MOL-01C	Cynosurion cristati
+CM01D	MOL-01D	Alchemillo-Ranunculion repentis
+CM01E	MOL-01E	Brachypodio-Centaureion nemoralis
+CM01F	MOL-01F	Salvio pratensis-Dactylidion glomeratae
+CM01G	MOL-01G	Rumicion thyrsiflori
+CM01H	MOL-01H	Trifolio pratensis-Brizion elatioris
+CM02	MOL-02	Galietalia veri
+CM02A	MOL-02A	Agrostion vinealis
+CM02B	MOL-02B	Artemision ponticae
+CM02C	MOL-02C	Trifolion montani
+CM03	MOL-03	Poo alpinae-Trisetetalia
+CM03A	MOL-03A	Triseto flavescentis-Polygonion bistortae
+CM03B	MOL-03B	Poion alpinae
+CM03C	MOL-03C	Poion supinae
+CM03D	MOL-03D	Violion cornutae
+CM03E	MOL-03E	Pancicion serbicae
+CM03F	MOL-03F	Helictotricho compressi-Bistortion officinalis
+CM03G	MOL-03G	Astrantion maximae
+CM04	MOL-04	Carici macrourae-Crepidetalia sibiricae
+CM04A	MOL-04A	Polygonion krascheninnikovii
+CM05	MOL-05	Molinietalia caeruleae
+CM05A	MOL-05A	Molinion caeruleae
+CM05B	MOL-05B	Calthion palustris
+CM05C	MOL-05C	Bromion racemosi
+CM05D	MOL-05D	Deschampsion cespitosae
+CM05E	MOL-05E	Conioselinion tatarici
+CM05F	MOL-05F	Oenanthion fistulosae
+CM05G	MOL-05G	Eleocharition palustris
+CM06	MOL-06	Trifolio-Hordeetalia
+CM06A	MOL-06A	Molinio-Hordeion secalini
+CM06B	MOL-06B	Trifolion resupinati
+CM06C	MOL-06C	Trifolio-Ranunculion pedati
+CM06D	MOL-06D	Trifolion pallidi
+CM06E	MOL-06E	Ranunculion velutini
+CM07	MOL-07	Holoschoenetalia
+CM07A	MOL-07A	Molinio-Holoschoenion
+CM07B	MOL-07B	Sieglingion decumbentis
+CM07C	MOL-07C	Dactylorhizo-Juncion striati
+CM07D	MOL-07D	Deschampsion mediae
+CM07E	MOL-07E	Gaudinio fragilis-Hordeion bulbosi
+CM07F	MOL-07F	Brachypodio sylvatici-Holoschoenion romani
+CM08	MOL-08	Filipendulo ulmariae-Lotetalia uliginosi
+CM08A	MOL-08A	Filipendulo-Petasition
+CM08B	MOL-08B	Rumicion balcanici
+CM08C	MOL-08C	Veronico longifoliae-Lysimachion vulgaris
+CM08D	MOL-08D	Filipendulion ulmariae
+CM08E	MOL-08E	Mentho longifoliae-Juncion inflexi
+CM09	MOL-09	Althaeetalia officinalis
+CM09A	MOL-09A	Althaeion officinalis
+CM09B	MOL-09B	Euphorbion palustris
+CM09C	MOL-09C	Lythro-Euphorbion
+CM10	MOL-10	Potentillo-Polygonetalia avicularis
+CM10A	MOL-10A	Potentillion anserinae
+CM10B	MOL-10B	Loto tenuis-Trifolion fragiferi
+CM10C	MOL-10C	Trifolion maritimi
+CN	SAB	Junipero-Pinetea sylvestris
+CN01	SAB-01	Junipero-Pinetalia sylvestris
+CN01A	SAB-01A	Junipero-Pinion sylvestris
+CN01B	SAB-01B	Juniperion thuriferae
+CN01C	SAB-01C	Junipero hemisphaericae-Pinion sylvestris
+CN01D	SAB-01D	Avenello ibericae-Pinion ibericae
+CN02	SAB-02	Juniperetalia hemisphaericae
+CN02A	SAB-02A	Cytision oromediterranei
+CN02B	SAB-02B	Genisto versicoloris-Juniperion hemisphaericae
+CN02C	SAB-02C	Pruno prostratae-Juniperion sabinae
+CN03	SAB-03	Berberido creticae-Juniperetalia excelsae
+CN03A	SAB-03A	Berberido aetnensis-Pinion laricionis
+CN03B	SAB-03B	Juniperion excelso-foetidissimae
+CN03C	SAB-03C	Jasmino-Juniperion excelsae
+CN03D	SAB-03D	Berberido creticae-Juniperion foetidissimae
+CO	ERI	Erico-Pinetea
+CO01	ERI-01	Erico-Pinetalia
+CO01A	ERI-01A	Erico carneae-Pinion
+CO01B	ERI-01B	Pulsatillo slavicae-Pinion
+CO01C	ERI-01C	Seslerio rigidae-Pinion
+CO01D	ERI-01D	Erico carneae-Piceion omorikae
+CO01E	ERI-01E	Fraxino orni-Pinion nigrae
+CO01F	ERI-01F	Erico-Fraxinion orni
+CO01G	ERI-01G	Chamaecytiso hirsuti-Pinion pallasianae
+CO01H	ERI-01H	Pinion heldreichii
+CO02	ERI-02	Pinetalia pallasianae-kochianae
+CO02A	ERI-02A	Pinion pallasianae
+CO02B	ERI-02B	Libanotido intermediae-Pinion sylvestris
+CP	MUG	Roso pendulinae-Pinetea mugo
+CP01	MUG-01	Junipero-Pinetalia mugo
+CP01A	MUG-01A	Pinion mugo
+CP01B	MUG-01B	Erico-Pinion mugo
+CP01C	MUG-01C	Epipactido atropurpureae-Pinion mugo
+CP01D	MUG-01D	Lonicero borbasianae-Pinion mugo
+CQ	RHO	Rhododendro hirsuti-Ericetea carneae
+CQ01	RHO-01	Rhododendro hirsuti-Ericetalia carneae
+CQ01A	RHO-01A	Ericion carneae
+CQ01B	RHO-01B	Aquilegio nigricantis-Rhododendrion hirsuti
+CQ01C	RHO-01C	Daphno blagayanae-Genistion radiatae
+CR	VIR	Betulo carpaticae-Alnetea viridis
+CR01	VIR-01	Alnetalia viridis
+CR01A	VIR-01A	Alnion viridis
+CR01B	VIR-01B	Salicion pentandrae
+CR01C	VIR-01C	Salicion helveticae
+CR01D	VIR-01D	Salicion silesiacae
+CR01E	VIR-01E	Pruno petraeae-Sorbion aucupariae
+CR02	VIR-02	Rhamnetalia fallacis
+CR02A	VIR-02A	Seslerio calcariae-Rhamnion fallacis
+CR02B	VIR-02B	Lonicero-Rhamnion fallacis
+CR03	VIR-03	Salicetalia glauco-lanatae
+CR03A	VIR-03A	Salicion phylicifoliae
+CR03B	VIR-03B	Salicion callicarpeae
+CR03C	VIR-03C	Geranio sylvatici-Betulion pumilae
+CR04	VIR-04	Rhododendro caucasici-Betuletalia litwinowii
+CR04A	VIR-04A	Rhododendro caucasici-Betulion litwinowii
+CS	MUL	Mulgedio-Aconitetea
+CS01	MUL-01	Adenostyletalia alliariae
+CS01A	MUL-01A	Adenostylion alliariae
+CS01B	MUL-01B	Dryopterido filicis-maris-Athyrion distentifolii
+CS01C	MUL-01C	Delphinion elati
+CS01D	MUL-01D	Cirsion flavispinae
+CS01E	MUL-01E	Doronicion corsici
+CS01F	MUL-01F	Cirsion appendiculati
+CS02	MUL-02	Calamagrostietalia villosae
+CS02A	MUL-02A	Calamagrostion villosae
+CS02B	MUL-02B	Trisetion fusci
+CS02C	MUL-02C	Calamagrostion arundinaceae
+CS03	MUL-03	Petasito-Chaerophylletalia
+CS03A	MUL-03A	Petasition officinalis
+CS03B	MUL-03B	Arunco-Petasition albi
+CS03C	MUL-03C	Senecionion samniti
+CS04	MUL-04	Senecioni rupestris-Rumicetalia alpini
+CS04A	MUL-04A	Rumicion alpini
+CS05	MUL-05	Epilobio lactiflori-Geranietalia sylvatici
+CS05A	MUL-05A	Mulgedion alpini
+CS06	MUL-06	Schulzio crinitae-Aquilegietalia glandulosae
+CS06A	MUL-06A	Polemonio acutiflori-Veratrion lobeliani
+CS07	MUL-07	Trollio-Crepidetalia sibiricae
+CS07A	MUL-07A	Triseto sibirici-Aconition septentrionalis
+CT	TRI	Juncetea trifidi
+CT01	TRI-01	Juncetalia trifidi
+CT01A	TRI-01A	Carici-Juncion trifidi
+CT01B	TRI-01B	Nardo-Caricion rigidae
+CT01C	TRI-01C	Cladonio-Viscarion alpinae
+CT01D	TRI-01D	Lagotido uralensis-Caricion ensifoliae
+CT02	TRI-02	Caricetalia curvulae
+CT02A	TRI-02A	Caricion curvulae
+CT02B	TRI-02B	Juncion trifidi
+CT02C	TRI-02C	Festucion supinae
+CT02D	TRI-02D	Anemonion speciosae
+CT03	TRI-03	Festucetalia spadiceae
+CT03A	TRI-03A	Carici macrostylae-Nardion
+CT03B	TRI-03B	Nardion strictae
+CT03C	TRI-03C	Potentillo ternatae-Nardion
+CT03D	TRI-03D	Festucion variae
+CT03E	TRI-03E	Agrostion schraderianae
+CT03F	TRI-03F	Festucion eskiae
+CT04	TRI-04	Gentianello columnae-Festucetalia italicae
+CT04A	TRI-04A	Festuco italicae-Nardion strictae
+CT04B	TRI-04B	Ranunculo-Nardion strictae
+CT05	TRI-05	Festucetalia woronowii
+CT05A	TRI-05A	Festucion woronowii
+CT06	TRI-06	Udo-Nardetalia
+CT06A	TRI-06A	Campanulo herminii-Nardion strictae
+CT06B	TRI-06B	Plantaginion thalackeri
+CT07	TRI-07	Seslerietalia comosae
+CT07A	TRI-07A	Poion violaceae
+CT07B	TRI-07B	Seslerion comosae
+CT07C	TRI-07C	Campanulion albanicae
+CU	SES	Elyno-Seslerietea
+CU01	SES-01	Seslerietalia caeruleae
+CU01A	SES-01A	Seslerion caeruleae
+CU01B	SES-01B	Caricion austroalpinae
+CU01C	SES-01C	Caricion ferrugineae
+CU01D	SES-01D	Caricion firmae
+CU01E	SES-01E	Astero alpini-Seslerion calcariae
+CU01F	SES-01F	Seslerion tatrae
+CU01G	SES-01G	Festuco saxatilis-Seslerion bielzii
+CU01H	SES-01H	Primulion intricatae
+CU01I	SES-01I	Armerion cantabricae
+CU02	SES-02	Seslerietalia tenuifoliae
+CU02A	SES-02A	Seslerion tenuifoliae
+CU02B	SES-02B	Seslerio juncifoliae-Caricion firmae
+CU02C	SES-02C	Festucion pungentis
+CU02D	SES-02D	Seslerion apenninae
+CU03	SES-03	Onobrychido-Seslerietalia
+CU03A	SES-03A	Oxytropidion dinaricae
+CU03B	SES-03B	Anthyllido-Seslerion klasterskyi
+CU03C	SES-03C	Seslerio-Festucion xanthinae
+CU03D	SES-03D	Festuco-Knaution longifoliae
+CU03E	SES-03E	Festucion xanthinae
+CU03F	SES-03F	Seslerion nitidae
+DA	FES	Festuco-Brometea
+DA01	FES-01	Brachypodietalia pinnati
+DA01A	FES-01A	Bromion erecti
+DA01B	FES-01B	Cirsio-Brachypodion pinnati
+DA01C	FES-01C	Filipendulo vulgaris-Helictotrichion pratensis
+DA01D	FES-01D	Gentianello amarellae-Helictotrichion pratensis
+DA01E	FES-01E	Potentillo-Brachypodion pinnati
+DA01F	FES-01F	Polygalo mediterraneae-Bromion erecti
+DA01G	FES-01G	Chrysopogono-Danthonion calycinae
+DA02	FES-02	Festucetalia valesiacae
+DA02A	FES-02A	Festucion valesiacae
+DA02B	FES-02B	Koelerio-Phleion phleoidis
+DA02C	FES-02C	Stipion lessingianae
+DA02D	FES-02D	Centaureo carbonatae-Koelerion talievii
+DA02E	FES-02E	Adonido vernalis-Stipion tirsae
+DA02F	FES-02F	Veronico multifidae-Stipion ponticae
+DA02G	FES-02G	Artemisio tauricae-Festucion
+DA02H	FES-02H	Agropyrion pectinati
+DA02I	FES-02I	Artemisio-Kochion
+DA02J	FES-02J	Stipo-Poion xerophilae
+DA03	FES-03	Helictotricho desertorum-Stipetalia
+DA03A	FES-03A	Helictotricho desertorum-Stipion rubentis
+DA03B	FES-03B	Scorzonero austriacae-Koelerion sclerophyllae
+DA03C	FES-03C	Lathyro pallescentis-Helictotrichion schelliani
+DA03D	FES-03D	Aconogonion alpini
+DA03E	FES-03E	Centaureion sumensis
+DA04	FES-04	Tanaceto achilleifolii-Stipetalia lessingianae
+DA04A	FES-04A	Tanaceto achilleifolii-Stipion lessingianae
+DA04B	FES-04B	Stipion korshinskyi
+DA04C	FES-04C	Caricion stenophyllae
+DA05	FES-05	Stipo pulcherrimae-Festucetalia pallentis
+DA05A	FES-05A	Alysso-Festucion pallentis
+DA05B	FES-05B	Asplenio-Festucion pallentis
+DA05C	FES-05C	Bromo pannonici-Festucion csikhegyensis
+DA05D	FES-05D	Chrysopogono-Festucion dalmaticae
+DA05E	FES-05E	Saturejion montanae
+DA05F	FES-05F	Pimpinello-Thymion zygoidis
+DA05G	FES-05G	Potentillo arenariae-Linion czerniaevii
+DA05H	FES-05H	Androsaco tauricae-Caricion humilis
+DA05I	FES-05I	Diantho lumnitzeri-Seslerion
+DA05J	FES-05J	Seslerion rigidae
+DA06	FES-06	Thymo cretacei-Hyssopetalia cretacei
+DA06A	FES-06A	Artemisio hololeucae-Hyssopion cretacei
+DA06B	FES-06B	Euphorbio cretophilae-Thymion cretacei
+DA07	FES-07	Brachypodietalia phoenicoidis
+DA07A	FES-07A	Brachypodion phoenicoidis
+DA07B	FES-07B	Artemisio albae-Dichanthion ischaemi
+DA07C	FES-07C	Diplachnion serotinae
+DA08	FES-08	Artemisio albae-Brometalia erecti
+DA08A	FES-08A	Xerobromion erecti
+DA08B	FES-08B	Festuco-Bromion
+DA09	FES-09	Scorzoneretalia villosae
+DA09A	FES-09A	Chrysopogono grylli-Koelerion splendentis
+DA09B	FES-09B	Saturejion subspicatae
+DA09C	FES-09C	Centaureion dichroanthae
+DA09D	FES-09D	Scorzonerion villosae
+DA09E	FES-09E	Hippocrepido glaucae-Stipion austroitalicae
+DA10	FES-10	Astragalo onobrychidis-Potentilletalia
+DA10A	FES-10A	Saturejo-Thymion
+DA11	FES-11	Halacsyetalia sendtneri
+DA11A	FES-11A	Polygonion albanicae
+DA11B	FES-11B	Centaureo-Bromion fibrosi
+DA11C	FES-11C	Alyssion heldreichii
+DA12	FES-12	Plantagini atratae-Bromopsietalia variegatae
+DA12A	FES-12A	Artemisio chamaemelifoliae-Bromopsion variegatae
+DA13	FES-13	Onobrychido transcaucasicae-Stipetalia pulcherrimae
+DA13A	FES-13A	Onobrychido transcaucasicae-Stipion pulcherrimae
+DB	FEP	Festuco-Puccinellietea
+DB01	FEP-01	Puccinellietalia
+DB01A	FEP-01A	Festucion pseudovinae
+DB01B	FEP-01B	Peucedano officinalis-Asterion sedifolii
+DB01C	FEP-01C	Puccinellion limosae
+DB01D	FEP-01D	Puccinellion convolutae
+DB01E	FEP-01E	Puccinellion lagascanae
+DB02	FEP-02	Halo-Agropyretalia
+DB02A	FEP-02A	Halo-Artemision
+DB02B	FEP-02B	Artemision maritimae
+DB02C	FEP-02C	Atraphaxo-Capparion
+DB03	FEP-03	Artemisio santonicae-Limonietalia gmelinii
+DB03A	FEP-03A	Plantagini salsae-Artemision santonici
+DB03B	FEP-03B	Limonion sareptani
+DB03C	FEP-03C	Limonion tomentelli
+DB03D	FEP-03D	Puccinellion giganteae
+DB03E	FEP-03E	Festuco valesiacae-Limonion gmelinii
+DB03F	FEP-03F	Diantho guttati-Milion vernalis
+DB04	FEP-04	Artemisietalia pauciflorae
+DB04A	FEP-04A	Artemisio pauciflorae-Camphorosmion monspeliacae
+DB04B	FEP-04B	Alhagion pseudalhagi
+DB05	FEP-05	Scorzonero-Juncetalia gerardi
+DB05A	FEP-05A	Juncion gerardi
+DB05B	FEP-05B	Beckmannion eruciformis
+DB05C	FEP-05C	Carici dilutae-Juncion gerardii
+DB05D	FEP-05D	Agrostio stoloniferae-Beckmannion eruciformis
+DB05E	FEP-05E	Cirsion esculenti
+DB06	FEP-06	Glycyrrhizetalia glabrae
+DB06A	FEP-06A	Glycyrrhizion echinatae
+DB06B	FEP-06B	Glycyrrhizion korshinskyi
+DB06C	FEP-06C	Glycyrrhizion glabrae
+DC	CRY	Crypsietea aculeatae
+DC01	CRY-01	Crypsietalia aculeatae
+DC01A	CRY-01A	Cypero-Spergularion salinae
+DC01B	CRY-01B	Heleochloion schoenoidis
+DC01C	CRY-01C	Lepidion latifolii
+DD	ABR	Astragalo-Brometea
+DD01	ABR-01	Ziziphoro tenuioris-Stipetalia arabicae
+DD01A	ABR-01A	Onobrychido michauxii-Stipion capillatae
+DD01B	ABR-01B	Artemision fragrantis
+DD01C	ABR-01C	Acantholimono caryophyllacei-Stipion holosericeae
+EA	LER	Artemisietea lerchianae
+EA01	LER-01	Artemisietalia lerchianae
+EA01A	LER-01A	Artemision lerchianae
+EA01B	LER-01B	Anabasio aphyllae-Artemision pauciflorae
+EA02	LER-02	Artemisietalia tschernievianae
+EA02A	LER-02A	Euphorbion seguieranae
+EB	TAM	Tamaricetea arceuthoidis
+EB01	TAM-01	Elaeagno turcomanicae-Tamaricetalia ramossissimae
+EB01A	TAM-01A	Agropyro fragilis-Tamaricion ramosissimae
+EC	KAL	Kalidietea foliati
+EC01	KAL-01	Kalidietalia foliati
+EC01A	KAL-01A	Kalidion caspici
+EC01B	KAL-01B	Climacoptero crassae-Suaedion acuminatae
+EC02	KAL-02	Halimionetalia verruciferae
+EC02A	KAL-02A	Artemisio santonicae-Puccinellion fominii
+EC02B	KAL-02B	Camphorosmo-Agropyrion desertorum
+ED	AEL	Aeluropodetea littoralis
+ED01	AEL-01	Aeluropodetalia littoralis
+ED01A	AEL-01A	Elytrigio-Aeluropodion
+FA	QUI	Quercetea ilicis
+FA01	QUI-01	Quercetalia ilicis
+FA01A	QUI-01A	Quercion ilicis
+FA01B	QUI-01B	Oleo sylvestris-Quercion rotundifoliae
+FA01C	QUI-01C	Quercion broteroi
+FA01D	QUI-01D	Fraxino orni-Quercion ilicis
+FA01E	QUI-01E	Erico-Quercion ilicis
+FA01G	QUI-01G	Cyclamini cretici-Quercion ilicis
+FA01H	QUI-01H	Arbuto andrachnes-Quercion cocciferae
+FA01I	QUI-01I	Arbuto unedonis-Laurion nobilis
+FA02	QUI-02	Quercetalia calliprini
+FA02A	QUI-02A	Quercion calliprini
+FA02B	QUI-02B	Aceri sempervirentis-Cupression sempervirentis
+FA02C	QUI-02C	Quercion alnifoliae
+FA03	QUI-03	Pinetalia halepensis
+FA03A	QUI-03A	Pistacio lentisci-Pinion halepensis
+FA03B	QUI-03B	Alkanno baeoticae-Pinion halepensis
+FA03C	QUI-03C	Pinion brutiae
+FA03D	QUI-03D	Pinion pineae
+FA03E	QUI-03E	Styraco officinalis-Pinion brutiae
+FA03F	QUI-03F	Thymo vulgaris-Pinion halepensis
+FA03G	QUI-03G	Sarcopoterio spinosi-Pinion halepensis
+FA03H	QUI-03H	Coremato albi-Pinion pinastri
+FA03I	QUI-03I	Lavandulo pedunculatae-Pinion pinastri
+FA03J	QUI-03J	Genisto pilosae-Pinion pinastri
+FA04	QUI-04	Pistacio lentisci-Rhamnetalia alaterni
+FA04A	QUI-04A	Ericion arboreae
+FA04B	QUI-04B	Juniperion turbinatae
+FA04C	QUI-04C	Asparago albi-Rhamnion oleoidis
+FA04D	QUI-04D	Rhamno lycioidis-Quercion cocciferae
+FA04E	QUI-04E	Periplocion angustifoliae
+FA04F	QUI-04F	Pino pinastri-Juniperion phoeniceae
+FA04G	QUI-04G	Juniperion lagunae
+FA04H	QUI-04H	Oleo-Ceratonion siliquae
+FA04I	QUI-04I	Asparago orientalis-Juniperion macrocarpae
+FA04J	QUI-04J	Rhamno graecae-Juniperion lyciae
+FA04K	QUI-04K	Phlomido fruticosae-Euphorbion dendroidis
+FA04L	QUI-04L	Ceratonio-Pistacion lentisci
+FA04M	QUI-04M	Pistacio terebinthi-Rhamnion alaterni
+FB	ROS	Ononido-Rosmarinetea
+FB01	ROS-01	Rosmarinetalia officinalis
+FB01A	ROS-01A	Lavandulo latifoliae-Genistion boissieri
+FB01B	ROS-01B	Eryngio trifidi-Ulicion erinacei
+FB01C	ROS-01C	Ulici densi-Thymion sylvestris
+FB01D	ROS-01D	Sideritido incanae-Salvion lavandulifoliae
+FB01E	ROS-01E	Helianthemo italici-Aphyllanthion monspeliensis
+FB01F	ROS-01F	Rosmarinion officinalis
+FB01G	ROS-01G	Hypericion ericoidis
+FB01H	ROS-01H	Hypericion balearici
+FB01I	ROS-01I	Cisto cretici-Genistion corsicae
+FB01J	ROS-01J	Polygalo-Seslerion insularis
+FB02	ROS-02	Erinaceetalia anthyllidis
+FB02A	ROS-02A	Xeroacantho-Erinaceion
+FB03	ROS-03	Gypsophiletalia
+FB03A	ROS-03A	Lepidion subulati
+FB03B	ROS-03B	Thymo-Teucrion verticillati
+FB04	ROS-04	Anthyllidetalia terniflorae
+FB04A	ROS-04A	Thymo-Sideritidion leucanthae
+FB04B	ROS-04B	Anthyllido terniflorae-Salsolion papillosae
+FB04C	ROS-04C	Sideritidion bourgaeanae
+FB05	ROS-05	Convolvuletalia boissieri
+FB05A	ROS-05A	Andryalion agardhii
+FB05B	ROS-05B	Lavandulion lanatae
+FB06	ROS-06	Cisto-Micromerietalia julianae
+FB06A	ROS-06A	Cisto cretici-Ericion manipuliflorae
+FB06B	ROS-06B	Cisto eriocephali-Ericion multiflorae
+FB06C	ROS-06C	Micromerion
+FB06D	ROS-06D	Dorycnio-Coridothymion capitati
+FB07	ROS-07	Hyperico empetrifolii-Genistetalia acanthocladae
+FB07A	ROS-07A	Hyperico empetrifolii-Micromerion graecae
+FB07B	ROS-07B	Origano syriaci-Hypericion thymifolii
+FB07C	ROS-07C	Sarcopoterio spinosi-Genistion fasselatae
+FC	LAV	Cisto-Lavanduletea stoechadis
+FC01	LAV-01	Lavanduletalia stoechadis
+FC01A	LAV-01A	Cistion laurifolii
+FC01B	LAV-01B	Staehelino-Ulicion baetici
+FC01C	LAV-01C	Ulici argentei-Cistion ladaniferi
+FC01D	LAV-01D	Quercion fruticosae
+FC01E	LAV-01E	Cistion ladaniferi
+FC01F	LAV-01F	Calicotomo villosae-Genistion tyrrhenae
+FC01G	LAV-01G	Teucrion mari
+FC01H	LAV-01H	Armerio sardoae-Genistion salzmannii
+FC02	LAV-02	Stauracantho genistoidis-Halimietalia commutati
+FC02A	LAV-02A	Coremation albi
+FC03	LAV-03	Lavandulo stoechadis-Hypericetalia olympici
+FC03A	LAV-03A	Hyperico olympici-Cistion cretici
+FC03B	LAV-03B	Odontarrheno euboeae-Lavandulion stoechadis
+FC03C	LAV-03C	Helichryso barrelieri-Phagnalion graeci
+FD	NER	Nerio-Tamaricetea
+FD01	NER-01	Tamaricetalia africanae
+FD01A	NER-01A	Tamaricion africanae
+FD01B	NER-01B	Tamaricion boveano-canariensis
+FD01C	NER-01C	Rubo ulmifolii-Nerion oleandri
+FD01D	NER-01D	Securinegion buxifoliae
+FD01E	NER-01E	Tamaricion dalmaticae
+FD01F	NER-01F	Rubo sancti-Nerion oleandri
+FE	CYT	Cytisetea scopario-striati
+FE01	CYT-01	Cytisetalia scopario-striati
+FE01A	CYT-01A	Ulici europaei-Cytision striati
+FE01B	CYT-01B	Genistion floridae
+FE01C	CYT-01C	Cytision multiflori
+FE01D	CYT-01D	Retamion monospermae
+FE01E	CYT-01E	Retamion sphaerocarpae
+FE01F	CYT-01F	Adenocarpion decorticantis
+FE01G	CYT-01G	Violo messanensis-Adenocarpion complicati
+FE02	CYT-02	Cytiso villosi-Telinetalia monspessulanae
+FE02A	CYT-02A	Telinion monspessulano-linifoliae
+FE02B	CYT-02B	Genisto spartioidis-Phlomidion almeriensis
+FE02C	CYT-02C	Genisto scorpii-Retamion sphaerocarpae
+FE02D	CYT-02D	Genistion specioso-equisetiformis
+FE03	CYT-03	Spartio juncei-Cytisetalia scoparii
+FE03A	CYT-03A	Sarothamnion scoparii
+FE03B	CYT-03B	Cytision oromediterraneo-scoparii
+FE03C	CYT-03C	Erico scopariae-Cytision scoparii
+FF	LYG	Lygeo sparti-Stipetea tenacissimae
+FF01	LYG-01	Cymbopogono-Brachypodietalia ramosi
+FF01A	LYG-01A	Phlomido lychnitis-Brachypodion retusi
+FF01B	LYG-01B	Triseto velutini-Brachypodion boissieri
+FF01C	LYG-01C	Festucion scariosae
+FF01D	LYG-01D	Stipion parviflorae
+FF01E	LYG-01E	Leontodonto tuberosi-Bellion sylvestris
+FF01F	LYG-01F	Reichardio maritimae-Dactylidion hispanicae
+FF01G	LYG-01G	Cymbopogono-Brachypodion ramosi
+FF01H	LYG-01H	Hyparrhenion hirtae
+FF02	LYG-02	Lygeo-Stipetalia tenacissimae
+FF02A	LYG-02A	Agropyro pectinati-Lygeion sparti
+FF02B	LYG-02B	Stipion tenacissimae
+FF02C	LYG-02C	Moricandio-Lygeion sparti
+FF02D	LYG-02D	Scorzonero creticae-Lygeion sparti
+FG	SAC	Stipo giganteae-Agrostietea castellanae
+FG01	SAC-01	Agrostietalia castellanae
+FG01A	SAC-01A	Festuco amplae-Agrostion castellanae
+FG01B	SAC-01B	Festucion merinoi
+FG01C	SAC-01C	Agrostio castellanae-Stipion giganteae
+FG02	SAC-02	Parafestucetalia albidae
+FG02A	SAC-02A	Deschampsio maderensis-Parafestucion albidae
+FG03	SAC-03	Armerietalia rumelicae
+FG03A	SAC-03A	Armerio rumelicae-Potentillion
+FH	BUL	Poetea bulbosae
+FH01	BUL-01	Poetalia bulbosae
+FH01A	BUL-01A	Trifolio subterranei-Periballion minutae
+FH01B	BUL-01B	Plantaginion serrariae
+FH01C	BUL-01C	Poo bulbosae-Astragalion sesamei
+FH01D	BUL-01D	Ornithogalo corsici-Trifolion subterranei
+FH01E	BUL-01E	Plantaginion cupanii
+FH01F	BUL-01F	Romuleion
+FI	TUB	Helianthemetea guttati
+FI01	TUB-01	Helianthemetalia guttati
+FI01A	TUB-01A	Helianthemion guttati
+FI01B	TUB-01B	Crassulo tillaeae-Sedion caespitosi
+FI01C	TUB-01C	Molinerion laevis
+FI01D	TUB-01D	Sedion pedicellato-andegavensis
+FI01E	TUB-01E	Trifolion cherleri
+FI01F	TUB-01F	Sclerantho-Myosotidion incrassatae
+FI01G	TUB-01G	Thymion micantis
+FI01H	TUB-01H	Ornithopodo pinnati-Gaudinion coarctatae
+FI02	TUB-02	Vulpietalia
+FI02A	TUB-02A	Linarion pedunculatae
+FI02B	TUB-02B	Alkanno-Maresion nanae
+FI02C	TUB-02C	Psammo-Vulpion
+FI02D	TUB-02D	Vulpio-Lotion
+FI02E	TUB-02E	Maresion nanae
+FI02F	TUB-02F	Medicagini-Triplachnion nitentis
+FI02G	TUB-02G	Ononidion tournefortii
+FI03	TUB-03	Malcolmietalia
+FI03A	TUB-03A	Anthyllido hamosae-Malcolmion lacerae
+FI03B	TUB-03B	Corynephoro articulati-Malcolmion patulae
+FI03C	TUB-03C	Corynephorion maritimi
+FI03E	TUB-03E	Filagini asterisciflorae-Linarion humilis
+FJ	TRA	Stipo-Trachynietea distachyae
+FJ01	TRA-01	Brachypodietalia distachyi
+FJ01A	TRA-01A	Trachynion distachyae
+FJ01B	TRA-01B	Stipion retortae
+FJ01C	TRA-01C	Sedo-Ctenopsion gypsophilae
+FJ01D	TRA-01D	Omphalodion commutatae
+FJ02	TRA-02	Ptilostemono stellati-Vulpietalia ciliatae
+FJ02A	TRA-02A	Vulpio ciliatae-Crepidion neglectae
+FJ02B	TRA-02B	Vulpion ligusticae
+FJ02C	TRA-02C	Onobrychido-Ptilostemonion stellati
+FJ02D	TRA-02D	Xeranthemion annui
+FJ02E	TRA-02E	Diantho humilis-Velezion rigidae
+FJ03	TRA-03	Stipo-Bupleuretalia semicompositi
+FJ03A	TRA-03A	Plantagini-Catapodion marini
+FJ03B	TRA-03B	Dauco-Catananchion luteae
+FK	PEG	Pegano harmalae-Salsoletea vermiculatae
+FK01	PEG-01	Salsolo vermiculatae-Peganetalia harmalae
+FK01A	PEG-01A	Salsolo vermiculatae-Peganion harmalae
+FK01B	PEG-01B	Haloxylo-Atriplicion
+FK01C	PEG-01C	Salsolo oppositifoliae-Suaedion fruticosae
+FK01D	PEG-01D	Lycio europaei-Ipomoeion purpureae
+FK01E	PEG-01E	Artemision arborescentis
+FK01F	PEG-01F	Atriplici halimi-Suaedion verae
+FK01G	PEG-01G	Medicagini citrinae-Lavaterion arboreae
+FK02	PEG-02	Helichryso stoechadis-Santolinetalia squarrosae
+FK02A	PEG-02A	Artemisio glutinosae-Santolinion rosmarinifoliae
+FK02B	PEG-02B	Santolinion pectinato-canescentis
+FK03	PEG-03	Chenoleetalia tomentosae
+FK03A	PEG-03A	Chenoleion tomentosae
+FK04	PEG-04	Forsskaoleo angustifoliae-Rumicetalia lunariae
+FK04A	PEG-04A	Artemisio thusculae-Rumicion lunariae
+FK04B	PEG-04B	Launaeo arborescentis-Schizogynion sericeae
+FK04C	PEG-04C	Argyranthemo succulenti-Calendulion maderensis
+FK04D	PEG-04D	Nicotiano glaucae-Ricinion communis
+FL	IND	Festucetea indigestae
+FL01	IND-01	Festucetalia indigestae
+FL01A	IND-01A	Teesdaliopsio confertae-Luzulion caespitosae
+FL01B	IND-01B	Jasionion carpetanae
+FL01C	IND-01C	Ptilotrichion purpurei
+FL02	IND-02	Jasiono sessiliflorae-Koelerietalia crassipedis
+FL02A	IND-02A	Hieracio castellani-Plantaginion radicatae
+FL02B	IND-02B	Armerion eriophyllae
+FL02C	IND-02C	Thymion serpylloidis
+FM	PIL	Saginetea piliferae
+FM01	PIL-01	Saginetalia piliferae
+FM01A	PIL-01A	Sesamoido pygmaeae-Poion violaceae
+FN	RUM	Rumici aetnensis-Astragaletea siculi
+FN01	RUM-01	Rumici aetnensis-Astragaletalia siculi
+FN01A	RUM-01A	Rumici aetnensis-Astragalion siculi
+FN01B	RUM-01B	Armerion nebrodensis
+FN02	RUM-02	Anthemidetalia calabricae
+FN02A	RUM-02A	Plantaginion serpentinae
+FN02B	RUM-02B	Armerion aspromontanae
+FO	ANA	Trifolio anatolici-Polygonetea arenastri
+FO01	ANA-01	Trifolietalia parnassii
+FO01A	ANA-01A	Trifolion parnassii
+FP	ONO	Festuco hystricis-Ononidetea striatae
+FP01	ONO-01	Festuco hystricis-Poetalia ligulatae
+FP01A	ONO-01A	Festucion burnatii
+FP01B	ONO-01B	Sideritido fontquerianae-Arenarion microphyllae
+FP01C	ONO-01C	Plantagini discoloris-Thymion mastigophori
+FP01D	ONO-01D	Seselio granatensis-Festucion hystricis
+FP02	ONO-02	Ononidetalia striatae
+FP02A	ONO-02A	Ononidion striatae
+FP02B	ONO-02B	Ononidion cristatae
+FP02C	ONO-02C	Festucion scopariae
+FP02D	ONO-02D	Avenion sempervirentis
+FP02E	ONO-02E	Genistion lobelii
+FP02F	ONO-02F	Echinospartion horridi
+FP02G	ONO-02G	Genistion occidentalis
+FP02H	ONO-02H	Lavandulo angustifoliae-Genistion cinereae
+FP03	ONO-03	Festuco laevigatae-Seslerietalia nitidae
+FP03A	ONO-03A	Alyssion bertolonii
+FP03B	ONO-03B	Cytiso spinescentis-Saturejion montanae
+FP03C	ONO-03C	Cytiso spinescentis-Bromion erecti
+FP03D	ONO-03D	Seslerio nitidae-Caricion macrolepidis
+FP03E	ONO-03E	Cerastio tomentosi-Astragalion nebrodensis
+FQ	GEN	Carici-Genistetea lobelii
+FQ01	GEN-01	Carici-Genistetalia lobelii
+FQ01A	GEN-01A	Anthyllidion hermanniae
+FQ01B	GEN-01B	Plantaginion insularis
+FR	DAP	Daphno-Festucetea
+FR01	DAP-01	Daphno-Festucetalia
+FR01A	DAP-01A	Astragalo angustifolii-Seslerion coerulantis
+FR01B	DAP-01B	Eryngio multifidi-Bromion fibrosi
+FR01C	DAP-01C	Stipo pulcherrimae-Morinion persicae
+FR02	DAP-02	Saturejo spinosae-Scutellarietalia hirtae
+FR02A	DAP-02A	Astragalion cretici
+FR02B	DAP-02B	Verbascion spinosi
+FR02C	DAP-02C	Colchico cretensis-Cirsion morinifolii
+FS	CYP	Diantho troodi-Teucrietea cyprii
+FS01	CYP-01	Diantho troodi-Teucrietalia cyprii
+FS01A	CYP-01A	Hyperico stenobotryos-Alyssion troodi
+GA	KLE	Kleinio neriifoliae-Euphorbietea canariensis
+GA01	KLE-01	Kleinio neriifoliae-Euphorbietalia canariensis
+GA01A	KLE-01A	Aeonio-Euphorbion canariensis
+GA01B	KLE-01B	Euphorbion regis-jubo-lamarckii
+GB	OLE	Oleo cerasiformis-Rhamnetea crenulatae
+GB01	OLE-01	Oleo cerasiformis-Rhamnetalia crenulatae
+GB01A	OLE-01A	Mayteno canariensis-Juniperion canariensis
+GB01B	OLE-01B	Retamion rhodorhizoidis
+GB01C	OLE-01C	Oleo maderensis-Maytenion umbellatae
+GB01D	OLE-01D	Phoenicion canariensis
+GB02	OLE-02	Cisto canariensis-Micromerietalia hyssopifoliae
+GB02A	OLE-02A	Cisto canariensis-Micromerion hyssopifoliae
+GB02B	OLE-02B	Soncho ustulati-Artemision argenteae
+GC	LAU	Pruno lusitanicae-Lauretea azoricae
+GC01	LAU-01	Andryalo pinnatifidae-Ericetalia arboreae
+GC01A	LAU-01A	Myrico fayae-Ericion arboreae
+GC01B	LAU-01B	Polysticho falcinelli-Ericion arboreae
+GC01C	LAU-01C	Telino canariensis-Adenocarpion foliolosi
+GC01D	LAU-01D	Bystropogono punctati-Telinion maderensis
+GC01E	LAU-01E	Euphorbion melliferae
+GC02	LAU-02	Pruno-Lauretalia azoricae
+GC02A	LAU-02A	Ixantho viscosae-Laurion azoricae
+GC02B	LAU-02B	Sibthorpio peregrinae-Clethrion arboreae
+GC02C	LAU-02C	Visneo mocanerae-Apollonion barbujanae
+GD	AZO	Lauro azoricae-Juniperetea brevifoliae
+GD01	AZO-01	Ericetalia azoricae
+GD01A	AZO-01A	Juniperion brevifoliae
+GD02	AZO-02	Frangulo azoricae-Lauretalia azoricae
+GD02A	AZO-02A	Dryopterido azoricae-Laurion azoricae
+GD02B	AZO-02B	Myrico fayae-Pittosporion undulati
+GE	CAN	Cytiso-Pinetea canariensis
+GE01	CAN-01	Cytiso-Pinetalia canariensis
+GE01A	CAN-01A	Cisto symphytifolii-Pinion canariensis
+GE01B	CAN-01B	Juniperion cedri
+GF	SUP	Spartocytisetea supranubii
+GF01	SUP-01	Spartocytisetalia supranubii
+GF01A	SUP-01A	Spartocytision nubigeni
+GF01B	SUP-01B	Plantaginion webbii
+GG	MOQ	Polycarpaeo niveae-Traganetea moquini
+GG01	MOQ-01	Zygophyllo fontanesii-Polycarpaetalia niveae
+GG01A	MOQ-01A	Traganion moquinii
+GG01B	MOQ-01B	Polycarpaeo niveae-Euphorbion paraliae
+GG01C	MOQ-01C	Euphobio paraliae-Lotion glauci
+GH	AEO	Aeonio-Greenovietea
+GH01	AEO-01	Soncho-Sempervivetalia
+GH01A	AEO-01A	Soncho acaulis-Sempervivion
+GH01B	AEO-01B	Greenovion aureae
+GH01C	AEO-01C	Sinapidendro angustifolii-Aeonion glutinosi
+GH02	AEO-02	Aichryso laxi-Monanthetalia laxiflorae
+GH02A	AEO-02A	Aichryso laxi-Monanthion laxiflorae
+GI	VIO	Violetea cheiranthifoliae
+GI01	VIO-01	Violetalia cheiranthifoliae
+GI01A	VIO-01A	Violion cheiranthifoliae
+GJ	TOL	Tolpido azoricae-Holcetea rigidi
+GJ01	TOL-01	Tolpido azoricae-Holcetalia rigidi
+GJ01A	TOL-01A	Festucion francoi
+GJ01B	TOL-01B	Tolpido succulentae-Agrostion congestiflorae
+HA	POP	Alno glutinosae-Populetea albae
+HA01	POP-01	Populetalia albae
+HA01A	POP-01A	Populion albae
+HA01B	POP-01B	Ligustro vulgaris-Alnion glutinosae
+HA01C	POP-01C	Osmundo-Alnion glutinosae
+HA01D	POP-01D	Rhododendro pontici-Prunion lusitanicae
+HA01E	POP-01E	Platanion orientalis
+HA01F	POP-01F	Lauro nobilis-Fraxinion angustifoliae
+HA02	POP-02	Alno-Fraxinetalia excelsioris
+HA02A	POP-02A	Alnion incanae
+HA02B	POP-02B	Hyperico androsaemi-Alnion glutinosae
+HA02C	POP-02C	Fraxino-Quercion roboris
+HA02D	POP-02D	Alno-Quercion roboris
+HA02E	POP-02E	Poo angustifoliae-Ulmion laevis
+HB	PUR	Salicetea purpureae
+HB01	PUR-01	Salicetalia purpureae
+HB01A	PUR-01A	Salicion eleagno-daphnoidis
+HB01B	PUR-01B	Salicion albae
+HB01C	PUR-01C	Salicion triandrae
+HB01D	PUR-01D	Rubo caesii-Amorphion fruticosae
+HB01E	PUR-01E	Artemisio dniproicae-Salicion acutifoliae
+HB01F	PUR-01F	Salicion salviifoliae
+HB01G	PUR-01G	Salicion discolori-neotrichae
+HB01H	PUR-01H	Salicion cantabricae
+HB01I	PUR-01I	Salicion pedicellatae
+HB01J	PUR-01J	Salicion apennino-purpureae
+HB02	PUR-02	Tamaricetalia ramosissimae
+HB02A	PUR-02A	Tamaricion parviflorae
+HB02B	PUR-02B	Artemisio scopariae-Tamaricion ramosissimae
+HB03	PUR-03	Rubo bollei-Salicetalia canariensis
+HB03A	PUR-03A	Salicion canariensis
+CH	ULI	Calluno-Ulicetea
+CH01	ULI-01	Ulicetalia nani
+CH01A	ULI-01A	Ericion cinereae
+CH01B	ULI-01B	Ulicion
+CH01C	ULI-01C	Daboecion cantabricae
+CH01D	ULI-01D	Ericion umbellatae
+CH01E	ULI-01E	Genistion micrantho-anglicae
+CH01F	ULI-01F	Stauracanthion boivinii
+CH01G	ULI-01G	Daboecion azoricae
+CH02	ULI-02	Vaccinio myrtilli-Genistetalia pilosae
+CH02A	ULI-02A	Empetrion nigri
+CH02B	ULI-02B	Calluno-Genistion pilosae
+CH02C	ULI-02C	Euphorbio-Callunion
+CH02D	ULI-02D	Genisto pilosae-Vaccinion
+CH02E	ULI-02E	Bruckenthalion spiculifoliae
+CH03	ULI-03	Vaccinio-Juniperetalia communis
+CH03A	ULI-03A	Vaccinio-Juniperion communis
+IA	ALN	Alnetea glutinosae
+IA01	ALN-01	Alnetalia glutinosae
+IA01A	ALN-01A	Alnion glutinosae
+IA01B	ALN-01B	Frangulo alni-Fraxinion oxycarpae
+IA02	ALN-02	Salici pentandrae-Betuletalia pubescentis
+IA02A	ALN-02A	Salici pentandrae-Betulion pubescentis
+IA03	ALN-03	Sphagno-Betuletalia pubescentis
+IA03A	ALN-03A	Betulion pubescentis
+IB	FRA	Franguletea
+IB01	FRA-01	Salicetalia auritae
+IB01A	FRA-01A	Salicion cinereae
+IB01B	FRA-01B	Alno incanae-Salicion pentandrae
+JA	SAG	Saginetea maritimae
+JA01	SAG-01	Saginetalia maritimae
+JA01A	SAG-01A	Saginion maritimae
+JA01B	SAG-01B	Spergularion macrorhizae
+JA01C	SAG-01C	Junco ranarii-Plantaginion commutatae
+JA01D	SAG-01D	Romuleo-Saginion
+JA01E	SAG-01E	Sileno sedoidis-Catapodion loliacei
+JA02	SAG-02	Frankenietalia pulverulentae
+JA02A	SAG-02A	Frankenion pulverulentae
+JA02B	SAG-02B	Polypogonion subspathacei
+JA02C	SAG-02C	Gaudinio-Podospermion cani
+JA02D	SAG-02D	Pholiuro-Spergularion
+JA02E	SAG-02E	Mesembryanthemion nodiflori
+JA02F	SAG-02F	Mesembryanthemion crystallini
+JB	CRI	Crithmo-Staticetea
+JB01	CRI-01	Crithmo-Staticetalia
+JB01A	CRI-01A	Crithmion maritimi
+JB01B	CRI-01B	Crithmo-Staticion
+JB01C	CRI-01C	Crithmo-Daucion halophili
+JB01D	CRI-01D	Limonion anfracti-cancellati
+JB01E	CRI-01E	Crithmo-Frankenion hirsutae
+JB01F	CRI-01F	Kochio prostratae-Limonion meyeri
+JB02	CRI-02	Helichrysetalia italici
+JB02A	CRI-02A	Dactylido hispanicae-Helichrysion stoechadis
+JB02B	CRI-02B	Astragalion tragacanthae
+JB02C	CRI-02C	Launaeion cervicornis
+JB02D	CRI-02D	Euphorbion pithyusae
+JB02E	CRI-02E	Anthyllidion barbae-jovis
+JB02F	CRI-02F	Crucianellion rupestris
+JB02G	CRI-02G	Elytrigio bessarabicae-Lactucion tataricae
+JB03	CRI-03	Crithmo-Armerietalia maritimae
+JB03A	CRI-03A	Silenion maritimae
+JB03B	CRI-03B	Cochleario officinalis-Armerion maritimae
+JB04	CRI-04	Frankenio-Astydamietalia
+JB04A	CRI-04A	Frankenio-Astydamion latifoliae
+JB04B	CRI-04B	Euphorbio azoricae-Festucion petraeae
+JB04C	CRI-04C	Helichrysion obconico-devium
+JC	CAK	Cakiletea maritimae
+JC01	CAK-01	Atriplicetalia littoralis
+JC01A	CAK-01A	Atriplicion littoralis
+JC01B	CAK-01B	Salsolo-Minuartion peploidis
+JC01C	CAK-01C	Agropyro-Rumicion
+JC02	CAK-02	Cakiletalia edentulae
+JC02A	CAK-02A	Cakilion edentulae
+JC02B	CAK-02B	Atriplicion nudicaulis
+JC03	CAK-03	Thero-Atriplicetalia
+JC03A	CAK-03A	Euphorbion peplidis
+JC03B	CAK-03B	Cakilion euxinae
+JD	AMM	Ammophiletea arundinaceae
+JD01	AMM-01	Ammophiletalia arundinaceae
+JD01A	AMM-01A	Ammophilion
+JD02	AMM-02	Crucianelletalia maritimae
+JD02A	AMM-02A	Ononidion ramosissimae
+JD02B	AMM-02B	Diantho attenuati-Scrophularion caninae
+JD02C	AMM-02C	Helichryso barrelieri-Centaureion spinosae
+JD02D	AMM-02D	Centaureo cuneifoliae-Verbascion pinnatifidi
+JD02E	AMM-02E	Helichrysion picardii
+JD03	AMM-03	Leymetalia racemosi
+JD03A	AMM-03A	Leymion racemosi
+JD03B	AMM-03B	Sileno thymifoliae-Jurineion kilaeae
+JD03C	AMM-03C	Lomelosion ucranicae
+JD03D	AMM-03D	Cynodonto dactyli-Teucrion polii
+JE	HON	Honckenyo peploidis-Leymetea arenarii
+JE01	HON-01	Leymetalia arenarii
+JE01A	HON-01A	Elytrigio boreoatlanticae-Honckenyion peploidis
+JE01B	HON-01B	Leymion arenarii
+JE01D	HON-01D	Mertensio maritimae-Honckenyion diffusae
+JE02	HON-02	Ammophiletalia breviligulatae
+JE02A	HON-02A	Honckenyo diffusae-Leymion mollis
+KA	ADI	Adiantetea
+KA01	ADI-01	Adiantetalia
+KA01A	ADI-01A	Adiantion
+KA01B	ADI-01B	Pinguiculion longifoliae
+KB	POD	Polypodietea
+KB01	POD-01	Hypno cupressiformi-Polypodietalia vulgaris
+KB01A	POD-01A	Hypno-Polypodion vulgaris
+KB02	POD-02	Anomodonto-Polypodietalia serrati
+KB02A	POD-02A	Polypodion serrati
+KB02B	POD-02B	Arenarion balearicae
+KB02C	POD-02C	Hymenophyllion tunbrigensis
+KB02D	POD-02D	Thelypterido pozoi-Woodwardion radicantis
+KB03	POD-03	Ctenidio-Polypodietalia vulgaris
+KB03A	POD-03A	Ctenidio-Polypodion vulgaris
+KB03B	POD-03B	Moehringion muscosae
+KB03C	POD-03C	Polysticho setiferi-Phyllitidion scolopendrii
+KB04	POD-04	Violo biflorae-Cystopteridetalia alpinae
+KB04A	POD-04A	Violo biflorae-Cystopteridion alpinae
+KB04B	POD-04B	Cochlearion alpinae
+KB05	POD-05	Petrocoptidetalia pyrenaicae
+KB05A	POD-05A	Valeriano longiflorae-Petrocoptidion
+KB05B	POD-05B	Rupicampanulion
+KC	ASP	Asplenietea trichomanis
+KC01	ASP-01	Geranio robertiani-Asplenietalia trichomanis
+KC01A	ASP-01A	Asplenio scolopendrii-Geranion robertiani
+KC01B	ASP-01B	Drabo cuspidatae-Campanulion tauricae
+KC02	ASP-02	Potentilletalia caulescentis
+KC02A	ASP-02A	Potentillion caulescentis
+KC02B	ASP-02B	Physoplexido comosae-Saxifragion petraeae
+KC02C	ASP-02C	Saxifragion lingulatae
+KC02D	ASP-02D	Micromerion pulegii
+KC02E	ASP-02E	Gypsophilion petraeae
+KC02F	ASP-02F	Saxifragion mediae
+KC02G	ASP-02G	Sedo albi-Seslerion hispanicae
+KC02H	ASP-02H	Asplenio celtiberici-Saxifragion cuneatae
+KC02I	ASP-02I	Drabion hispanicae
+KC02J	ASP-02J	Saxifragion camposii
+KC02K	ASP-02K	Saxifragion australis
+KC02L	ASP-02L	Micromerion croaticae
+KC03	ASP-03	Moltkeetalia petraeae
+KC03A	ASP-03A	Edraianthion
+KC03B	ASP-03B	Amphoricarpion neumayeri
+KC03C	ASP-03C	Edraiantho graminifolii-Erysimion comati
+KC04	ASP-04	Asplenietalia glandulosi
+KC04A	ASP-04A	Asplenion glandulosi
+KC04B	ASP-04B	Brassicion insularis
+KC04C	ASP-04C	Centaureo filiformis-Micromerion cordatae
+KC04D	ASP-04D	Arenarion bertolonii
+KC04E	ASP-04E	Brassico balearicae-Helichrysion rupestris
+KC04F	ASP-04F	Teucrion buxifolii
+KC04G	ASP-04G	Campanulion velutinae
+KC04H	ASP-04H	Cosentinio bivalentis-Lafuenteion rotundifoliae
+KC05	ASP-05	Centaureo dalmaticae-Campanuletalia pyramidalis
+KC05A	ASP-05A	Centaureo dalmaticae-Campanulion
+KC05B	ASP-05B	Centaureo cuspidatae-Portenschlagiellion ramosissimae
+KC05C	ASP-05C	Asperulion garganicae
+KC06	ASP-06	Onosmetalia frutescentis
+KC06A	ASP-06A	Campanulion versicoloris
+KC06B	ASP-06B	Caro multiflori-Aurinion megalocarpae
+KC07	ASP-07	Cirsietalia chamaepeuces
+KC07A	ASP-07A	Petromarulo-Centaurion argenteae
+KC07B	ASP-07B	Asterion cretici
+KC07C	ASP-07C	Capparo-Amaracion tournefortii
+KC07D	ASP-07D	Inulion heterolepidis
+KC08	ASP-08	Sarcocapnetalia enneaphyllae
+KC08A	ASP-08A	Sarcocapnion enneaphyllae
+KC08B	ASP-08B	Sarcocapnion pulcherrimae
+KC09	ASP-09	Potentilletalia speciosae
+KC09A	ASP-09A	Galion degenii
+KC09B	ASP-09B	Ramondion nathaliae
+KC09C	ASP-09C	Saxifragion scardicae
+KC09D	ASP-09D	Silenion auriculatae
+KC09E	ASP-09E	Arenarion creticae
+KC10	ASP-10	Asplenietalia septentrionalo-cuneifolii
+KC10A	ASP-10A	Asplenion marini
+KC10B	ASP-10B	Asplenion septentrionalis
+KC10C	ASP-10C	Asplenion serpentini
+KC10D	ASP-10D	Pohlio crudae-Asplenion septentrionalis
+KC10E	ASP-10E	Thalictro foetidi-Asplenion
+KC11	ASP-11	Androsacetalia vandellii
+KC11A	ASP-11A	Saxifragion cotyledonis
+KC11B	ASP-11B	Allosuro-Athyrion alpestris
+KC11C	ASP-11C	Androsacion vandellii
+KC11D	ASP-11D	Saxifragion pedemontanae
+KC11E	ASP-11E	Saxifragion cymosae
+KC11F	ASP-11F	Silenion lerchenfeldianae
+KC11G	ASP-11G	Gypsophilion tenuifoliae
+KC11H	ASP-11H	Hieracion carpetani
+KC11I	ASP-11I	Saxifragion nevadensis
+KC11J	ASP-11J	Potentillion crassinerviae
+KC12	ASP-12	Asplenietalia lanceolato-obovati
+KC12A	ASP-12A	Antirrhinion asarinae
+KC12B	ASP-12B	Cheilanthion hispanicae
+KC12C	ASP-12C	Asplenio billotii-Dianthion godroniani
+KC12D	ASP-12D	Linarion caprariae
+KC12E	ASP-12E	Dianthion rupicolae
+KC13	ASP-13	Cheilanthetalia maranto-maderensis
+KC13A	ASP-13A	Cheilanthion pulchellae
+KC13B	ASP-13B	Phagnalo saxatilis-Cheilanthion maderensis
+KC13C	ASP-13C	Polygonion icarici
+KD	CYM	Cymbalario-Parietarietea diffusae
+KD01	CYM-01	Tortulo-Cymbalarietalia
+KD01A	CYM-01A	Cymbalario-Asplenion
+KD01B	CYM-01B	Galio valantiae-Parietarion judaicae
+KD01C	CYM-01C	Artemisio arborescentis-Capparidion spinosae
+KD01D	CYM-01D	Parietario judaicae-Hyoscyamion aurei
+KE	THL	Thlaspietea rotundifolii
+KE01	THL-01	Thlaspietalia rotundifolii
+KE01A	THL-01A	Thlaspion rotundifolii
+KE01B	THL-01B	Papaverion tatrici
+KE01C	THL-01C	Papavero-Thymion pulcherrimi
+KE01D	THL-01D	Iberidion spathulatae
+KE01E	THL-01E	Linarion filicaulis
+KE01F	THL-01F	Saxifragion praetermissae
+KE01G	THL-01G	Platycapno saxicolae-Iberidion granatensis
+KE01H	THL-01H	Festucion dimorphae
+KE01I	THL-01I	Thlaspion stylosi
+KE01J	THL-01J	Saxifragion prenjae
+KE01K	THL-01K	Bunion alpini
+KE01L	THL-01L	Veronico-Papaverion degenii
+KE01M	THL-01M	Arenarion norvegicae
+KE02	THL-02	Arabidetalia caeruleae
+KE02A	THL-02A	Saxifrago oppositifoliae-Oxyrion digynae
+KE02B	THL-02B	Ranunculo-Poion alpinae
+KE02C	THL-02C	Arabidion caeruleae
+KE03	THL-03	Drabetalia hoppeanae
+KE03A	THL-03A	Drabion hoppeanae
+KE03B	THL-03B	Androsacion ciliatae
+KE04	THL-04	Arabido alpinae-Petasitetalia paradoxi
+KE04A	THL-04A	Petasition paradoxi
+KE04B	THL-04B	Arabidion alpinae
+KE04C	THL-04C	Petasition doerfleri
+KE05	THL-05	Stipetalia calamagrostis
+KE05A	THL-05A	Pimpinello tragium-Gouffeion arenarioidis
+KE05B	THL-05B	Leontodontion hyoseroidis
+KE05C	THL-05C	Stipion calamagrostis
+KE06	THL-06	Androsacetalia alpinae
+KE06A	THL-06A	Antitrichio-Rhodiolion roseae
+KE06B	THL-06B	Androsacion alpinae
+KE06C	THL-06C	Veronicion baumgartenii
+KE06D	THL-06D	Polygono alpini-Poion laxae
+KE06E	THL-06E	Dryopteridion oreadum
+KE06F	THL-06F	Senecionion leucophylli
+KE06G	THL-06G	Linario saxatilis-Senecionion carpetani
+KE06H	THL-06H	Holcion caespitosi
+KE07	THL-07	Galeopsietalia segetum
+KE07A	THL-07A	Galeopsion
+KE07B	THL-07B	Galeopsion pyrenaicae
+KE08	THL-08	Epilobietalia fleischeri
+KE08A	THL-08A	Calamagrostion neglectae
+KE08B	THL-08B	Calamagrostion pseudophragmitae
+KE08C	THL-08C	Epilobion fleischeri
+KE08D	THL-08D	Murbeckiello huetii-Epilobion dodonaei
+KE09	THL-09	Andryaletalia ragusinae
+KE09A	THL-09A	Glaucion flavi
+KE09B	THL-09B	Scrophularion sciophilae
+KE10	THL-10	Violetalia calaminariae
+KE10A	THL-10A	Thlaspion calaminarii
+KE10B	THL-10B	Armerion halleri
+KF	LAM	Lamio tomentosi-Chaerophylletea humilis
+KF01	LAM-01	Chaerophylletalia humilis
+KF01A	LAM-01A	Chaerophyllion humilis
+KF01B	LAM-01B	Scrophulario minimae-Symphyolomion graveolentis
+KG	PHA	Phagnalo saxatilis-Rumicetea indurati
+KG01	PHA-01	Phagnalo saxatilis-Rumicetalia indurati
+KG01A	PHA-01A	Gymnogrammo-Scrophularion
+KG01B	PHA-01B	Saxifragion continentalis
+KG01C	PHA-01C	Sesamoidion suffruticosae
+KG01D	PHA-01D	Melico minutae-Phagnalion intermedii
+KG01E	PHA-01E	Calendulo lusitanicae-Antirrhinion linkiani
+KG01F	PHA-01F	Andryalion ragusinae
+KG01G	PHA-01G	Festucion duriotaganae
+KH	DRY	Drypidetea spinosae
+KH01	DRY-01	Drypidetalia spinosae
+KH01A	DRY-01A	Peltarion alliaceae
+KH01B	DRY-01B	Silenion marginatae
+KH01C	DRY-01C	Rumici scutati-Heracleion stevenii
+KH01D	DRY-01D	Silenion caesiae
+KH01E	DRY-01E	Campanulion hawkinsianae
+KH01F	DRY-01F	Alysso sphaciotici-Valantion apricae
+KH02	DRY-02	Onosmo polyphyllae-Ptilostemonetalia
+KH02A	DRY-02A	Ptilostemonion echinocephali
+KH02B	DRY-02B	Gypsophilo glomeratae-Cephalarion coriaceae
+KH02C	DRY-02C	Austrodauco-Salvion verticillati
+KH03	DRY-03	Scrophulario-Helichrysetalia
+KH03A	DRY-03A	Linarion purpureae
+KH03B	DRY-03B	Arrhenatherion sardoi
+KH03C	DRY-03C	Ptilostemono casabonae-Euphorbion cupanii
+KH03D	DRY-03D	Euphorbion rigidae
+LA	HER	Salicetea herbaceae
+LA01	HER-01	Salicetalia herbaceae
+LA01A	HER-01A	Salicion herbaceae
+LA01B	HER-01B	Salici herbaceae-Arabidion caeruleae
+LA01C	HER-01C	Salici herbaceae-Caricion lachenalii
+LA01D	HER-01D	Festucion picturatae
+LA01E	HER-01E	Ranunculion crenati
+LA01F	HER-01F	Sedion candollei
+LA01G	HER-01G	Hyalopoion ponticae
+LA01H	HER-01H	Cassiopo-Salicion herbaceae
+LA01I	HER-01I	Deschampsio-Anthoxanthion
+LA01J	HER-01J	Saxifrago stellaris-Oxyrion digynae
+MA	ZOS	Zosteretea
+MA01	ZOS-01	Zosteretalia
+MA01A	ZOS-01A	Zosterion marinae
+MA01B	ZOS-01B	Nanozosterion noltii
+MA02	ZOS-02	Posidonietalia oceanicae
+MA02A	ZOS-02A	Posidonion oceanicae
+MB	HAL	Halodulo wrightii-Thalassietea testudinum
+MB01	HAL-01	Thalassio-Syringodetalia filiformis
+MB01A	HAL-01A	Cymodoceion nodosae
+MC	RUP	Ruppietea maritimae
+MC01	RUP-01	Ruppietalia
+MC01A	RUP-01A	Ruppion maritimae
+MD	SPA	Spartinetea maritimae
+MD01	SPA-01	Spartinetalia glabrae
+MD01A	SPA-01A	Spartinion glabrae
+ME	THE	Thero-Salicornietea
+ME01	THE-01	Thero-Salicornietalia
+ME01A	THE-01A	Thero-Salicornion
+ME01B	THE-01B	Salicornion dolichostachyo-fragilis
+ME01C	THE-01C	Salicornion ramosissimae
+ME02	THE-02	Camphorosmo-Salicornietalia
+ME02A	THE-02A	Salicornion prostratae
+ME02B	THE-02B	Suaedion acuminatae
+ME02C	THE-02C	Microcnemion coralloidis
+ME02D	THE-02D	Thero-Camphorosmion annuae
+ME02E	THE-02E	Camphorosmo songoricae-Suaedion corniculatae
+MF	JUN	Juncetea maritimi
+MF01	JUN-01	Juncetalia maritimi
+MF01A	JUN-01A	Juncion maritimi
+MF01B	JUN-01B	Frankenio laevis-Armerion maritimae
+MF01C	JUN-01C	Plantaginion crassifoliae
+MF01D	JUN-01D	Limonion etrusci
+MF01E	JUN-01E	Agropyro-Plantaginion maritimi
+MF02	JUN-02	Agropyretalia pungentis
+MF02A	JUN-02A	Agropyrion pungentis
+MF02B	JUN-02B	Agrostio-Elytrigion athericae
+MF02C	JUN-02C	Agropyro-Artemision coerulescentis
+MF03	JUN-03	Puccinellio maritimae-Salicornietalia
+MF03A	JUN-03A	Festucion maritimae
+MF03B	JUN-03B	Puccinellio maritimae-Spergularion salinae
+MF03C	JUN-03C	Armerion maritimae
+MF04	JUN-04	Puccinellietalia phryganodis
+MF04A	JUN-04A	Puccinellion phryganodis
+MF04B	JUN-04B	Caricion glareosae
+MF04C	JUN-04C	Dupontion fischeri
+MG	SAL	Salicornietea fruticosae
+MG01	SAL-01	Salicornietalia fruticosae
+MG01A	SAL-01A	Salicornion fruticosae
+MG01B	SAL-01B	Arthrocnemion glauci
+MG01C	SAL-01C	Suaedion brevifoliae
+MG02	SAL-02	Limonietalia
+MG02A	SAL-02A	Lygeo-Lepidion cardaminis
+MG02B	SAL-02B	Lygeo sparti-Limonion furfuracei
+MG02C	SAL-02C	Limonion catalaunico-viciosoi
+MG02D	SAL-02D	Limonion algarvensi-lanceolati
+MG02E	SAL-02E	Limonion confusi
+MG02F	SAL-02F	Triglochino barrelieri-Limonion glomerati
+MG03	SAL-03	Limoniastretalia guyoniani
+MG03A	SAL-03A	Limoniastrion monopetali
+MG03B	SAL-03B	Halocnemion cruciati
+NA	LEM	Lemnetea
+NA01	LEM-01	Lemnetalia minoris
+NA01A	LEM-01A	Lemnion minoris
+NA01B	LEM-01B	Utricularion vulgaris
+NA01C	LEM-01C	Stratiotion
+NB	POT	Potamogetonetea
+NB01	POT-01	Potamogetonetalia
+NB01A	POT-01A	Potamogetonion
+NB01B	POT-01B	Nymphaeion albae
+NB01C	POT-01C	Nelumbion nuciferae
+NB01D	POT-01D	Potamogetonion graminei
+NB01E	POT-01E	Ranunculion confervoidis
+NB02	POT-02	Callitricho hamulatae-Ranunculetalia aquatilis
+NB02A	POT-02A	Batrachion fluitantis
+NB02B	POT-02B	Ranunculion aquatilis
+NB02C	POT-02C	Ranunculion omiophyllo-hederacei
+NB03	POT-03	Zannichellietalia pedicellatae
+NB03A	POT-03A	Zannichellion pedicellatae
+OA	MON	Montio-Cardaminetea
+OA01	MON-01	Cardamino-Chrysosplenietalia
+OA01A	MON-01A	Caricion remotae
+OA02	MON-02	Montio-Cardaminetalia
+OA02A	MON-02A	Mniobryo-Epilobion hornemannii
+OA02B	MON-02B	Koenigio-Microjuncion
+OA02C	MON-02C	Cardamino-Montion
+OA02D	MON-02D	Swertio perennis-Anisothecion squarrosi
+OA02E	MON-02E	Epilobio nutantis-Montion
+OA02F	MON-02F	Cratoneurion commutati
+OA02G	MON-02G	Lycopodo europaei-Cratoneurion commutati
+OA02H	MON-02H	Myosotidion stoloniferae
+OA02I	MON-02I	Pinguiculo balcanicae-Cardaminion acris
+OB	LIT	Littorelletea uniflorae
+OB01	LIT-01	Littorelletalia uniflorae
+OB01A	LIT-01A	Subularion aquaticae
+OB01B	LIT-01B	Rorippion islandicae
+OB01C	LIT-01C	Deschampsion litoralis
+OB01D	LIT-01D	Lobelion dortmannae
+OB01E	LIT-01E	Littorellion uniflorae
+OB01F	LIT-01F	Hyperico elodis-Sparganion
+OB01G	LIT-01G	Sphagno-Utricularion
+OB01H	LIT-01H	Scorpidio-Utricularion minoris
+OC	ISO	Isoëto-Nanojuncetea
+OC01	ISO-01	Isoëtetalia
+OC01A	ISO-01A	Isoëtion
+OC01B	ISO-01B	Cicendion
+OC01C	ISO-01C	Lythrion tribracteati
+OC01D	ISO-01D	Preslion cervinae
+OC01E	ISO-01E	Agrostion salmanticae
+OC02	ISO-02	Nanocyperetalia
+OC02A	ISO-02A	Nanocyperion
+OC02B	ISO-02B	Radiolion linoidis
+OC02C	ISO-02C	Elatino macropodae-Damasonion alismatis
+OC02D	ISO-02D	Eleocharition soloniensis
+OC02E	ISO-02E	Verbenion supinae
+OC02F	ISO-02F	Myosuro-Beckmannion eruciformis
+OD	PHR	Phragmito-Magnocaricetea
+OD01	PHR-01	Phragmitetalia
+OD01A	PHR-01A	Phragmition communis
+OD01B	PHR-01B	Typhion laxmannii
+OD02	PHR-02	Bolboschoenetalia maritimi
+OD02A	PHR-02A	Scirpion maritimi
+OD02B	PHR-02B	Meliloto dentati-Bolboschoenion maritimi
+OD03	PHR-03	Saccharetalia ravennae
+OD03A	PHR-03A	Imperato cylindricae-Saccharion ravennae
+OD04	PHR-04	Magnocaricetalia
+OD04A	PHR-04A	Magnocaricion elatae
+OD04B	PHR-04B	Magnocaricion gracilis
+OD04C	PHR-04C	Carici-Rumicion hydrolapathi
+OD05	PHR-05	Nasturtio-Glycerietalia
+OD05A	PHR-05A	Glycerio-Sparganion
+OD05B	PHR-05B	Phalaridion arundinaceae
+OD05C	PHR-05C	Caricion broterianae
+OD05D	PHR-05D	Deschampsion argenteae
+OD06	PHR-06	Oenanthetalia aquaticae
+OD06A	PHR-06A	Eleocharito palustris-Sagittarion sagittifoliae
+OD06B	PHR-06B	Alopecuro-Glycerion spicatae
+OD07	PHR-07	Arctophiletalia fulvae
+OD07A	PHR-07A	Arctophilion fulvae
+PA	SCH	Scheuchzerio palustris-Caricetea fuscae
+PA01	SCH-01	Caricetalia davallianae
+PA01A	SCH-01A	Caricion davallianae
+PA01B	SCH-01B	Caricion viridulo-trinervis
+PA01C	SCH-01C	Caricion atrofusco-saxatilis
+PA02	SCH-02	Sphagno warnstorfii-Tomentypnetalia
+PA02A	SCH-02A	Saxifrago-Tomentypnion
+PA02B	SCH-02B	Caricion stantis
+PA02C	SCH-02C	Stygio-Caricion limosae
+PA02D	SCH-02D	Sphagno warnstorfii-Tomentypnion nitentis
+PA03	SCH-03	Caricetalia fuscae
+PA03A	SCH-03A	Drepanocladion exannulati
+PA03B	SCH-03B	Caricion fuscae
+PA03C	SCH-03C	Anagallido tenellae-Juncion bulbosi
+PA03D	SCH-03D	Sphagno-Caricion canescentis
+PA03E	SCH-03E	Festucion frigidae
+PA03F	SCH-03F	Caricion intricatae
+PA03G	SCH-03G	Narthecion scardici
+PA04	SCH-04	Scheuchzerietalia palustris
+PA04A	SCH-04A	Scheuchzerion palustris
+PB	OXY	Oxycocco-Sphagnetea
+PB01	OXY-01	Ericetalia tetralicis
+PB01A	OXY-01A	Ericion tetralicis
+PB01B	OXY-01B	Oxycocco-Ericion tetralicis
+PB01C	OXY-01C	Sphagno papillosi-Ericion mackaianae
+PB02	OXY-02	Sphagnetalia medii
+PB02A	OXY-02A	Oxycocco microcarpi-Empetrion hermaphroditi
+PB02B	OXY-02B	Sphagnion medii
+PB02C	OXY-02C	Sphagno baltici-Trichophorion cespitosi
+PB02D	OXY-02D	Rubo chamaemori-Dicranion elongati
+QA	PAR	Papaveretea rhoeadis
+QA01	PAR-01	Aperetalia spicae-venti
+QA01A	PAR-01A	Scleranthion annui
+QA01B	PAR-01B	Oxalidion europeae
+QA01C	PAR-01C	Galeopsion bifidae
+QA02	PAR-02	Papaveretalia rhoeadis
+QA02A	PAR-02A	Caucalidion lappulae
+QA02B	PAR-02B	Linion
+QA02C	PAR-02C	Veronico-Euphorbion
+QA02D	PAR-02D	Matricario chamomillae-Chenopodion albi
+QA02E	PAR-02E	Anthemido ruthenicae-Sisymbrion orientalis
+QA02F	PAR-02F	Lamio amplexicaule-Calepinion irregularis
+QA02G	PAR-02G	Chenopodio albi-Descurainion sophiae
+QA02H	PAR-02H	Erysimo repandi-Lycopsion orientalis
+QA02I	PAR-02I	Lactucion tataricae
+QA03	PAR-03	Gladiolo italici-Ridolfietalia segeti
+QA03A	PAR-03A	Ridolfion segetum
+QA03B	PAR-03B	Roemerion hybridae
+QA03C	PAR-03C	Rumicion bucephalophori
+QA03D	PAR-03D	Fumarion wirtgenii-agrariae
+QB	SIS	Sisymbrietea
+QB01	SIS-01	Sisymbrietalia sophiae
+QB01A	SIS-01A	Atriplicion
+QB01B	SIS-01B	Cannabidion sativae
+QB01C	SIS-01C	Malvion neglectae
+QB01D	SIS-01D	Sisymbrion officinalis
+QB02	SIS-02	Hackelio deflexae-Blitetalia foliosi
+QB02A	SIS-02A	Erysimo wittmannii-Hackelion
+QC	CHE	Chenopodietea
+QC01	CHE-01	Brometalia rubenti-tectorum
+QC01A	CHE-01A	Alysso granatensis-Brassicion barrelieri
+QC01B	CHE-01B	Resedo lanceolatae-Moricandion
+QC01C	CHE-01C	Cerintho majoris-Fedion cornucopiae
+QC01D	CHE-01D	Echio-Galactition tomentosae
+QC01E	CHE-01E	Fedio-Convolvulion cupaniani
+QC01F	CHE-01F	Hordeion murini
+QC01G	CHE-01G	Bromo-Hirschfeldion incanae
+QC01H	CHE-01H	Laguro ovati-Bromion rigidi
+QC01I	CHE-01I	Linario polygalifoliae-Vulpion alopecuri
+QC01J	CHE-01J	Taeniathero-Aegilopion geniculatae
+QC01K	CHE-01K	Laguro ovati-Vulpion fasciculatae
+QC01L	CHE-01L	Securigero securidacae-Dasypyrion villosi
+QC02	CHE-02	Chenopodietalia
+QC02A	CHE-02A	Chenopodion muralis
+QC03	CHE-03	Geranio purpureae-Cardaminetalia hirsutae
+QC03A	CHE-03A	Geranio-Torilidion
+QC03B	CHE-03B	Geranio pusilli-Anthriscion caucalidis
+QC03C	CHE-03C	Allion triquetri
+QC03D	CHE-03D	Parietarion lusitanico-mauritanicae
+QC03E	CHE-03E	Valantio muralis-Galion muralis
+QC03F	CHE-03F	Veronico-Urticion urentis
+QC03G	CHE-03G	Cardaminion graecae
+QC03H	CHE-03H	Euphorbio taurinensis-Geranion lucidi
+QD	DIG	Digitario sanguinalis-Eragrostietea minoris
+QD01	DIG-01	Eragrostietalia
+QD01A	DIG-01A	Spergulo arvensis-Erodion cicutariae
+QD01B	DIG-01B	Eragrostion
+QD01C	DIG-01C	Consolido-Eragrostion pooidis
+QD01D	DIG-01D	Diplotaxion erucoidis
+QD01E	DIG-01E	Chenopodion botryos
+QD01F	DIG-01F	Salsolion ruthenicae
+QD01G	DIG-01G	Tamarici ramosissimae-Salsolion australis
+QD02	DIG-02	Euphorbietalia prostratae
+QD02A	DIG-02A	Euphorbion prostratae
+QD02B	DIG-02B	Polycarpo-Eleusinion indicae
+QD02C	DIG-02C	Eragrostio-Polygonion arenastri
+QE	POL	Polygono-Poetea annuae
+QE01	POL-01	Polygono arenastri-Poetalia annuae
+QE01A	POL-01A	Polygono-Coronopodion
+QE01B	POL-01B	Polycarpion tetraphylli
+QE01C	POL-01C	Saginion procumbentis
+QF	ART	Artemisietea vulgaris
+QF01	ART-01	Onopordetalia acanthii
+QF01A	ART-01A	Onopordion acanthii
+QF01B	ART-01B	Dauco-Melilotion
+QF01C	ART-01C	Cirsion richterano-chodati
+QF01D	ART-01D	Carduo carpetani-Cirsion odontolepidis
+QF01E	ART-01E	Medicagini falcatae-Diplotaxion tenuifoliae
+QF02	ART-02	Polygono-Artemisietalia austriacae
+QF02A	ART-02A	Bassio-Artemision austriacae
+QF03	ART-03	Agropyretalia intermedio-repentis
+QF03A	ART-03A	Convolvulo arvensis-Agropyrion repentis
+QF03B	ART-03B	Artemisio absinthii-Agropyrion intermedii
+QF03C	ART-03C	Artemisio marschallianae-Elytrigion intermedii
+QF03D	ART-03D	Rorippo austriacae-Falcarion vulgaris
+QF03E	ART-03E	Trifolio-Medicaginion sativae
+QF03F	ART-03F	Achilleion millefolii
+QF04	ART-04	Carthametalia lanati
+QF04A	ART-04A	Silybo mariani-Urticion piluliferae
+QF04B	ART-04B	Onopordion castellani
+QF04C	ART-04C	Onopordion illyrici
+QF04D	ART-04D	Scolymion hispanici
+QF05	ART-05	Elytrigio repentis-Dittrichietalia viscosae
+QF05A	ART-05A	Inulo viscosae-Agropyrion repentis
+QF05B	ART-05B	Arundion collinae
+QF05C	ART-05C	Bromo-Oryzopsion miliaceae
+QF05D	ART-05D	Hyperico perforati-Ferulion communis
+QG	EPI	Epilobietea angustifolii
+QG01	EPI-01	Galeopsio-Senecionetalia sylvatici
+QG01A	EPI-01A	Epilobion angustifolii
+QG01B	EPI-01B	Linarion niveae
+QG02	EPI-02	Circaeo lutetianae-Stachyetalia sylvaticae
+QG02A	EPI-02A	Fragarion vescae
+QG02B	EPI-02B	Impatienti noli-tangere-Stachyion sylvaticae
+QG02C	EPI-02C	Aegopodion podagrariae
+QG03	EPI-03	Arctio lappae-Artemisietalia vulgaris
+QG03A	EPI-03A	Arction lappae
+QG03B	EPI-03B	Balloto-Conion maculati
+QG04	EPI-04	Galio-Alliarietalia
+QG04A	EPI-04A	Geo urbani-Alliarion officinalis
+QG04B	EPI-04B	Anthriscion nemorosae
+QG05	EPI-05	Convolvuletalia sepium
+QG05A	EPI-05A	Senecionion fluviatilis
+QG05B	EPI-05B	Archangelicion litoralis
+QG05C	EPI-05C	Nardosmion laevigatae
+QG05D	EPI-05D	Cynancho-Convolvulion sepium
+QG05E	EPI-05E	Dorycnio recti-Rumicion conglomerati
+QG05F	EPI-05F	Ipomoeo acuminatae-Ageratinion adenophorae
+QH	ARC	Matricario-Poetea arcticae
+QH01	ARC-01	Chamerio-Betuletalia nanae
+QH01A	ARC-01A	Chamerio angustifolii-Matricarion hookeri
+QI	BID	Bidentetea
+QI01	BID-01	Bidentetalia
+QI01A	BID-01A	Bidention tripartitae
+QI01B	BID-01B	Chenopodion rubri
+QI02	BID-02	Paspalo-Heleochloetalia
+QI02A	BID-02A	Paspalo-Agrostion semiverticillati
+QJ	ORY	Oryzetea sativae
+QJ01	ORY-01	Cypero difformis-Echinochloetalia oryzoidis
+QJ01A	ORY-01A	Oryzo sativae-Echinochloion oryzoidis
+RA	FUN	Funarietea hygrometricae
+RA01	FUN-01	Splachnetalia lutei
+RA01A	FUN-01A	Splachnion lutei
+RA02	FUN-02	Funarietalia hygrometricae
+RA02A	FUN-02A	Funarion hygrometricae
+RB	CER	Ceratodonto purpurei-Polytrichetea piliferi
+RB01	CER-01	Polytrichetalia piliferi
+RB01A	CER-01A	Polytrichion piliferi
+RB01B	CER-01B	Campylopodion polytrichoidis
+RB02	CER-02	Peltigeretalia
+RB02A	CER-02A	Baeomycetion rufi
+RB02B	CER-02B	Cladonion arbusculae
+RB02C	CER-02C	Cladonion rei
+RB02D	CER-02D	Cetrarion nivalis
+RB02E	CER-02E	Solorinion croceae
+RB02F	CER-02F	Lecanorion verrucosae
+RB02G	CER-02G	Ochrolechion tartareae
+RC	PSO	Psoretea decipientis
+RC01	PSO-01	Barbuletalia unguiculatae
+RC01A	PSO-01A	Phascion
+RC01B	PSO-01B	Grimaldion fragrantis
+RC01C	PSO-01C	Mannion androgynae
+RC01D	PSO-01D	Cephaloziello baumgartneri-Southbyion nigrellae
+RC01E	PSO-01E	Tortellion flavovirentis
+RC01F	PSO-01F	Aloino bifrontis-Crossidion crassinervis
+RC02	PSO-02	Toninietalia coeruleonigricantis
+RC02A	PSO-02A	Toninion coeruleonigricantis
+RC02B	PSO-02B	Sphaerothallio-Xanthoparmelion vagantis
+RC03	PSO-03	Fulgensietalia desertori
+RC03A	PSO-03A	Psorion savicii
+RC03B	PSO-03B	Protoblastenion testaceae
+RD	HYL	Hylocomietea splendentis
+RD01	HYL-01	Hylocomietalia splendentis
+RD01A	HYL-01A	Rhytidion rugosi
+RD01B	HYL-01B	Pleurozion schreberi
+RD01C	HYL-01C	Rhytidiadelphion squarrosi
+RD01D	HYL-01D	Eurhynchion striati
+RD01E	HYL-01E	Climacion dendroidis
+RD01F	HYL-01F	Fissidention taxifolii
+RE	CAM	Campylopodetea vaporarii
+RE01	CAM-01	Campylopodetalia vaporarii
+RE01A	CAM-01A	Campylopodion vaporarii
+SA	PLA	Platyhypnidio-Fontinalietea antipyreticae
+SA01	PLA-01	Hygrohypnetalia
+SA01A	PLA-01A	Racomitrion acicularis
+SA01B	PLA-01B	Hygrohypnion dilatati
+SA02	PLA-02	Leptodictyetalia riparii
+SA02A	PLA-02A	Platyhypnidion rusciformis
+SA02B	PLA-02B	Brachythecion rivularis
+SA02C	PLA-02C	Fontinalion antipyreticae
+SA02D	PLA-02D	Cinclidotion fontinaloidis
+SA02E	PLA-02E	Fissidention rivularis
+SB	ALA	Aspicilietea lacustris
+SB01	ALA-01	Hydroverrucarietalia
+SB01A	ALA-01A	Verrucarion siliceae
+SB01B	ALA-01B	Aspicilion lacustris
+SB01C	ALA-01C	Staurothelion solventis
+SB01D	ALA-01D	Porinion lectissimae
+SC	VMA	Verrucarietea maurae
+SC01	VMA-01	Verrucarietalia maurae
+SC01A	VMA-01A	Caloplacion marinae
+SD	SAP	Schistidietea apocarpi
+SD01	SAP-01	Schistidietalia apocarpi
+SD01A	SAP-01A	Grimmion tergestinae
+SE	RAC	Racomitrietea heterostichi
+SE01	RAC-01	Grimmietalia commutatae
+SE01A	RAC-01A	Grimmion commutatae
+SE01B	RAC-01B	Andreaeion petrophilae
+SE01C	RAC-01C	Andreaeion nivalis
+SE01D	RAC-01D	Grimmion maritimi
+SE01E	RAC-01E	Grimmio hartmanii-Hypnion cupressiformis
+SE01F	RAC-01F	Racomitrion lanuginosi
+SF	CTE	Ctenidietea mollusci
+SF01	CTE-01	Ctenidietalia mollusci
+SF01A	CTE-01A	Ctenidion mollusci
+SF01B	CTE-01B	Distichion capillacei
+SF01C	CTE-01C	Fissidention gracilifolii
+SF02	CTE-02	Leprarietalia nivalis
+SF02A	CTE-02A	Leprarion nivalis
+SG	CLA	Clauzadeetea immersae
+SG01	CLA-01	Thelidietalia decipientis
+SG01A	CLA-01A	Aspicilion coeruleae
+SG01B	CLA-01B	Eiglerion homalomorphae
+SG02	CLA-02	Verrucarietalia parmigerae
+SG02A	CLA-02A	Acrocordion conoideae
+SG02B	CLA-02B	Verrucarion sphinctrinellae
+SG02C	CLA-02C	Rinodinion immersae
+SG02D	CLA-02D	Verrucarion weddelii
+SH	VNI	Verrucarietea nigrescentis
+SH01	VNI-01	Verrucarietalia nigrescentis
+SH01A	VNI-01A	Caloplacion decipientis
+SH01B	VNI-01B	Caloplacion arnoldii
+SH01C	VNI-01C	Caloplacion granulosae
+SH02	VNI-02	Aspicilietalia calcareae
+SH02A	VNI-02A	Aspicilion calcareae
+SH02B	VNI-02B	Acarosporion cervinae
+SH02C	VNI-02C	Aspicilion contortae
+SH02D	VNI-02D	Lecideion gypsicolae
+SH03	VNI-03	Lecanoretalia bandolensis
+SH03A	VNI-03A	Lecanorion bandolensis
+SH03B	VNI-03B	Caloplacion tavaresianae
+SI	RHI	Rhizocarpetea geographici
+SI01	RHI-01	Rhizocarpetalia obscurati
+SI01A	RHI-01A	Lecideion tumidae
+SI02	RHI-02	Rhizocarpetalia
+SI02A	RHI-02A	Lecanorion montagnei
+SI02B	RHI-02B	Pertusarion leucosorae
+SI02C	RHI-02C	Dimelaenion radiatae
+SI02D	RHI-02D	Caloplacion irrubescentis
+SI02E	RHI-02E	Parmelion conspersae
+SI02F	RHI-02F	Umbilicarion hirsutae
+SI03	RHI-03	Acarosporetalia sinopicae
+SI03A	RHI-03A	Acarosporion sinopicae
+SI03B	RHI-03B	Lecideion inopsis
+SI04	RHI-04	Umbilicarietalia
+SI04A	RHI-04A	Umbilicarion cylindricae
+SI04B	RHI-04B	Rhizocarpion alpicolae
+SI05	RHI-05	Parmelietalia saxatilis
+SI05A	RHI-05A	Crocynio membranaceae-Hypogymnion physodis
+SI05B	RHI-05B	Racomitrio-Hypogymnion intestiniformis
+SI06	RHI-06	Rinodino confragosae-Rusavskietalia elegantis
+SI06A	RHI-06A	Lecanorion rubinae
+SI06B	RHI-06B	Physcion dimidiatae
+SI06C	RHI-06C	Rhizocarpo geographici-Rusavskion elegantis
+SJ	ACA	Aspicilietea candidae
+SJ01	ACA-01	Aspicilietalia verruculosae
+SJ01A	ACA-01A	Aspicilion mashiginensis
+SJ01B	ACA-01B	Teloschistion contortuplicati
+SJ02	ACA-02	Lecideetalia confluescentis
+SJ02A	ACA-02A	Lecideion confluescentis
+SK	POR	Porpidietea zeoroidis
+SK01	POR-01	Porpidietalia zeoroidis
+SK01A	POR-01A	Porpidion zeoroidis
+SL	COL	Collematetea cristati
+SL01	COL-01	Collematetalia cristati
+SL01A	COL-01A	Collemation tuniformis
+SL01B	COL-01B	Peccanion coralloidis
+SL02	COL-02	Peltuletalia euplocae
+SL02A	COL-02A	Peltulion euplocae
+SM	LCH	Leprarietea chlorinae
+SM01	LCH-01	Leprarietalia chlorinae
+SM01A	LCH-01A	Leprarion chlorinae
+SM01B	LCH-01B	Cystocoleion nigri
+SN	ROC	Roccelletea phycopsis
+SN01	ROC-01	Dirinetalia massiliensis
+SN01A	ROC-01A	Roccellion phycopsis
+SN02	ROC-02	Roccelletalia fuciformis
+SN02A	ROC-02A	Paralecanographion grumulosae
+SN02B	ROC-02B	Roccellion
+TA	NEC	Neckeretea complanatae
+TA01	NEC-01	Neckeretalia complanatae
+TA01A	NEC-01A	Neckerion complanatae
+TA01B	NEC-01B	Plasteurhynchion meridionalis
+TA02	NEC-02	Antitrichietalia curtipendulae
+TA02A	NEC-02A	Lobarion pulmonariae
+TB	FRU	Frullanio dilatatae-Leucodontetea sciuroidis
+TB01	FRU-01	Orthotrichetalia
+TB01A	FRU-01A	Ulotion crispae
+TB01B	FRU-01B	Syntrichion laevipilae
+TB01C	FRU-01C	Leskeion polycarpae
+TB01D	FRU-01D	Ulotion bruchii
+TB02	FRU-02	Dicranetalia scoparii
+TB02A	FRU-02A	Dicrano scoparii-Hypnion filiformis
+TB02B	FRU-02B	Isothecion myosuroidis
+TB03	FRU-03	Frullanio teneriffae-Leucodontetalia canariensis
+TB03A	FRU-03A	Cololejeunio schaeferi-Porellion canariensis
+TB03B	FRU-03B	Echinodio prolixi-Neckerion intermediae
+TB03C	FRU-03C	Ulotion calvescentis
+TB03D	FRU-03D	Aphanolejeuneo microscopicae-Colurion calyptrifoliae
+TC	ARL	Arthonio radiatae-Lecidelletea elaeochromae
+TC01	ARL-01	Bacidinetalia phacodis
+TC01A	ARL-01A	Agonimion octosporae
+TC02	ARL-02	Graphidetalia scriptae
+TC02A	ARL-02A	Graphidion scriptae
+TC02B	ARL-02B	Lecanorion carpineae
+TC03	ARL-03	Dendrographetalia decolorantis
+TC03A	ARL-03A	Lecanactidion patellarioidis
+TD	HYP	Hypogymnietea physodis
+TD01	HYP-01	Alectorietalia
+TD01A	HYP-01A	Cetrarion pinastri
+TD01B	HYP-01B	Parmelion physodis
+TD01C	HYP-01C	Usneion barbatae
+TD01D	HYP-01D	Parmelion perlatae
+TD01E	HYP-01E	Parmelion laevigatae
+TD02	HYP-02	Lecanoretalia variae
+TD02A	HYP-02A	Lecanorion variae
+TD02B	HYP-02B	Bacidion chlorococcae
+TE	FEL	Fellhaneretea bouteillei
+TE01	FEL-01	Fellhaneretalia bouteillei
+TE01A	FEL-01A	Fellhanerion bouteillei
+TE01B	FEL-01B	Bacidinion vasakii
+TF	PHY	Physcietea
+TF01	PHY-01	Physcietalia
+TF01A	PHY-01A	Buellion canescentis
+TF01B	PHY-01B	Xanthorion parietinae
+TG	LCA	Leprarietea candelaris
+TG01	LCA-01	Leprarietalia
+TG01A	LCA-01A	Calicion hyperelli
+TG01B	LCA-01B	Leprarion
+TH	CLE	Cladonio digitatae-Lepidozietea reptantis
+TH01	CLE-01	Diplophylletalia albicantis
+TH01A	CLE-01A	Pogonation urnigeri
+TH01B	CLE-01B	Fissidenti serrulati-Fossombronion angulosae
+TH01C	CLE-01C	Dicranellion heteromallae
+TH01D	CLE-01D	Diplophyllion albicantis
+TH01E	CLE-01E	Pellion epiphyllae
+TH01F	CLE-01F	Fossombronio-Pohlion annotinae
+TH01G	CLE-01G	Physcomitrellion patentis
+TH01H	CLE-01H	Pseudephemerion nitidi
+TH02	CLE-02	Dicranelletalia cerviculatae
+TH02A	CLE-02A	Dicranellion cerviculatae
+TH03	CLE-03	Lophocoleetalia heterophyllae
+TH03A	CLE-03A	Nowellion curvifoliae
+TH03B	CLE-03B	Tetraphidion pellucidae
+TH03C	CLE-03C	Cladonion coniocraeae
+TH04	CLE-04	Brachythecietalia rutabulo-salebrosi
+TH04A	CLE-04A	Bryo capillaris-Brachythecion rutabili
+UA	CHA	Charetea intermediae
+UA01	CHA-01	Charetalia intermediae
+UA01A	CHA-01A	Charion intermediae
+UA01B	CHA-01B	Charion vulgaris
+UA01C	CHA-01C	Charion canescentis
+UA02	CHA-02	Nitelletalia
+UA02A	CHA-02A	Nitellion flexilis
+UA02B	CHA-02B	Nitellion syncarpo-tenuissimae
+UB	STI	Stigeoclonietea tenuis
+UB01	STI-01	Stigeoclonietalia tenuis
+UB01A	STI-01A	Cladophorion fractae
+UB01B	STI-01B	Stigeoclonion tenuis
+UC	LEF	Lemaneetea fluviatilis
+UC01	LEF-01	Lemaneetalia fluviatilis
+UC01A	LEF-01A	Lemaneion fluviatilis
+UC01B	LEF-01B	Batrachospermion gelatinosi
+UD	NAV	Naviculetea gregariae
+UD01	NAV-01	Naviculetalia gregariae
+UD01A	NAV-01A	Oscillatorion limosae
+UD01B	NAV-01B	Melosirion variantis
+UD01C	NAV-01C	Cymbello-Synedrion capitatae
+UD01D	NAV-01D	Tribonemion
+UD01E	NAV-01E	Synedrion tabulatae
+UD01F	NAV-01F	Achromation oxaliferi
+UD01G	NAV-01G	Cymatopleurion elliptico-soleae
+UD01H	NAV-01H	Calothricion
+UD01I	NAV-01I	Diatomion hiemalis
+UD01J	NAV-01J	Hydrococcion rivularis-cesatii
+UD01K	NAV-01K	Nostocion zetterstedtii
+UD01L	NAV-01L	Euastrion
+UE	AST	Asterionelletea formosae
+UE01	AST-01	Asterionelletalia formosae
+UE01A	AST-01A	Asterionellion formosae
+UE01B	AST-01B	Aphanizomeno floris-aquae-Microcystion aeruginosae
+UE01C	AST-01C	Pediastro duplicis-Scenedesmion quadricaudae
+VA	BRH	Bracteacocco minoris-Hantzschietea amphioxyos
+VA01	BRH-01	Eustigmatetalia magni
+VA01A	BRH-01A	Chlamydomonado ellipticae-Desmotetrion stigmaticae
+VA01B	BRH-01B	Naviculo nivalis-Phormidion dimorphi
+VA02	BRH-02	Phormidio interrupti-Oscillatorietalia amoenae
+VA02A	BRH-02A	Amphoro ovalis-Phormidion uncinati
+VA02B	BRH-02B	Klebsormidio flaccidi-Myrmecion biatorellae
+WA	GLO	Gloeocapsetea sanguineae
+WA01	GLO-01	Gloeocapsetalia sanguineae
+WA01A	GLO-01A	Gloeocapsion sanguineae
+WB	DES	Desmococcetea olivacei
+WB01	DES-01	Desmococcetalia olivacei
+WB01A	DES-01A	Desmococcion olivacei
+XA	MES	Mesotaenietea berggrenii
+XA01	MES-01	Mesotaenietalia berggrenii
+XA01A	MES-01A	Mesotaenion berggrenii
+YA	ENT	Entophysalidetea deustae
+YA01	ENT-01	Pleurocapsetalia gloeocapsoidis
+YA01A	ENT-01A	Scopulonemion hansgirgiani
+YA01B	ENT-01B	Hormathonemion violaceonigri
+YA01C	ENT-01C	Ulothricio-Bangion fuscopurpureae
+YA02	ENT-02	Bangietalia atropurpureae
+YA02A	ENT-02A	Porphyrion leucostictae
+YA03	ENT-03	Neogoniolitho notarisii-Nemodermetalia tingitani
+YA03A	ENT-03A	Neogoniolitho notarisii-Nemodermion tingitani
+YA04	ENT-04	Fucetalia vesiculosi
+YA04A	ENT-04A	Ascophyllion nodosi
+YA04B	ENT-04B	Fucion serrati
+YA05	ENT-05	Dalmatelletalia polyformis
+YA05A	ENT-05A	Entophysalidion granulosae
+YA05B	ENT-05B	Solention foveolarum
+YA06	ENT-06	Hyelletalia caespitosae
+YA06A	ENT-06A	Mastigocoleion testarum
+YA06B	ENT-06B	Solention achromaticae
+YB	CYS	Cystoseiretea
+YB01	CYS-01	Cystoseiretalia
+YB01A	CYS-01A	Cystoseirion crinitae
+YB01B	CYS-01B	Sargassion hornschuchii
+YB02	CYS-02	Laminarietalia hyperboreae
+YB02A	CYS-02A	Laminarion saccharinae
+YB02B	CYS-02B	Laminarion hyperboreae
+YB03	CYS-03	Ulvetalia lactucae
+YB03A	CYS-03A	Ulvo lactucae-Corallinion mediterraneae
+YB03B	CYS-03B	Ulvion rigidae
+YC	LIS	Lithophylletea soluti
+YC01	LIS-01	Rhodymenietalia ardissonei
+YC01A	LIS-01A	Petroglossion nicaensis
+YC01B	LIS-01B	Peyssonnelion
+YC02	LIS-02	Lithophylletalia soluti
+YC02A	LIS-02A	Lithophyllion soluti
+YC03	LIS-03	Delesserietalia sanguinei
+YC03A	LIS-03A	Delesserion sanguineae
+YD	CAU	Caulerpetea racemosae
+YD01	CAU-01	Caulerpetalia racemosae
+YD01A	CAU-01A	Caulerpion racemosae
