@@ -6,6 +6,14 @@ const PAGE_SIZE = 100;
 const SEARCH_DEBOUNCE_MS = 250;
 const SCROLL_THRESHOLD_PX = 60;
 
+/** The unit with this name (ignoring case), or null. Throws when the check could not be made. */
+export async function findVegUnitByName(type, name) {
+  const response = await fetch(`/api/eu-veg-units/search?${new URLSearchParams({ type, name })}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  return data.units?.[0] || null;
+}
+
 /**
  * Text input with a server-backed, infinitely scrolling dropdown of EU vegetation units
  * (class / order / alliance). The first batch loads on focus, more batches load as the
@@ -16,6 +24,8 @@ const SCROLL_THRESHOLD_PX = 60;
  *  - onSelect(unit)      — a unit was picked (or an exact name was typed and confirmed on blur)
  *  - onEmpty()           — the box was left empty
  *  - onInvalid()         — non-empty text that matches no unit was left in the box
+ *  - onUnchecked(text) — the text could not be checked (no connection); the parent checks it later
+ * `warning` (optional) is shown under the box.
  * `confirmedValue` is the last valid name, so blur skips the server check when nothing changed.
  * `outsideLabel` (optional): when the list is limited by classCode/orderCode, typed text also
  * lists the matches outside that class/order, in a separate section under this heading.
@@ -34,6 +44,8 @@ export default function VegUnitCombobox({
   onSelect,
   onEmpty,
   onInvalid,
+  onUnchecked,
+  warning = '',
 }) {
   const [open, setOpen] = useState(false);
   // Only filter by the text once the user has typed; on focus show the full list
@@ -41,6 +53,7 @@ export default function VegUnitCombobox({
   const [items, setItems] = useState([]);
   const [hasMore, setHasMore] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   // Matches outside the chosen class/order (only with `outsideLabel`)
   const [outside, setOutside] = useState({ units: [], hasMore: false });
   const requestId = useRef(0);
@@ -59,6 +72,7 @@ export default function VegUnitCombobox({
     if (orderCode && type === 'alliance') params.set('orderCode', orderCode);
 
     setLoading(true);
+    setLoadFailed(false);
     try {
       const fetchUnits = async (query) => {
         const response = await fetch(`/api/eu-veg-units/search?${query}`);
@@ -85,6 +99,7 @@ export default function VegUnitCombobox({
       if (skip === 0) {
         setItems([]);
         setOutside({ units: [], hasMore: false });
+        setLoadFailed(true);
       }
       setHasMore(false);
     } finally {
@@ -123,16 +138,16 @@ export default function VegUnitCombobox({
     if (text === confirmedValue) return;
 
     // The loaded batches may not include this name, so ask the server
+    let unit;
     try {
-      const params = new URLSearchParams({ type, name: text });
-      const response = await fetch(`/api/eu-veg-units/search?${params}`);
-      const data = response.ok ? await response.json() : null;
-      const unit = data?.units?.[0];
-      if (unit) onSelect(unit);
-      else onInvalid?.();
+      unit = await findVegUnitByName(type, text);
     } catch {
-      onInvalid?.();
+      // No connection: keep the text
+      onUnchecked?.(text);
+      return;
     }
+    if (unit) onSelect(unit);
+    else onInvalid?.();
   };
 
   const pick = (unit) => {
@@ -184,7 +199,11 @@ export default function VegUnitCombobox({
           {items.map(renderUnit)}
           {loading && <li className="px-4 py-2 text-sm text-gray-500">Loading...</li>}
           {!loading && items.length === 0 && !showOutside && (
-            <li className="px-4 py-2 text-sm text-gray-500">No matches</li>
+            <li className="px-4 py-2 text-sm text-gray-500">
+              {loadFailed
+                ? 'The list could not be loaded. You can type the full name; it is checked when the connection is back.'
+                : 'No matches'}
+            </li>
           )}
           {showOutside && (
             <>
@@ -199,6 +218,7 @@ export default function VegUnitCombobox({
           )}
         </ul>
       )}
+      {warning && <p className="mt-1 text-sm text-red-600">{warning}</p>}
     </div>
   );
 }

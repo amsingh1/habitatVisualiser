@@ -28,7 +28,9 @@ or with an agent and Playwright.
    the list; My observations shows only own records.
 6. Export: CSV, ZIP with photos.
 7. Coordinates from the map; dark theme; phone width; a second browser.
-8. `pnpm run build`.
+8. Drafts: reload and restore with photos, discard, after saving, sign-out,
+   another user, names typed offline (`upload-drafts.md`).
+9. `pnpm run build`.
 
 ## Results
 

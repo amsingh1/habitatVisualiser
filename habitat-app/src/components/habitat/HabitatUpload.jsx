@@ -9,7 +9,8 @@ import { mutate } from 'swr';
 import dynamic from 'next/dynamic';
 import 'leaflet/dist/leaflet.css';
 import exifr from 'exifr'; // Import exifr for EXIF data extraction
-import VegUnitCombobox from './VegUnitCombobox';
+import VegUnitCombobox, { findVegUnitByName } from './VegUnitCombobox';
+import { draftKey, draftsClosed, saveDraft, loadDraft, deleteDraft } from '@/lib/uploadDraft';
 import ConfirmationModal from '@/components/ui/ConfirmationModal';
 import SpeciesCombobox, { findSpeciesName, notOnListMessage } from './SpeciesCombobox';
 import { MAX_COORDINATE_UNCERTAINTY_M, parseCoordinateUncertainty } from '@/lib/coordinateUncertainty';
@@ -163,7 +164,25 @@ const MapSelector = dynamic(
   }
 );
 
+const DRAFT_SAVE_DELAY_MS = 1000;
+const VEG_RECHECK_MS = 10000;
+const VEG_UNCHECKED_ERROR = 'The vegetation names could not be checked yet. Check your internet connection and try again in a moment. What you entered is kept.';
+
+const readAsDataUrl = (file) => new Promise((resolve) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result);
+  reader.onerror = () => resolve('');
+  reader.readAsDataURL(file);
+});
+
+// A separate form per record: without the key, going from "edit" to "upload
+// new" in the menu would keep the old record's data in the form.
 export default function HabitatUpload() {
+  const habitatId = useSearchParams().get('id');
+  return <HabitatUploadForm key={habitatId || 'new'} />;
+}
+
+function HabitatUploadForm() {
   const { data: session } = useSession();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -191,6 +210,17 @@ export default function HabitatUpload() {
   const [vegAlliance, setVegAlliance] = useState('');
   // Alliance that would replace the chosen order/class, waiting for the user's answer
   const [pendingAlliance, setPendingAlliance] = useState(null); // { alliance, orderUnit, classUnit }
+  // Names typed while there was no connection, still to be checked: { alliance, order, class }
+  const [uncheckedVeg, setUncheckedVeg] = useState({});
+  const [vegWarnings, setVegWarnings] = useState({});
+  const vegAllianceRef = useRef('');
+  const vegOrderRef = useRef('');
+  const vegClassRef = useRef('');
+  useEffect(() => {
+    vegAllianceRef.current = vegAlliance;
+    vegOrderRef.current = vegOrder;
+    vegClassRef.current = vegClass;
+  }, [vegAlliance, vegOrder, vegClass]);
   const [state, setState] = useState('');
   const [country, setCountry] = useState('');
   const [date, setDate] = useState('');
@@ -269,37 +299,6 @@ export default function HabitatUpload() {
   const rejectedCount = uploadErrors.filter((e) => e?.kind === 'rejected').length;
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-  // Warn before closing or reloading the tab while photos are uploading.
-  useEffect(() => {
-    if (!isUploading) return;
-    const warn = (event) => {
-      event.preventDefault();
-      event.returnValue = '';
-    };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [isUploading]);
-
-  // Ask before following a link inside the app (top menu, footer...) while
-  // photos are uploading. Runs in the capture phase so it sees the click
-  // before Next.js <Link> navigates.
-  useEffect(() => {
-    if (!isUploading) return;
-    const confirmLeave = (event) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const link = event.target.closest?.('a[href]');
-      if (!link || (link.target && link.target !== '_self')) return;
-      const url = new URL(link.href, window.location.href);
-      if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.search === window.location.search) return;
-      if (!window.confirm('Photos are still uploading. If you leave this page, the upload stops and this record is not saved. Leave this page?')) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    };
-    document.addEventListener('click', confirmLeave, true);
-    return () => document.removeEventListener('click', confirmLeave, true);
-  }, [isUploading]);
-
   // Upload in progress, if any: { cancelled, xhr }. Leaving the page (the
   // component unmounts) stops it, so nothing is saved after the user left.
   const uploadControlRef = useRef(null);
@@ -318,6 +317,9 @@ export default function HabitatUpload() {
   // object is replaced whenever the login is checked again, and loading the
   // record a second time would overwrite what the user has typed.
   const loadedHabitatRef = useRef(null);
+  // True once the form shows its starting values (a saved record is loaded)
+  const [formReady, setFormReady] = useState(!habitatId);
+  const [recordUpdatedAt, setRecordUpdatedAt] = useState(null);
   useEffect(() => {
     const fetchHabitatData = async () => {
       if (!habitatId) return;
@@ -398,6 +400,8 @@ export default function HabitatUpload() {
         if (habitat.imageUrl && habitat.imageUrl.length > 0) {
           setExistingImages(habitat.imageUrl);
         }
+        setRecordUpdatedAt(habitat.updatedAt ? new Date(habitat.updatedAt).getTime() : null);
+        setFormReady(true);
       } catch (error) {
         console.error('Error fetching habitat data:', error);
         loadedHabitatRef.current = null; // not loaded: allow another try
@@ -410,12 +414,17 @@ export default function HabitatUpload() {
       fetchHabitatData();
     }
   }, [habitatId, session, router]);
+  // Photos restored from a draft: their date and GPS were already used, and
+  // reading them again would replace what the user corrected.
+  const skipExifForRef = useRef(null);
    // Extract EXIF data when selectedFiles array changes or useExifData toggle changes
   useEffect(() => {
     // Create a flag to track if we should process EXIF data
     // This helps prevent unnecessary processing
     const shouldProcessExif = useExifData && selectedFiles.length > 0;
     
+    if (skipExifForRef.current && skipExifForRef.current === selectedFiles) return;
+
     const extractExifData = async () => {
       // Handle clearing fields when useExifData is toggled off
         if (!useExifData) {
@@ -699,6 +708,8 @@ export default function HabitatUpload() {
     setVegClass(nameWithoutAuthority);
     setLastValidClass(nameWithoutAuthority);
     setVegClassCode(code);
+    setUncheckedVeg({});
+    setVegWarnings({});
     if (changed) {
       setVegOrder('');
       setLastValidOrder('');
@@ -714,6 +725,8 @@ export default function HabitatUpload() {
     setVegOrder(nameWithoutAuthority);
     setLastValidOrder(nameWithoutAuthority);
     setVegOrderCode(code);
+    setUncheckedVeg({});
+    setVegWarnings({});
     if (changed) {
       setVegAlliance('');
       setLastValidAlliance('');
@@ -732,6 +745,8 @@ export default function HabitatUpload() {
   };
 
   const applyAlliance = ({ alliance, orderUnit, classUnit }) => {
+    setUncheckedVeg({});
+    setVegWarnings({});
     setVegAlliance(alliance.name_without_authority);
     setLastValidAlliance(alliance.name_without_authority);
     if (orderUnit) {
@@ -773,6 +788,250 @@ export default function HabitatUpload() {
   };
 
   const cancelPendingAlliance = useCallback(() => setPendingAlliance(null), []);
+
+  // The user edits a vegetation field: an earlier "to check" or warning no longer applies
+  const editVeg = (level, setText) => (text) => {
+    setText(text);
+    setUncheckedVeg(({ [level]: _old, ...rest }) => rest);
+    setVegWarnings(({ [level]: _old, ...rest }) => rest);
+  };
+  const keepUnchecked = (level) => (text) => setUncheckedVeg((prev) => ({ ...prev, [level]: text }));
+
+  // Check names typed without a connection, the lowest level first: choosing
+  // an alliance also fills in its order and class.
+  // One name at a time: a class checked while the alliance is still filling in
+  // its own class would clear that alliance.
+  const recheckVegRef = useRef(null);
+  const recheckBusyRef = useRef(false);
+  useEffect(() => {
+    const checkNext = async () => {
+      const level = ['alliance', 'order', 'class'].find((l) => uncheckedVeg[l]);
+      if (!level || pendingAlliance) return;
+      const text = uncheckedVeg[level];
+      let unit;
+      try {
+        unit = await findVegUnitByName(level, text);
+      } catch {
+        return; // still no connection
+      }
+      const current = { alliance: vegAllianceRef, order: vegOrderRef, class: vegClassRef }[level].current;
+      if (current.trim() !== text) return; // edited in the meantime
+      if (!unit) {
+        setVegWarnings((prev) => ({ ...prev, [level]: `"${text}" is not on the list. Please choose a name from the list.` }));
+      } else if (level === 'alliance') {
+        await selectAllianceSuggestion(unit);
+      } else if (level === 'order') {
+        await selectOrderSuggestion(unit.name_without_authority, unit.code);
+      } else {
+        selectClassSuggestion(unit.name_without_authority, unit.code);
+      }
+      setUncheckedVeg(({ [level]: _old, ...rest }) => rest);
+      setError((prev) => (prev === VEG_UNCHECKED_ERROR ? '' : prev));
+    };
+    recheckVegRef.current = async () => {
+      if (recheckBusyRef.current) return;
+      recheckBusyRef.current = true;
+      try {
+        await checkNext();
+      } finally {
+        recheckBusyRef.current = false;
+      }
+    };
+  });
+  const hasUncheckedVeg = Object.keys(uncheckedVeg).length > 0;
+  useEffect(() => {
+    if (!hasUncheckedVeg) return undefined;
+    const recheck = () => recheckVegRef.current();
+    const soon = setTimeout(recheck, 500);
+    const timer = setInterval(recheck, VEG_RECHECK_MS);
+    window.addEventListener('online', recheck);
+    return () => {
+      clearTimeout(soon);
+      clearInterval(timer);
+      window.removeEventListener('online', recheck);
+    };
+  }, [hasUncheckedVeg, uncheckedVeg]);
+
+  // ---- Draft: the unsaved form, kept in this browser (lib/uploadDraft.js) ----
+  const userId = session?.user?.id || session?.user?.email || '';
+  const myDraftKey = userId ? draftKey(userId, habitatId) : '';
+  const [offeredDraft, setOfferedDraft] = useState(null); // found, waiting for Restore or Discard
+  const [checkedDraftKey, setCheckedDraftKey] = useState(''); // key already looked up
+  const [draftStatus, setDraftStatus] = useState(null); // { savedAt, photosNotKept } or { failed: true }
+
+  // What the user entered, to see whether anything changed
+  const content = JSON.stringify([
+    vegAlliance, vegOrder, vegClass, state, country, date, notes, dominantSpecies1, dominantSpecies2,
+    dominantSpecies3, latitude, longitude, coordinateUncertainty, existingImages,
+  ]);
+  const [startContent, setStartContent] = useState(null);
+  if (formReady && startContent === null) setStartContent(content);
+  const hasUnsavedChanges = !isSaved && startContent !== null
+    && (content !== startContent || selectedFiles.length > 0);
+
+  useEffect(() => {
+    if (!myDraftKey || !formReady || checkedDraftKey === myDraftKey) return undefined;
+    let ignore = false;
+    loadDraft(myDraftKey)
+      .catch((err) => { console.error('Draft could not be read:', err); return null; })
+      .then((draft) => {
+        if (ignore) return;
+        setOfferedDraft(draft);
+        setCheckedDraftKey(myDraftKey);
+      });
+    return () => { ignore = true; };
+  }, [myDraftKey, formReady, checkedDraftKey]);
+
+  // Save about a second after the last change; at once when the page is hidden or left
+  const pendingSaveRef = useRef(null);
+  const hasDraftRef = useRef(false);
+  const mayStoreDraft = Boolean(myDraftKey) && checkedDraftKey === myDraftKey && !offeredDraft && !isSaved;
+  useEffect(() => {
+    if (!mayStoreDraft) return undefined;
+    if (!hasUnsavedChanges) {
+      // Everything was undone: nothing left to restore
+      if (hasDraftRef.current) {
+        hasDraftRef.current = false;
+        deleteDraft(myDraftKey).then(() => setDraftStatus(null), () => {});
+      }
+      return undefined;
+    }
+    const save = () => {
+      pendingSaveRef.current = null;
+      hasDraftRef.current = true;
+      const fields = {
+        vegAlliance, vegOrder, vegClass, lastValidAlliance, lastValidOrder, lastValidClass, vegOrderCode, vegClassCode,
+        state, country, date, notes, dominantSpecies1, dominantSpecies2, dominantSpecies3,
+        latitude, longitude, coordinateUncertainty, useExifData, existingImages,
+        lastAutoState: lastAutoStateRef.current, lastAutoCountry: lastAutoCountryRef.current,
+      };
+      saveDraft(myDraftKey, userId, fields, selectedFiles.map((file, i) => ({ file, url: uploadedUrls[i] })))
+        .then((result) => { if (result) setDraftStatus(result); })
+        .catch((err) => {
+          console.error('Draft could not be stored:', err);
+          setDraftStatus({ failed: true });
+        });
+    };
+    pendingSaveRef.current = save;
+    const timer = setTimeout(save, DRAFT_SAVE_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [mayStoreDraft, hasUnsavedChanges, myDraftKey, userId, vegAlliance, vegOrder, vegClass, lastValidAlliance,
+    lastValidOrder, lastValidClass, vegOrderCode, vegClassCode, state, country, date, notes, dominantSpecies1,
+    dominantSpecies2, dominantSpecies3, latitude, longitude, coordinateUncertainty, useExifData, existingImages,
+    selectedFiles, uploadedUrls]);
+
+  useEffect(() => {
+    const saveNow = () => pendingSaveRef.current?.();
+    const onVisibility = () => { if (document.visibilityState === 'hidden') saveNow(); };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', saveNow);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', saveNow);
+      saveNow();
+    };
+  }, []);
+
+  const removeDraft = () => {
+    pendingSaveRef.current = null;
+    hasDraftRef.current = false;
+    if (myDraftKey) deleteDraft(myDraftKey).catch((err) => console.error('Draft could not be deleted:', err));
+  };
+
+  const discardDraft = () => {
+    removeDraft();
+    setOfferedDraft(null);
+  };
+
+  const restoreDraft = async () => {
+    const { fields: f, photos, missingPhotos } = offeredDraft;
+    const files = photos.map((p) => p.file);
+    const previewUrls = await Promise.all(files.map(readAsDataUrl));
+
+    setVegAlliance(f.vegAlliance);
+    setVegOrder(f.vegOrder);
+    setVegClass(f.vegClass);
+    setLastValidAlliance(f.lastValidAlliance);
+    setLastValidOrder(f.lastValidOrder);
+    setLastValidClass(f.lastValidClass);
+    setVegOrderCode(f.vegOrderCode);
+    setVegClassCode(f.vegClassCode);
+    // Names not checked before the page was closed are checked now
+    setUncheckedVeg(Object.fromEntries([
+      ['alliance', f.vegAlliance, f.lastValidAlliance],
+      ['order', f.vegOrder, f.lastValidOrder],
+      ['class', f.vegClass, f.lastValidClass],
+    ].filter(([, text, valid]) => text.trim() && text.trim() !== valid.trim()).map(([level, text]) => [level, text.trim()])));
+    setVegWarnings({});
+    // Keep the restored place; look it up only if it was never found (no connection)
+    if (f.state || f.country) {
+      locatedCoordsRef.current = `${parseFloat(f.latitude)},${parseFloat(f.longitude)}`;
+    }
+    lastAutoStateRef.current = f.lastAutoState;
+    lastAutoCountryRef.current = f.lastAutoCountry;
+    setState(f.state);
+    setCountry(f.country);
+    setDate(f.date);
+    setNotes(f.notes);
+    setDominantSpecies1(f.dominantSpecies1);
+    setDominantSpecies2(f.dominantSpecies2);
+    setDominantSpecies3(f.dominantSpecies3);
+    setLatitude(f.latitude);
+    setLongitude(f.longitude);
+    setCoordinateUncertainty(f.coordinateUncertainty);
+    // Photos removed in the draft stay removed; ones deleted elsewhere do not come back
+    setExistingImages((current) => current.filter((url) => f.existingImages.includes(url)));
+
+    skipExifForRef.current = files;
+    setUseExifData(f.useExifData);
+    setExifData(null);
+    setSelectedFiles(files);
+    setPreviews(previewUrls);
+    setUploadedUrls(photos.map((p) => p.url));
+    setUploadErrors(files.map(() => null));
+    setError(missingPhotos > 0
+      ? `${plural(missingPhotos, 'photo')} could not be restored. Please add ${missingPhotos === 1 ? 'it' : 'them'} again.`
+      : '');
+    hasDraftRef.current = true;
+    setOfferedDraft(null);
+  };
+
+  // Warn before closing or reloading the tab with unsaved changes or a running upload.
+  const warnOnLeave = isUploading || hasUnsavedChanges;
+  useEffect(() => {
+    if (!warnOnLeave) return undefined;
+    const warn = (event) => {
+      if (draftsClosed()) return; // signing out, already asked
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [warnOnLeave]);
+
+  const confirmLeaving = useCallback(() => window.confirm(isUploading
+    ? 'Photos are still uploading. If you leave this page, the upload stops and this record is not saved. Leave this page?'
+    : 'This record is not saved yet. Leave this page? You can continue it later in this browser: open this form again and choose "Restore".'),
+  [isUploading]);
+
+  // Ask before following a link inside the app (top menu, footer...). Runs in
+  // the capture phase so it sees the click before Next.js <Link> navigates.
+  useEffect(() => {
+    if (!warnOnLeave) return undefined;
+    const confirmLeave = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest?.('a[href]');
+      if (!link || (link.target && link.target !== '_self')) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin === window.location.origin && url.pathname === window.location.pathname && url.search === window.location.search) return;
+      if (!confirmLeaving()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    document.addEventListener('click', confirmLeave, true);
+    return () => document.removeEventListener('click', confirmLeave, true);
+  }, [warnOnLeave, confirmLeaving]);
 
   // Erasing a field is allowed unless something below it is still selected; then the old value returns.
   const handleClassEmpty = () => {
@@ -876,8 +1135,17 @@ export default function HabitatUpload() {
     }
     
     // Text typed but not chosen (e.g. saved with Enter), or a change not yet confirmed
-    if (vegAlliance.trim() !== lastValidAlliance.trim() || pendingAlliance) {
-      setError('Please finish choosing the vegetation alliance: pick it from the list, or clear the field.');
+    if (hasUncheckedVeg) {
+      setError(VEG_UNCHECKED_ERROR);
+      return;
+    }
+    const unfinished = [
+      ['alliance', vegAlliance, lastValidAlliance],
+      ['order', vegOrder, lastValidOrder],
+      ['class', vegClass, lastValidClass],
+    ].find(([, text, valid]) => text.trim() !== valid.trim());
+    if (unfinished || pendingAlliance) {
+      setError(`Please finish choosing the vegetation ${unfinished ? unfinished[0] : 'alliance'}: pick it from the list, or clear the field.`);
       return;
     }
 
@@ -1061,6 +1329,9 @@ export default function HabitatUpload() {
         );
       }
       
+      // Saved on the server: the draft is no longer needed (also if the user left meanwhile)
+      removeDraft();
+
       setUploadProgress(100);
       
       // Invalidate SWR cache to refresh habitat list
@@ -1305,7 +1576,9 @@ export default function HabitatUpload() {
             confirmedValue={lastValidAlliance}
             classCode={vegClassCode}
             orderCode={vegOrderCode}
-            onTextChange={setVegAlliance}
+            onTextChange={editVeg('alliance', setVegAlliance)}
+            onUnchecked={keepUnchecked('alliance')}
+            warning={vegWarnings.alliance}
             onSelect={selectAllianceSuggestion}
             outsideLabel={`In other ${vegOrderCode ? 'orders' : 'classes'}: choosing one will also change your order and class`}
             onEmpty={handleAllianceEmpty}
@@ -1331,7 +1604,9 @@ export default function HabitatUpload() {
             value={vegOrder}
             confirmedValue={lastValidOrder}
             classCode={vegClassCode}
-            onTextChange={setVegOrder}
+            onTextChange={editVeg('order', setVegOrder)}
+            onUnchecked={keepUnchecked('order')}
+            warning={vegWarnings.order}
             onSelect={(unit) => selectOrderSuggestion(unit.name_without_authority, unit.code)}
             onEmpty={handleOrderEmpty}
             onInvalid={() => setVegOrder(lastValidOrder)}
@@ -1349,7 +1624,9 @@ export default function HabitatUpload() {
             type="class"
             value={vegClass}
             confirmedValue={lastValidClass}
-            onTextChange={setVegClass}
+            onTextChange={editVeg('class', setVegClass)}
+            onUnchecked={keepUnchecked('class')}
+            warning={vegWarnings.class}
             onSelect={(unit) => selectClassSuggestion(unit.name_without_authority, unit.code)}
             onEmpty={handleClassEmpty}
             onInvalid={() => setVegClass(lastValidClass)}
@@ -1448,6 +1725,7 @@ export default function HabitatUpload() {
                   onChange={() => {
                     // Simply toggle the useExifData value
                     // The useEffect hook will handle the form field updates
+                    skipExifForRef.current = null;
                     setUseExifData(!useExifData);
                   }}
                   className="mr-2"
@@ -1640,10 +1918,19 @@ export default function HabitatUpload() {
           </div>
         )}
 
+        {hasUnsavedChanges && draftStatus && (
+          <p className={`mb-2 text-right text-xs ${draftStatus.failed || draftStatus.photosNotKept ? 'text-amber-700' : 'text-gray-500'}`} data-draft-status>
+            {draftStatus.failed
+              ? 'This browser cannot keep a draft. Please do not close this page before saving.'
+              : `Draft kept in this browser, ${new Date(draftStatus.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`
+                + (draftStatus.photosNotKept ? ` No space for ${plural(draftStatus.photosNotKept, 'photo')}: only the text is safe.` : '')}
+          </p>
+        )}
+
         <div className="flex justify-end">
           <button
             type="button"
-            onClick={() => router.push('/habitats')}
+            onClick={() => { if (!hasUnsavedChanges || confirmLeaving()) router.push('/habitats'); }}
             disabled={isUploading || isSaved}
             title={isUploading ? 'Wait until the upload has finished' : undefined}
             className="mr-2 px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 disabled:opacity-50"
@@ -1659,6 +1946,32 @@ export default function HabitatUpload() {
           </button>
         </div>
       </form>
+
+      {offeredDraft && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4" style={{ zIndex: 10000 }}
+          role="dialog" aria-modal="true" aria-labelledby="draft-title">
+          <div className="bg-white rounded-lg max-w-md w-full p-6 shadow-xl">
+            <h3 id="draft-title" className="text-lg font-semibold text-gray-900 mb-2">You have an unsaved record</h3>
+            <p className="text-gray-700 mb-6">
+              Last changed {new Date(offeredDraft.savedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+              {offeredDraft.photos.length > 0 && `, with ${plural(offeredDraft.photos.length, 'photo')}`}.
+              {recordUpdatedAt > offeredDraft.savedAt && ' The saved record was changed after that; restoring replaces those changes in the form.'}
+              {hasUnsavedChanges && ' Restoring replaces what is in the form now.'}
+              {' '}Do you want to continue with it?
+            </p>
+            <div className="flex justify-end space-x-3">
+              <button type="button" onClick={discardDraft}
+                className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200">
+                Discard
+              </button>
+              <button type="button" onClick={restoreDraft}
+                className="px-4 py-2 text-sm font-medium text-white bg-emerald-700 rounded-md hover:bg-emerald-800">
+                Restore
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Outside the form: its buttons must not submit the record */}
       <ConfirmationModal

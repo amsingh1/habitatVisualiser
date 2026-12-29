@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation'; // Import to track current path
+import { countUserDrafts, deleteUserDrafts, setDraftsClosed } from '@/lib/uploadDraft';
 
 export default function AuthNavBar() {
   const { data: session, status } = useSession();
@@ -12,6 +13,24 @@ export default function AuthNavBar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const pathname = usePathname(); // Get current path
+
+  // Signing out also deletes this user's unsaved records from the browser
+  // (shared computers), so ask first if there are any.
+  const handleSignOut = async () => {
+    const userId = session?.user?.id || session?.user?.email;
+    const drafts = await countUserDrafts(userId).catch(() => 0);
+    if (drafts > 0 && !window.confirm('You have a record that is not saved yet. Signing out deletes it from this browser. Sign out?')) return;
+    setDraftsClosed(true);
+    try {
+      await signOut({ redirect: false });
+    } catch {
+      setDraftsClosed(false);
+      window.alert('Signing out did not work. Please check your internet connection and try again.');
+      return;
+    }
+    await deleteUserDrafts(userId).catch(() => {});
+    window.location.href = '/';
+  };
   
   // Shared link styling.
   // Three distinct visual roles so nothing reads as "selected" by accident:
@@ -145,7 +164,7 @@ export default function AuthNavBar() {
                   <span className="font-medium">{session.user.email}</span>
                 </div>
                 <button
-                  onClick={() => signOut({ callbackUrl: '/' })}
+                  onClick={handleSignOut}
                   className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-emerald-50"
                 >
                   Sign out
@@ -205,7 +224,7 @@ export default function AuthNavBar() {
                   href="#"
                   onClick={(e) => {
                     e.preventDefault();
-                    signOut({ callbackUrl: '/' });
+                    handleSignOut();
                   }} 
                   className={`block mx-2 ${signOutClasses}`}
                 >
