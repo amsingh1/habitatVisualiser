@@ -30,11 +30,7 @@ or with an agent and Playwright.
 7. Coordinates from the map; dark theme; phone width; a second browser.
 8. `pnpm run build`.
 
-## Last full run: 29 Dec 2026
+## Results
 
-On `feature/refinement-customer-feedback`, local copy of the database, new
-lists loaded: all of the above passed in Chromium; login recovery, alliance,
-species, dark theme and map also in Firefox. Sign-up was tested through the API
-only. ZIP export is slow (16-27 s for 5 original photos). Not tested: real
-upload to Cloudinary, Google sign-in, Safari, a real phone, photo date and GPS
-from EXIF, month/year filters and sorting, the "images only" export.
+Every run is recorded in `test-history.md`; the newest one is at the top. Add
+an entry after each run.
